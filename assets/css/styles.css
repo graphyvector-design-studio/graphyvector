@@ -201,11 +201,11 @@ img {
 
 .logo-name {
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .logo-tagline {
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   color: var(--muted-light);
 }
 
@@ -320,6 +320,7 @@ body.nav-open .nav-toggle span:nth-child(3) {
     transition: opacity 200ms ease-out, transform 220ms ease-out;
   }
 
+
   body.nav-open .nav-links {
     opacity: 1;
     pointer-events: auto;
@@ -400,7 +401,7 @@ body.nav-open .nav-toggle span:nth-child(3) {
 }
 
 .hero-sub {
-  max-width: 520px;
+  max-width: 800px;
   color: var(--muted-light);
   font-size: 0.98rem;
 }
@@ -1567,4 +1568,22 @@ body.nav-open .nav-links {
   min-height: 360px;
   max-height: 500px;
   overflow: hidden;
+}
+
+
+
+  @media (min-width: 721px) {
+  .nav-links { align-self: stretch; align-items: stretch; }
+  .nav-link  { display: flex; align-items: center; }
+  .nav-link::after { left: 0; bottom: 0; height: 3px; }
+}
+
+
+.accent-word {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-style: italic;
+  font-weight: 900;
+  color: var(--accent);
+  font-size: 1.08em; /* Playfair looks smaller than Inter at the same size */
+  letter-spacing: -0.01em;
 }
