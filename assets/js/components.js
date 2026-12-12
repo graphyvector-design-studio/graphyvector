@@ -16,9 +16,26 @@ class GVHeader extends HTMLElement {
 
   connectedCallback() {
     const page = this.getAttribute('page') || '';
+    this._injectNavStyle();
     this.innerHTML = this._template(page);
-    this._initMobileNav();
     this._initPreloader();
+  }
+
+  _injectNavStyle() {
+    // Active-link underline sits flush with the bottom edge of the header (desktop only).
+    // Injected from here so it works without editing styles.css.
+    if (document.getElementById('gv-nav-style')) return;
+    const style = document.createElement('style');
+    style.id = 'gv-nav-style';
+    style.textContent = `
+/* Pages with two nested <main class="page"> tags would get the 80px top padding twice. */
+main.page main.page { padding-top: 0 !important; }
+@media (min-width: 721px) {
+  .site-header .nav-links { align-self: stretch !important; align-items: stretch !important; }
+  .site-header .nav-link  { display: flex !important; align-items: center !important; }
+  .site-header .nav-link::after { left: 0 !important; bottom: 0 !important; height: 3px !important; }
+}`;
+    document.head.appendChild(style);
   }
 
   _isActive(page, check) {
@@ -55,19 +72,6 @@ class GVHeader extends HTMLElement {
 </header>`;
   }
 
-  _initMobileNav() {
-    const toggle = this.querySelector('.nav-toggle');
-    const links  = this.querySelectorAll('.nav-link');
-    if (!toggle) return;
-    toggle.addEventListener('click', () => {
-      document.body.classList.toggle('nav-open');
-    });
-    links.forEach(link => {
-      link.addEventListener('click', () => {
-        if (window.innerWidth <= 720) document.body.classList.remove('nav-open');
-      });
-    });
-  }
 
   _initPreloader() {
     const preloader = this.querySelector('#preloader');
@@ -143,8 +147,8 @@ class GVFooter extends HTMLElement {
           <img src="./assets/img/GraphyVectorLogo.svg" alt="Graphy Vector Studio">
         </span>
         <span class="logo-text">
-          <span class="logo-name">Graphy Vector Studio</span>
-          <span class="logo-tagline">Let The Design Speak for You</span>
+          <span class="logo-name">Graphy Vector</span>
+          <span class="logo-tagline">Creative Studio</span>
         </span>
       </div>
       <p class="trusted">Trusted by clients on</p>
@@ -168,10 +172,10 @@ class GVFooter extends HTMLElement {
             +91 70299 33095
           </li>
         </a><br>
-        <a href="mailto:graphyvector@gmail.com">
+        <a href="mailto:hello@graphyvector.com">
           <li style="display:inline-flex;height:20px;">
             <img src="./assets/icons/email.svg" style="margin-right:7px;" alt="Email">
-            graphyvector@gmail.com
+            hello@graphyvector.com
           </li>
         </a>
       </ul>
