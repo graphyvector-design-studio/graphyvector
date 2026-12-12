@@ -196,6 +196,7 @@
             const current = Math.floor(target * eased);
             el.textContent = current + (String(raw).trim().endsWith('+') ? '+' : '');
             if (p < 1) requestAnimationFrame(step);
+            else if (el.dataset.final) el.textContent = el.dataset.final;
           }
           requestAnimationFrame(step);
         }, delay);
