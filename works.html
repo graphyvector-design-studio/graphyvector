@@ -87,7 +87,7 @@
 
     /* Ticker at top of hero */
     .wk-ticker {
-      position: absolute;
+
       top: 0; left: 0; right: 0;
       height: 34px;
       background: var(--accent);
@@ -137,7 +137,7 @@
       color: var(--text-light);
       margin: 0 0 1.8rem;
     }
-    .wk-h1 em { font-style: italic; color: var(--accent); }
+    .wk-h1 em { font-family: 'Playfair Display', Georgia, serif !important; font-style: italic; font-weight: 900; letter-spacing: -0.02em; color: var(--accent); }
 
     .wk-hero__sub {
       font-size: 1rem;
@@ -169,42 +169,6 @@
       font-size: 0.64rem; letter-spacing: 0.15em;
       text-transform: uppercase; color: var(--muted-dark);
       margin-top: 0.2rem;
-    }
-
-    /* ══════════════════════
-       FILTER BAR
-    ══════════════════════ */
-    .wk-filter-bar {
-      background: #050505;
-      border-bottom: 1px solid var(--border-dark);
-      padding: 0 max(5vw, 1.5rem);
-      display: flex;
-      align-items: center;
-      gap: 0;
-      overflow-x: auto;
-      -ms-overflow-style: none; scrollbar-width: none;
-      position: sticky;
-      top: 64px; /* below header */
-      z-index: 100;
-    }
-    .wk-filter-bar::-webkit-scrollbar { display: none; }
-
-    .wk-filter-btn {
-      padding: 1.1rem 1.4rem;
-      font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--muted-dark);
-      border: none; background: none;
-      cursor: pointer;
-      white-space: nowrap;
-      border-bottom: 2px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
-      font-family: var(--site-font);
-    }
-    .wk-filter-btn:hover { color: var(--text-light); }
-    .wk-filter-btn.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
     }
 
     /* ══════════════════════
@@ -257,20 +221,6 @@
     .wk-card:hover .wk-card__icon {
       opacity: 0.35;
       transform: scale(1.12);
-    }
-
-    /* Accent corner tag */
-    .wk-card__tag {
-      position: absolute;
-      top: 12px; left: 12px;
-      padding: 0.3rem 0.7rem;
-      background: var(--accent-soft);
-      border: 1px solid rgba(47,157,255,0.25);
-      border-radius: 999px;
-      font-size: 0.62rem; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--accent);
-      z-index: 3;
     }
 
     /* Arrow indicator */
@@ -358,6 +308,23 @@
     .wk-card.featured .wk-card__icon { font-size: 4rem; }
     .wk-card.featured .wk-card__title { font-size: 1.05rem; }
 
+    .wk-card__thumb img, .wk-card__thumb video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* fills the 4:3 frame without stretching */
+  z-index: 1;
+  transition: transform 0.6s ease;
+}
+.wk-card:hover .wk-card__thumb img, .wk-card__thumb video { transform: scale(1.06); }
+
+/* keep the hover scan line visible above the photo */
+.wk-card__scan { z-index: 2; }
+
+/* hide the placeholder emoji when a photo is present */
+.wk-card__thumb:has(img) .wk-card__icon { display: none; }
+
     /* ══════════════════════
        GALLERY PLACEHOLDER
     ══════════════════════ */
@@ -413,12 +380,49 @@
       border-color: var(--accent);
       background: rgba(47,157,255,0.02);
     }
-    .gallery-ph.tall { aspect-ratio: 3/4; grid-row: span 2; }
+    .gallery-ph.tall { aspect-ratio: auto; grid-row: span 2; }
     .gallery-ph.wide { aspect-ratio: 16/7; grid-column: span 2; }
     .gallery-ph.sq   { aspect-ratio: 1/1; }
 
     .gallery-ph__icon { font-size: 1.8rem; opacity: 0.3; }
     .gallery-ph__label { font-size: 0.65rem; }
+
+
+    /* 1. stop media from stretching the grid columns */
+.wk-gallery-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 2. make each box clip and contain its media */
+.gallery-ph {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 3. fill the box exactly */
+.gallery-ph img,
+.gallery-ph video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 4. hide placeholder icon/label once real media is added */
+.gallery-ph:has(img, video) { border-style: solid; }
+.gallery-ph:has(img, video) .gallery-ph__icon,
+.gallery-ph:has(img, video) .gallery-ph__label { display: none; }
+
+.gallery-ph.fit {
+  background: #050505;
+}
+.gallery-ph.fit img,
+.gallery-ph.fit video {
+  object-fit: contain;      /* show the full image, no cropping */
+  object-position: center;  /* centered inside the box */
+}
 
     /* ══════════════════════
        CTA / FORM
@@ -531,44 +535,24 @@
   ══════════════════════ -->
   <section class="wk-hero">
 
-    <!-- Ticker -->
-    <div class="wk-ticker">
-      <div class="wk-ticker__track">
-        <span class="wk-ticker__item">Brand Identity <span>✦</span></span>
-        <span class="wk-ticker__item">3D Animation <span>✦</span></span>
-        <span class="wk-ticker__item">Motion Graphics <span>✦</span></span>
-        <span class="wk-ticker__item">Book Illustration <span>✦</span></span>
-        <span class="wk-ticker__item">Video Editing <span>✦</span></span>
-        <span class="wk-ticker__item">Social Media Design <span>✦</span></span>
-        <span class="wk-ticker__item">Lottie Animation <span>✦</span></span>
-        <span class="wk-ticker__item">Brand Identity <span>✦</span></span>
-        <span class="wk-ticker__item">3D Animation <span>✦</span></span>
-        <span class="wk-ticker__item">Motion Graphics <span>✦</span></span>
-        <span class="wk-ticker__item">Book Illustration <span>✦</span></span>
-        <span class="wk-ticker__item">Video Editing <span>✦</span></span>
-        <span class="wk-ticker__item">Social Media Design <span>✦</span></span>
-        <span class="wk-ticker__item">Lottie Animation <span>✦</span></span>
-      </div>
-    </div>
-
     <div class="wk-hero__glow"></div>
     <div class="wk-hero__rule"></div>
-    <div class="wk-hero__bg-num">12</div>
+    <div class="wk-hero__bg-num">10</div>
 
     <div class="wk-hero__content">
       <div class="wk-eyebrow">Works & Case Studies</div>
-      <h1 class="wk-h1 display sr">
+      <h1 class="wk-h1 sr">
         Where Ideas<br>Become <em>Craft.</em>
       </h1>
       <p class="wk-hero__sub sr" style="transition-delay:.12s;">
-        Twelve disciplines. Hundreds of projects. One studio where brand identity,
+        Ten disciplines. Hundreds of projects. One studio where brand identity,
         motion, 3D, illustration and print converge into lasting visual work.
       </p>
     </div>
 
     <div class="wk-hero__stats">
       <div class="wk-stat">
-        <div class="wk-stat__val"><em>12</em></div>
+        <div class="wk-stat__val"><em>10</em></div>
         <div class="wk-stat__lbl">Disciplines</div>
       </div>
       <div class="wk-stat">
@@ -585,19 +569,34 @@
       </div>
       <div class="wk-stat"></div><!-- spacer -->
     </div>
+    
   </section>
 
-
-  <!-- ══════════════════════
-       FILTER BAR
-  ══════════════════════ -->
-  <div class="wk-filter-bar">
-    <button class="wk-filter-btn active" data-filter="all">All Work</button>
-    <button class="wk-filter-btn" data-filter="branding">Branding</button>
-    <button class="wk-filter-btn" data-filter="motion">Motion & 3D</button>
-    <button class="wk-filter-btn" data-filter="print">Print & Social</button>
-    <button class="wk-filter-btn" data-filter="digital">Digital</button>
-  </div>
+<!-- Ticker -->
+    <div class="wk-ticker">
+      <div class="wk-ticker__track">
+        <span class="wk-ticker__item">Brand Identity <span>✦</span></span>
+        <span class="wk-ticker__item">Lottie &amp; Rive Animation <span>✦</span></span>
+        <span class="wk-ticker__item">3D Modeling <span>✦</span></span>
+        <span class="wk-ticker__item">Video Editing <span>✦</span></span>
+        <span class="wk-ticker__item">Motion Graphics &amp; Ad Creatives <span>✦</span></span>
+        <span class="wk-ticker__item">Social Media Design <span>✦</span></span>
+        <span class="wk-ticker__item">Print Media <span>✦</span></span>
+        <span class="wk-ticker__item">Email Signature &amp; Templates <span>✦</span></span>
+        <span class="wk-ticker__item">2D Illustration &amp; Concept Art <span>✦</span></span>
+        <span class="wk-ticker__item">Book Illustration &amp; Covers <span>✦</span></span>
+        <span class="wk-ticker__item">Brand Identity <span>✦</span></span>
+        <span class="wk-ticker__item">Lottie &amp; Rive Animation <span>✦</span></span>
+        <span class="wk-ticker__item">3D Modeling <span>✦</span></span>
+        <span class="wk-ticker__item">Video Editing <span>✦</span></span>
+        <span class="wk-ticker__item">Motion Graphics &amp; Ad Creatives <span>✦</span></span>
+        <span class="wk-ticker__item">Social Media Design <span>✦</span></span>
+        <span class="wk-ticker__item">Print Media <span>✦</span></span>
+        <span class="wk-ticker__item">Email Signature &amp; Templates <span>✦</span></span>
+        <span class="wk-ticker__item">2D Illustration &amp; Concept Art <span>✦</span></span>
+        <span class="wk-ticker__item">Book Illustration &amp; Covers <span>✦</span></span>
+      </div>
+    </div>
 
 
   <!-- ══════════════════════
@@ -609,13 +608,11 @@
       <!-- 01 — Brand Identity · FEATURED -->
       <a href="work-brand-identity.html"
          class="wk-card featured sr"
-         data-category="branding"
          style="transition-delay:.04s;">
         <div class="wk-card__thumb">
           <div class="wk-card__bg"></div>
           <div class="wk-card__scan"></div>
-          <span class="wk-card__icon">🎨</span>
-          <span class="wk-card__tag">Branding</span>
+          <img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/45c535d6429499622106c0f4bf3df08584bd3723/assets/img/branding-template-b%26w.webp" alt="Brand Identity" loading="lazy">
           <span class="wk-card__arrow">→</span>
         </div>
         <div class="wk-card__body">
@@ -627,162 +624,143 @@
       <!-- 02 — Brochure & Print -->
       <a href="work-print-media.html"
          class="wk-card sr"
-         data-category="print"
          style="transition-delay:.08s;">
         <div class="wk-card__thumb">
           <div class="wk-card__bg"></div>
           <div class="wk-card__scan"></div>
-          <span class="wk-card__icon">📄</span>
-          <span class="wk-card__tag">Print</span>
+          <img src="https://raw.githubusercontent.com//graphyvector-design-studio/graphyvector/166575e520e11709401ef48ce993f102110f7aba/assets/img/printable.webp" alt="Brochure & Print" loading="lazy">
           <span class="wk-card__arrow">→</span>
         </div>
         <div class="wk-card__body">
-          <div class="wk-card__title">Brochure, Flyer and Print Media</div>
+          <div class="wk-card__title">Print Media Design</div>
           <div class="wk-card__num">02</div>
         </div>
       </a>
-
-      <!-- 03 — Lottie & 3D Web Animation -->
-      <a href="work-lottie-rive.html"
+      <!-- 03 — 3D Modeling · FEATURED -->
+      <a href="work-3d.html"
          class="wk-card sr"
-         data-category="motion"
          style="transition-delay:.12s;">
         <div class="wk-card__thumb">
           <div class="wk-card__bg"></div>
           <div class="wk-card__scan"></div>
-          <span class="wk-card__icon">✨</span>
-          <span class="wk-card__tag">Motion</span>
+          <img src="https://raw.githubusercontent.com//graphyvector-design-studio/graphyvector/166575e520e11709401ef48ce993f102110f7aba/assets/img/3Dthumbnail.webp" alt="3D Modeling" loading="lazy">
           <span class="wk-card__arrow">→</span>
         </div>
         <div class="wk-card__body">
-          <div class="wk-card__title">Lottie and 3D Web Animation</div>
+          <div class="wk-card__title">3D Modeling &amp; Product Animation</div>
           <div class="wk-card__num">03</div>
         </div>
       </a>
 
-      <!-- 04 — 3D Modeling · FEATURED -->
-      <a href="work-3d.html"
+      <!-- 04 — Lottie & 3D Web Animation -->
+      <a href="work-lottie-rive.html"
          class="wk-card featured sr"
-         data-category="motion"
          style="transition-delay:.16s;">
         <div class="wk-card__thumb">
           <div class="wk-card__bg"></div>
           <div class="wk-card__scan"></div>
-          <span class="wk-card__icon">🧊</span>
-          <span class="wk-card__tag">3D</span>
+          <video autoplay muted loop src="https://raw.githubusercontent.com//graphyvector-design-studio/graphyvector/d4503e80d501e803aa1873215d7a6ff39fc9ef1a/assets/vid/lottie-thumbnail.webm" alt="Lottie Rive Web Animation" loading="lazy"></video>
           <span class="wk-card__arrow">→</span>
         </div>
         <div class="wk-card__body">
-          <div class="wk-card__title">3D Modeling and Product Animation</div>
+          <div class="wk-card__title">Lottie &amp; Rive Web Animation</div>
           <div class="wk-card__num">04</div>
         </div>
       </a>
 
-      <!-- 05 — Email Signature -->
-      <a href="work-email-signature.html"
-         class="wk-card sr"
-         data-category="digital"
+      <!-- 05 — Motion Graphics -->
+      <a href="work-motion-graphics.html"
+         class="wk-card featured sr"
          style="transition-delay:.20s;">
         <div class="wk-card__thumb">
           <div class="wk-card__bg"></div>
           <div class="wk-card__scan"></div>
-          <span class="wk-card__icon">✉️</span>
-          <span class="wk-card__tag">Digital</span>
+          <video autoplay muted loop src="https://raw.githubusercontent.com//graphyvector-design-studio/graphyvector/166575e520e11709401ef48ce993f102110f7aba/assets/img/Motion-ad.webm" alt="Motion Graphics" loading="lazy"></video>
           <span class="wk-card__arrow">→</span>
         </div>
         <div class="wk-card__body">
-          <div class="wk-card__title">Custom HTML Email Signature</div>
+          <div class="wk-card__title">Motion Graphics &amp; Ad Creatives</div>
           <div class="wk-card__num">05</div>
         </div>
       </a>
 
-      <!-- 06 — Video Editing -->
-      <a href="work-video-editing.html"
+      <!-- 06 — Social Media -->
+      <a href="work-social-media.html"
          class="wk-card sr"
-         data-category="motion"
          style="transition-delay:.24s;">
         <div class="wk-card__thumb">
           <div class="wk-card__bg"></div>
           <div class="wk-card__scan"></div>
-          <span class="wk-card__icon">🎬</span>
-          <span class="wk-card__tag">Video</span>
+          <img src="https://raw.githubusercontent.com//graphyvector-design-studio/graphyvector/166575e520e11709401ef48ce993f102110f7aba/assets/img/social-media.webp" alt="Social Media" loading="lazy">
           <span class="wk-card__arrow">→</span>
         </div>
         <div class="wk-card__body">
-          <div class="wk-card__title">Video Editing and Post Production</div>
+          <div class="wk-card__title">Social Media Design &amp; Strategy</div>
           <div class="wk-card__num">06</div>
         </div>
       </a>
 
-      <!-- 07 — Motion Graphics -->
-      <a href="work-motion-graphics.html"
+      <!-- 07 — Email Signature -->
+      <a href="work-email-signature.html"
          class="wk-card sr"
-         data-category="motion"
          style="transition-delay:.28s;">
         <div class="wk-card__thumb">
           <div class="wk-card__bg"></div>
           <div class="wk-card__scan"></div>
-          <span class="wk-card__icon">🎞</span>
-          <span class="wk-card__tag">Motion</span>
+          <img src="https://raw.githubusercontent.com//graphyvector-design-studio/graphyvector/256788fe11b93102baee1ab6b6bdb5cf84829f6e/assets/img/emailSigneture-cover.webp" alt="Email Signeture" loading="lazy">
           <span class="wk-card__arrow">→</span>
         </div>
         <div class="wk-card__body">
-          <div class="wk-card__title">Motion Graphics</div>
+          <div class="wk-card__title">HTML Email Signature &amp; Email Templates</div>
           <div class="wk-card__num">07</div>
         </div>
       </a>
 
-      <!-- 08 — Social Media · FEATURED -->
-      <a href="work-social-media.html"
+      <!-- 08 — Video Editing · FEATURED 
+      <a href="work-video-editing.html"
          class="wk-card featured sr"
-         data-category="print"
          style="transition-delay:.32s;">
         <div class="wk-card__thumb">
           <div class="wk-card__bg"></div>
           <div class="wk-card__scan"></div>
           <span class="wk-card__icon">📱</span>
-          <span class="wk-card__tag">Social</span>
           <span class="wk-card__arrow">→</span>
         </div>
         <div class="wk-card__body">
-          <div class="wk-card__title">Social Media Strategy and Design</div>
+          <div class="wk-card__title">Video Editing &amp; Post Production</div>
           <div class="wk-card__num">08</div>
         </div>
       </a>
-
-      <!-- 09 — Storyboard -->
-      <a href="work-2d-illustration.html"
-         class="wk-card sr"
-         data-category="motion"
-         style="transition-delay:.36s;">
-        <div class="wk-card__thumb">
-          <div class="wk-card__bg"></div>
-          <div class="wk-card__scan"></div>
-          <span class="wk-card__icon">🎭</span>
-          <span class="wk-card__tag">Animation</span>
-          <span class="wk-card__arrow">→</span>
-        </div>
-        <div class="wk-card__body">
-          <div class="wk-card__title">Storyboard and Animation</div>
-          <div class="wk-card__num">09</div>
-        </div>
-      </a>
-
-      <!-- 10 — Book Illustration -->
-      <a href="work-print-media.html"
-         class="wk-card sr"
-         data-category="branding"
+-->
+      <!-- 09 — Book Illustration -->
+      <a href="work-book-illustration.html"
+         class="wk-card featured sr"
          style="transition-delay:.40s;">
         <div class="wk-card__thumb">
           <div class="wk-card__bg"></div>
           <div class="wk-card__scan"></div>
-          <span class="wk-card__icon">📖</span>
-          <span class="wk-card__tag">Illustration</span>
+          <img src="https://raw.githubusercontent.com//graphyvector-design-studio/graphyvector/166575e520e11709401ef48ce993f102110f7aba/assets/img/book-illustration.webp" alt="Book Illustration" loading="lazy">
           <span class="wk-card__arrow">→</span>
         </div>
         <div class="wk-card__body">
-          <div class="wk-card__title">Book Illustration and Cover Design</div>
+          <div class="wk-card__title">Book Illustration &amp; Cover Design</div>
           <div class="wk-card__num">10</div>
+        </div>
+      </a>
+
+      <!-- 10 — Storyboard -->
+      <a href="work-2d-illustration.html"
+         class="wk-card sr"
+         style="transition-delay:.36s;">
+        <div class="wk-card__thumb">
+          <div class="wk-card__bg"></div>
+          <div class="wk-card__scan"></div>
+          <img src="https://raw.githubusercontent.com//graphyvector-design-studio/graphyvector/256788fe11b93102baee1ab6b6bdb5cf84829f6e/assets/img/storyboarding-thumbnail.webp" alt="Storyboarding" loading="lazy">
+          <span class="wk-card__arrow">→</span>
+        </div>
+        <div class="wk-card__body">
+          <div class="wk-card__title">2D Illustration, Concept Art &amp; Storyboarding</div>
+          <div class="wk-card__num">09</div>
         </div>
       </a>
 
@@ -807,69 +785,18 @@
     </div>
 
     <div class="wk-gallery-grid">
-      <div class="gallery-ph tall sr" style="transition-delay:.05s;">
-        <span class="gallery-ph__icon">🖼</span>
-        <span class="gallery-ph__label">Case Study Image</span>
+      <div class="gallery-ph tall fit sr" style="transition-delay:.05s;">
+          <img src="https://raw.githubusercontent.com//graphyvector-design-studio/graphyvector/f8063ff118c64ca3042f49e62e0483d24f7a2ea8/assets/img/moodboard-for-LightHouse.webp" alt="Logo Moodboard" loading="lazy">
       </div>
       <div class="gallery-ph sq sr" style="transition-delay:.1s;">
-        <span class="gallery-ph__icon">🎬</span>
-        <span class="gallery-ph__label">Video / Reel</span>
+        <video autoplay muted loop src="https://raw.githubusercontent.com//graphyvector-design-studio/graphyvector/f8063ff118c64ca3042f49e62e0483d24f7a2ea8/assets/vid/cloud_1.webm" alt="LottieFiles" loading="lazy"></video>
       </div>
       <div class="gallery-ph sq sr" style="transition-delay:.15s;">
-        <span class="gallery-ph__icon">📱</span>
-        <span class="gallery-ph__label">Mockup</span>
+          <img src="https://raw.githubusercontent.com//graphyvector-design-studio/graphyvector/f8063ff118c64ca3042f49e62e0483d24f7a2ea8/assets/img/stampisticBcardv1.webp" alt="Business Card" loading="lazy">
       </div>
       <div class="gallery-ph wide sr" style="transition-delay:.2s;">
-        <span class="gallery-ph__icon">🧊</span>
-        <span class="gallery-ph__label">3D Render / Hero Shot</span>
+        <video autoplay muted loop src="https://raw.githubusercontent.com//graphyvector-design-studio/graphyvector/f8063ff118c64ca3042f49e62e0483d24f7a2ea8/assets/vid/workPage-showcase-lottie.webm" alt="LottieFiles" loading="lazy"></video>
       </div>
-    </div>
-  </section>
-
-
-  <!-- ══════════════════════
-       CTA + FORM
-  ══════════════════════ -->
-  <section class="wk-cta">
-    <div class="wk-cta__inner">
-
-      <div class="wk-cta__copy sr">
-        <div class="wk-section-eye">Start a Project</div>
-        <h2 class="display">
-          Tell Us What<br>You're <em>Building.</em>
-        </h2>
-        <p>
-          We'll respond within one business day and match the right
-          specialists to your brief — no generalists, no guesswork.
-        </p>
-        <a href="contact.html" class="btn primary">Book a Consultation</a>
-      </div>
-
-      <div class="wk-form sr" style="transition-delay:.1s;">
-        <div class="form-row">
-          <input type="text"  name="name"    placeholder="Name"           required />
-          <input type="text"  name="service" placeholder="Service Needed" required />
-        </div>
-        <div class="form-row">
-          <input type="email" name="email"   placeholder="Email"          required />
-          <textarea name="details" placeholder="Project Details" rows="4"></textarea>
-        </div>
-        <div class="form-row">
-          <select name="budget">
-            <option value="">Budget</option>
-            <option value="under1k">Under $1,000</option>
-            <option value="1k-5k">$1,000–$5,000</option>
-            <option value="5k-10k">$5,000–$10,000</option>
-            <option value="10k+">$10,000+</option>
-          </select>
-          <input type="text" name="timeline" placeholder="Project Timeline" />
-        </div>
-        <button type="submit" class="btn primary full">Send Message</button>
-        <p class="privacy-note">
-          Your privacy is important. We will only use this information to contact you about your project.
-        </p>
-      </div>
-
     </div>
   </section>
 
