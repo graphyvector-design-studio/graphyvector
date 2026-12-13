@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Graphy Vector Studio | Home</title>
+  <title>Graphy Vector | Creative Studio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   
   <link rel="stylesheet" href="assets/css/styles.css" />
@@ -23,10 +23,12 @@
 
   <!-- Hero (Dark) -->
   <section class="section dark hero reveal-on-scroll">
+    <canvas class="hero-fx" id="heroFx" aria-hidden="true"></canvas>
+
     <div class="container hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">Full-stack creative studio</p>
-        <h1 style="font-size: 90px; line-height: 110px; font-weight: 900;">Not generic. <br> A <em class="accent-word">class</em> of our own.</h1>
+        <h1 style="font-weight: 900; line-height: 1;">Not generic. <br> A <em class="accent-word">class</em> of our own.</h1>
         <p class="hero-sub">
           From the first idea to the final presentation, every piece is made by humans.
         </p>
@@ -343,5 +345,278 @@
 <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 <script src="assets/js/components.js"></script>
 <script src="assets/js/script.js" defer></script>
+<script>
+(() => {
+  const hero = document.querySelector('.hero');
+  const cvs  = document.getElementById('heroFx');
+  if (!hero || !cvs) return;
+
+  const ctx    = cvs.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── tweak these ─────────────────────────────────────────── */
+  const ACCENT    = '47,157,255';   // your --accent
+  const REACH     = 150;            // hover radius (px)
+  const LINK      = 90;             // dot-to-dot line distance while they are stars
+  const LINK_FORM = 60;             // ...and while they form the logo (logo units, scales with size)
+  const GHOSTS    = 62;             // extra stars that only appear while the logo forms
+  const SIZE      = 0.62;           // logo height as a share of the hero height
+  const LOGO_FILL = 0.05;           // faint glow inside the logo (0 = none)
+  const CYCLE = {                   // seconds for each stage of the loop
+    idle: 6,      // stars drifting
+    form: 3.6,    // stars gather into the logo
+    hold: 3.6,    // logo holds (and breathes)
+    release: 3.4, // logo dissolves back to stars
+    rest: 1.4
+  };
+  /* ────────────────────────────────────────────────────────── */
+
+  /* Your logo, in its own 1080×1080 artboard coordinates */
+  const SHAPES = [
+    [[539,218],[632,350],[539,510],[447,353]],                          // diamond
+    [[320,505],[410,505],[539,730],[668,505],[758,505],[539,888]]       // V
+  ];
+  const BOX = { cx: 539, cy: 553, h: 670 };
+
+  let w = 0, h = 0, parts = [], logoPolys = [], logoScale = 1, raf = 0, last = 0;
+  let inView = true, canForm = false, clock = 3.5;   // start 2.5s before the first gather
+  const m = { x: -999, y: -999, gx: -999, gy: -999, on: false, a: 0 };
+
+  /* ── helpers ─────────────────────────────────────────────── */
+  const ease = x => (x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2);
+  const area = p => Math.abs(p.reduce((s, a, i) => {
+    const b = p[(i + 1) % p.length]; return s + (a[0]*b[1] - b[0]*a[1]);
+  }, 0)) / 2;
+  const inPoly = (x, y, p) => {
+    let c = false;
+    for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+      if (((p[i][1] > y) !== (p[j][1] > y)) &&
+          (x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0])) c = !c;
+    }
+    return c;
+  };
+  const jit = () => (Math.random() - .5) * 5;           // keeps the shape loose, not a perfect outline
+
+  function onEdge(p) {
+    const L = p.map((a, i) => { const b = p[(i + 1) % p.length]; return Math.hypot(b[0]-a[0], b[1]-a[1]); });
+    let r = Math.random() * L.reduce((a, b) => a + b, 0), i = 0;
+    while (r > L[i]) { r -= L[i]; i++; }
+    const a = p[i], b = p[(i + 1) % p.length], t = r / L[i];
+    return [a[0] + (b[0]-a[0]) * t + jit(), a[1] + (b[1]-a[1]) * t + jit()];
+  }
+  function inside(p) {
+    const xs = p.map(q => q[0]), ys = p.map(q => q[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    for (let k = 0; k < 60; k++) {
+      const x = x0 + Math.random() * (x1 - x0), y = y0 + Math.random() * (y1 - y0);
+      if (inPoly(x, y, p)) return [x + jit() * .5, y + jit() * .5];
+    }
+    return onEdge(p);
+  }
+
+  /* Pick a spot for every dot: ~55% along the edges, ~45% scattered inside.
+     "Best candidate" sampling keeps them evenly spread, so both arms of the V get the same coverage. */
+  function makeTargets(n) {
+    logoScale = Math.min(h * SIZE, 420) / BOX.h;
+    const s  = logoScale, ox = w * 0.6, oy = h * 0.5;
+    logoPolys = SHAPES.map(poly => poly.map(([x, y]) => [ox + (x - BOX.cx) * s, oy + (y - BOX.cy) * s]));
+    const areas = logoPolys.map(area), total = areas.reduce((a, b) => a + b, 0);
+    const out = [];
+    const spread = (cand) => {                                  // pick the candidate farthest from existing dots
+      let best = cand(), bd = -1;
+      for (let c = 0; c < 14; c++) {
+        const q = c ? cand() : best;
+        let d = Infinity;
+        for (const o of out) d = Math.min(d, Math.hypot(q[0] - o[0], q[1] - o[1]));
+        if (d > bd) { bd = d; best = q; }
+      }
+      return best;
+    };
+    logoPolys.forEach((poly, i) => {
+      const count = Math.max(10, Math.round(n * areas[i] / total));
+      for (let k = 0; k < count; k++)
+        out.push(spread(Math.random() < .55 ? () => onEdge(poly) : () => inside(poly)));
+    });
+    while (out.length < n) out.push(spread(() => inside(logoPolys[1])));
+    out.length = n;
+    for (let i = n - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [out[i], out[j]] = [out[j], out[i]]; }
+    return out;
+  }
+
+  function build() {
+    const r   = cvs.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = r.width; h = r.height;
+    cvs.width  = w * dpr;
+    cvs.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const desktop = matchMedia('(min-width: 901px)').matches;
+    canForm = desktop && !reduce;                       // phones & reduced-motion keep plain stars
+    const stars = desktop ? Math.min(60, Math.max(36, Math.round(w * h / 11000))) : 36;
+    const n  = stars + (canForm ? GHOSTS : 0);          // ghosts are invisible until the logo forms
+    const tg = canForm ? makeTargets(n) : null;
+
+    parts = Array.from({ length: n }, (_, i) => {
+      const z = 0.35 + Math.random() * 0.65;            // depth: small = far away
+      return {
+        x: Math.random() * w, y: Math.random() * h, z,
+        r:  0.7 + z * 1.3,
+        vx: (Math.random() - .5) * .15 * z,
+        vy: (Math.random() - .5) * .15 * z - .03,
+        ox: 0, oy: 0,                                    // hover push offset
+        ph: Math.random() * 6.28,                        // twinkle phase
+        tx: tg ? tg[i][0] : 0, ty: tg ? tg[i][1] : 0,    // its place in the logo
+        dl: Math.random() * 0.4,                         // arrives/leaves a little earlier or later
+        ghost: i >= stars
+      };
+    });
+  }
+
+  /* 0 = stars, 1 = full logo */
+  function formation(c) {
+    if (!canForm) return 0;
+    const { idle, form, hold, release, rest } = CYCLE;
+    c %= idle + form + hold + release + rest;
+    if (c < idle) return 0;       c -= idle;
+    if (c < form) return c / form; c -= form;
+    if (c < hold) return 1;       c -= hold;
+    if (c < release) return 1 - c / release;
+    return 0;
+  }
+
+  function frame(t) {
+    ctx.clearRect(0, 0, w, h);
+    const sy = window.scrollY;
+    const F  = formation(t);
+
+    /* whole layer fades as the hero scrolls out of view */
+    cvs.style.opacity = Math.max(0, 1 - sy / (hero.offsetHeight * 0.9));
+
+    /* faint glow inside the logo shapes */
+    if (F > 0.05 && LOGO_FILL) {
+      ctx.fillStyle = `rgba(${ACCENT},${LOGO_FILL * F * F})`;
+      for (const poly of logoPolys) {
+        ctx.beginPath();
+        poly.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+        ctx.closePath(); ctx.fill();
+      }
+    }
+
+    /* soft light that follows the cursor with a lag */
+    m.gx += (m.x - m.gx) * 0.08;
+    m.gy += (m.y - m.gy) * 0.08;
+    m.a  += ((m.on ? 1 : 0) - m.a) * 0.06;
+    if (m.a > 0.01) {
+      const g = ctx.createRadialGradient(m.gx, m.gy, 0, m.gx, m.gy, 240);
+      g.addColorStop(0, `rgba(${ACCENT},${0.16 * m.a})`);
+      g.addColorStop(1, `rgba(${ACCENT},0)`);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    const xs = [], ys = [], zs = [], fs = [], vs = [];
+
+    for (const p of parts) {
+      /* star drift + wrap */
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
+      if (p.y < -10) p.y = h + 10; else if (p.y > h + 10) p.y = -10;
+
+      /* scroll parallax: near dots move more than far dots */
+      let py = p.y - sy * p.z * 0.18;
+      py = ((py % h) + h) % h;
+      let px = p.x;
+
+      /* gather into the logo (eased, each dot on its own small delay) */
+      const f = ease(Math.min(1, Math.max(0, F * 1.4 - p.dl)));
+      if (f > 0) {
+        const wob = 1.4 * f;                              // gentle "breathing" while formed
+        px += (p.tx + Math.sin(t * 1.1 + p.ph) * wob - px) * f;
+        py += (p.ty + Math.cos(t * 0.9 + p.ph) * wob - py) * f;
+      }
+
+      const vis = p.ghost ? f : 1;                        // ghost stars only show up with the logo
+
+      /* hover: dots near the cursor get pushed away and brighten */
+      let k = 0;
+      if (m.on) {
+        const dx = (px + p.ox) - m.x, dy = (py + p.oy) - m.y;
+        const d  = Math.hypot(dx, dy) || 1;
+        if (d < REACH) {
+          k = 1 - d / REACH;
+          p.ox += (dx / d) * k * 0.9;
+          p.oy += (dy / d) * k * 0.9;
+          ctx.strokeStyle = `rgba(${ACCENT},${k * 0.6 * vis})`;   // hairline cursor → dot
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(px + p.ox, py + p.oy);
+          ctx.stroke();
+        }
+      }
+      p.ox *= 0.94; p.oy *= 0.94;                        // ease back to rest
+      px += p.ox; py += p.oy;
+
+      /* draw: dots warm up from soft white to accent blue as they join the logo */
+      const tw    = 0.65 + 0.35 * Math.sin(t * 0.8 + p.ph);
+      const alpha = Math.min(1, (0.30 + p.z * 0.50) * tw + k * 0.5 + f * 0.25) * vis;
+      const mix   = p.z > 0.75 ? 1 : f;
+      const rgb   = `${(235 + (47 - 235) * mix) | 0},${(240 + (157 - 240) * mix) | 0},${(248 + (255 - 248) * mix) | 0}`;
+      ctx.fillStyle = `rgba(${rgb},${alpha})`;
+      ctx.beginPath();
+      ctx.arc(px, py, p.r * (1 + k * 0.6 + f * 0.35), 0, 6.283);
+      ctx.fill();
+
+      xs.push(px); ys.push(py); zs.push(p.z); fs.push(f); vs.push(vis);
+    }
+
+    /* faint dot-to-dot lines — they strengthen as the logo forms, like a constellation */
+    const reach = LINK + (LINK_FORM * logoScale - LINK) * F;   // short links while forming: they trace the shape, not the gap
+    ctx.lineWidth = 0.6;
+    for (let i = 0; i < xs.length; i++) {
+      for (let j = i + 1; j < xs.length; j++) {
+        const d = Math.hypot(xs[i] - xs[j], ys[i] - ys[j]);
+        if (d < reach) {
+          const a = (1 - d / reach) * (0.14 + 0.45 * Math.min(fs[i], fs[j])) * Math.min(zs[i], zs[j]) * Math.min(vs[i], vs[j]);
+          ctx.strokeStyle = `rgba(${ACCENT},${a})`;
+          ctx.beginPath();
+          ctx.moveTo(xs[i], ys[i]);
+          ctx.lineTo(xs[j], ys[j]);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  /* ── loop control: only run while the hero is on screen ── */
+  const loop = ts => {
+    clock += last ? Math.min((ts - last) / 1000, 0.05) : 0;   // our own clock; no jump after tab switches
+    last = ts;
+    frame(clock);
+    raf = requestAnimationFrame(loop);
+  };
+  const start = () => { if (!raf && inView && !document.hidden && !reduce) raf = requestAnimationFrame(loop); };
+  const stop  = () => { cancelAnimationFrame(raf); raf = 0; last = 0; };
+
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; inView ? start() : stop(); }).observe(hero);
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+
+  /* ── pointer (mouse / pen only — touch is ignored on purpose) ── */
+  hero.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || reduce) return;
+    const r = cvs.getBoundingClientRect();
+    m.x = e.clientX - r.left;
+    m.y = e.clientY - r.top;
+    if (!m.on) { m.gx = m.x; m.gy = m.y; }
+    m.on = true;
+  });
+  hero.addEventListener('pointerleave', () => { m.on = false; });
+
+  new ResizeObserver(() => { build(); if (reduce) frame(0); }).observe(cvs);
+  build();
+  if (reduce) frame(0); else start();   // reduced-motion users get one still frame of stars
+})();
+</script>
 </body>
 </html>
