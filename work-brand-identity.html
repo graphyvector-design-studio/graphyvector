@@ -20,7 +20,6 @@
  
     /* HERO — full editorial split */
     .bi-hero {
-      min-height: 92vh;
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: stretch;
@@ -29,7 +28,6 @@
     .bi-hero-left {
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
       padding: 3.5rem 2.8rem 3.5rem 0;
       border-right: 1px solid rgba(255,255,255,0.07);
     }
@@ -95,7 +93,6 @@
     .bi-hero-right {
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
       padding: 3.5rem 0 3.5rem 2.8rem;
       gap: 1.4rem;
     }
@@ -115,8 +112,6 @@
     .bi-stat-row {
       display: flex;
       gap: 2rem;
-      margin-top: 1rem;
-      padding-top: 2rem;
       border-top: 1px solid rgba(255,255,255,0.07);
     }
  
@@ -278,7 +273,6 @@
       align-items: flex-end;
       justify-content: space-between;
       margin-bottom: 2.4rem;
-      gap: 2rem;
     }
  
     .showcase-header h2 {
@@ -620,7 +614,6 @@
       }
       .process-section {
         grid-template-columns: 1fr;
-        gap: 2rem;
       }
       .process-sticky {
         position: static;
@@ -658,6 +651,253 @@
       .showcase-grid { grid-template-columns: 1fr; }
       .showcase-item.tall, .showcase-item.wide { grid-column: span 1; grid-row: span 1; }
     }
+
+
+    .lb-section { position: relative; overflow: hidden; }
+
+.lb-head { text-align: center; max-width: 640px; margin: 0 auto 0.6rem; }
+.lb-head h2 { margin: 0.3rem 0 0.6rem; }
+.lb-sub { color: var(--muted-light); font-size: 0.9rem; margin: 0; }
+
+.lb-stage {
+  position: relative;
+  width: 100%;
+  padding: 40px 0 72px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lb-stage:active { cursor: grabbing; }
+
+/* soft blue light behind the book */
+.lb-stage::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: 46%;
+  width: min(980px, 100%); height: 74%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(47,157,255,.17), transparent);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+/* pool of light under the book (its width follows how open the book is) */
+.lb-floor {
+  display: none;
+}
+
+/* A4 landscape = 1.4142 : 1.  --pw (one page's width) is set by the script */
+.lb-book {
+  --pw: 440px;
+  position: relative;
+  width: calc(var(--pw) * 2);
+  height: calc(var(--pw) / 1.4142);
+  margin: 0 auto;
+  perspective: calc(var(--pw) * 5);
+  will-change: transform;
+}
+.lb-book.is-single { width: var(--pw); }
+
+/* one sheet. Soft sheets are cut into thin vertical strips, each hinged to the
+   previous one, so the paper can curve while it turns. Hard covers are one strip. */
+.lb-leaf {
+  position: absolute;
+  top: 0; left: var(--pw);
+  width: var(--pw); height: 100%;
+  transform-style: preserve-3d;
+}
+.lb-book.is-single .lb-leaf { left: 0; }
+
+.lb-s {
+  position: absolute;
+  top: 0; left: 0;
+  width: calc(var(--pw) / var(--n, 1));
+  height: 100%;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+}
+.lb-s > .lb-s { left: 100%; }
+
+.lb-sf {
+  position: absolute;
+  top: 0; left: 0;
+  width: calc(100% + 1px);           /* 1px overlap hides hairline seams */
+  height: 100%;
+  overflow: hidden;
+  background: #f6f5f1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.lb-sf--back { transform: rotateY(180deg); }
+.lb-last > .lb-sf { width: 100%; }
+.lb-last > .lb-sf--front { border-radius: 0 3px 3px 0; }
+.lb-last > .lb-sf--back  { border-radius: 3px 0 0 3px; }
+
+/* the whole page artwork, shifted so each strip shows its own slice */
+.lb-pg {
+  position: absolute; top: 0;
+  width: var(--pw); height: 100%;
+  background: #f6f5f1;
+}
+.lb-pg--front { left: calc(var(--pw) / var(--n, 1) * var(--i) * -1); }
+.lb-pg--back  { left: calc(var(--pw) * -1 + (var(--i) + 1) * var(--pw) / var(--n, 1)); }
+
+.lb-pg img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+/* shadow in the spine (the fold) */
+.lb-pg::after {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.lb-pg--front::after { background: linear-gradient(to right, rgba(0,0,0,.14), rgba(0,0,0,.04) 2.2%, rgba(0,0,0,0) 5%, rgba(0,0,0,0) 97%, rgba(0,0,0,.04)); }
+.lb-pg--back::after  { background: linear-gradient(to left,  rgba(0,0,0,.14), rgba(0,0,0,.04) 2.2%, rgba(0,0,0,0) 5%, rgba(0,0,0,0) 97%, rgba(0,0,0,.04)); }
+
+/* light falling across the paper while it bends (set per strip by the script) */
+.lb-shade {
+  position: absolute; inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── hard covers: rigid board, a little thickness, hinge groove ── */
+.lb-hard > .lb-s > .lb-sf--front { transform: translateZ(1.5px); border-radius: 0 6px 6px 0; }
+.lb-hard > .lb-s > .lb-sf--back  { transform: rotateY(180deg) translateZ(1.5px); border-radius: 6px 0 0 6px; }
+.lb-board {
+  position: absolute;
+  top: 0; left: calc(var(--pw) - 1.5px);
+  width: 3px; height: 100%;
+  background: #0b0b0b;
+  transform: rotateY(90deg);
+}
+.lb-hard .lb-pg::before {
+  display: none;
+}
+.lb-hard .lb-pg--front::before { left: 4.6%; background: linear-gradient(to right, rgba(0,0,0,.30), rgba(255,255,255,.14) 55%, transparent); }
+.lb-hard .lb-pg--back::before  { right: 4.6%; background: linear-gradient(to left,  rgba(0,0,0,.30), rgba(255,255,255,.14) 55%, transparent); }
+
+/* edge of the page block (grows/shrinks as you read) */
+.lb-edge {
+  position: absolute;
+  top: 1.6%; height: 96.8%;
+  width: 0;
+  background: repeating-linear-gradient(to right, #ecebe6 0 1px, #b9b8b2 1px 2px);
+}
+.lb-edge--r { left: 100%;  border-radius: 0 2px 2px 0; }
+.lb-edge--l { right: 100%; border-radius: 2px 0 0 2px; }
+.lb-book.is-single .lb-edge--l { background: repeating-linear-gradient(to right, #1c1c1c 0 1px, #0e0e0e 1px 2px); }
+
+/* ── placeholder pages (shown until your image loads) ── */
+.lb-ph {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: calc(var(--pw) * .07);
+  background: #f6f5f1;
+  color: #111;
+}
+.lb-ph .lb-top {
+  position: absolute;
+  top: calc(var(--pw) * .06); left: calc(var(--pw) * .07); right: calc(var(--pw) * .07);
+  display: flex; justify-content: space-between;
+  padding-top: calc(var(--pw) * .018);
+  border-top: 1px solid rgba(0,0,0,.18);
+  font-size: calc(var(--pw) * .02);
+  letter-spacing: .2em; text-transform: uppercase; font-weight: 600;
+  color: rgba(0,0,0,.45);
+}
+.lb-ph .lb-top::before {
+  content: '';
+  position: absolute; top: -1px; left: 0;
+  width: 18%; height: 2px;
+  background: var(--accent);
+}
+.lb-ph .lb-v {
+  position: absolute;
+  right: calc(var(--pw) * .07); bottom: calc(var(--pw) * .07);
+  width: calc(var(--pw) * .1);
+  color: #111; opacity: .08;
+}
+.lb-ph__n {
+  display: block;
+  font-size: calc(var(--pw) * .024);
+  letter-spacing: .22em; font-weight: 700; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .6em;
+}
+.lb-ph__t {
+  display: block;
+  font-size: calc(var(--pw) * .06);
+  line-height: 1.05; letter-spacing: -.03em; font-weight: 800;
+}
+.lb-ph__s {
+  display: block;
+  margin-top: .9em;
+  font-size: calc(var(--pw) * .022);
+  letter-spacing: .14em; text-transform: uppercase;
+  opacity: .5;
+}
+.lb-ph--cover {
+  background: linear-gradient(150deg, #0a0a0a, #1a1a1a);
+  color: #fff;
+  box-shadow: inset -5px 0 0 var(--accent);
+}
+.lb-ph--cover .lb-v {
+  top: 40%; left: 50%; right: auto; bottom: auto;
+  width: calc(var(--pw) * .17);
+  transform: translate(-50%, -50%);
+  color: #fff; opacity: 1;
+}
+.lb-ph--cover .lb-ph__t { font-size: calc(var(--pw) * .075); }
+.lb-ph--back {
+  background: #000;
+  align-items: center; justify-content: center;
+  box-shadow: inset 5px 0 0 var(--accent);
+}
+.lb-ph--back .lb-v {
+  position: static;
+  width: calc(var(--pw) * .09);
+  color: #fff; opacity: .9;
+}
+
+/* ── controls ── */
+.lb-controls {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.2rem;
+}
+.lb-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-dark);
+  background: rgba(255,255,255,.03);
+  color: var(--text-light);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: border-color .2s, color .2s, transform .2s, opacity .2s;
+}
+.lb-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.lb-btn:disabled { opacity: .3; cursor: default; }
+.lb-meta { min-width: 190px; text-align: center; }
+#lbCount {
+  display: block;
+  margin-bottom: .55rem;
+  font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted-light);
+}
+.lb-bar { display: block; height: 2px; background: var(--border-dark); border-radius: 2px; overflow: hidden; }
+.lb-bar b { display: block; width: 0; height: 100%; background: var(--accent); transition: width .5s ease; }
+
+@media (max-width: 520px) {
+  .lb-stage { padding: 24px 0 56px; }
+  .lb-meta { min-width: 130px; }
+}
   </style>
 </head>
 <body>
@@ -675,23 +915,9 @@
         <div class="bi-hero-left">
           <div class="bi-hero-label">Brand Identity</div>
           <h1>Your brand,<br>built to<br><em>own</em> its space.</h1>
-          <div class="bi-hero-meta">
-            <div class="bi-hero-meta-row">
-              <span class="meta-key">Scope</span>
-              <span class="meta-val">Logo, Identity System, Brand Guidelines, Social Kit</span>
-            </div>
-            <div class="bi-hero-meta-row">
-              <span class="meta-key">For</span>
-              <span class="meta-val">SaaS Startups &amp; D2C Product Brands</span>
-            </div>
-            <div class="bi-hero-meta-row">
-              <span class="meta-key">Timeline</span>
-              <span class="meta-val">6–10 weeks</span>
-            </div>
-          </div>
           <div class="bi-stat-row">
             <div class="bi-stat">
-              <span class="bi-stat-num">40+</span>
+              <span class="bi-stat-num">16+</span>
               <span class="bi-stat-lbl">Brands Built</span>
             </div>
             <div class="bi-stat">
@@ -715,10 +941,6 @@
           <p>
             Every project starts with a discovery process, not a template. Because <strong>generic brand kits produce generic brands.</strong>
           </p>
-          <div style="margin-top:1.5rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
-            <a href="contact.html" class="btn primary">Start a Brand Project</a>
-            <a href="#process" class="btn ghost">See Our Process</a>
-          </div>
         </div>
  
       </div>
@@ -837,13 +1059,60 @@
     </div>
   </section>
  
+
+
+
+<section class="section dark lb-section reveal-on-scroll" id="logo-book">
+  <div class="container">
+
+    <div class="lb-head">
+      <p class="eyebrow">Logo Book</p>
+      <h2>Flip through the<br>brand guidelines.</h2>
+      <p class="lb-sub">Drag a page, click either side, or use the arrows.</p>
+    </div>
+
+    <div class="lb-stage" id="lbStage">
+      <div class="lb-book" id="lbBook"></div>
+      <div class="lb-floor" id="lbFloor"></div>
+    </div>
+
+    <div class="lb-controls">
+      <button class="lb-btn" id="lbPrev" type="button" aria-label="Previous pages">&larr;</button>
+      <div class="lb-meta">
+        <span id="lbCount">Cover</span>
+        <i class="lb-bar"><b id="lbBar"></b></i>
+      </div>
+      <button class="lb-btn" id="lbNext" type="button" aria-label="Next pages">&rarr;</button>
+    </div>
+
+    <!-- Logo FLip Book -->
+    <ol class="lb-source" hidden>
+      <li data-src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/2f74b1f29013418e1205b4013f874c3126dea563/assets/img/logo-flip-book/LogoBook_1.webp" data-label="Logo Book"></li>
+      <li data-src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/2f74b1f29013418e1205b4013f874c3126dea563/assets/img/logo-flip-book/LogoBook_2.webp" data-label="Logo Book"></li>
+      <li data-src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/2f74b1f29013418e1205b4013f874c3126dea563/assets/img/logo-flip-book/LogoBook_3.webp" data-label="Logo Book"></li>
+      <li data-src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/2f74b1f29013418e1205b4013f874c3126dea563/assets/img/logo-flip-book/LogoBook_4.webp" data-label="Logo Book"></li>
+      <li data-src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/2f74b1f29013418e1205b4013f874c3126dea563/assets/img/logo-flip-book/LogoBook_5.webp" data-label="Logo Book"></li>
+      <li data-src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/2f74b1f29013418e1205b4013f874c3126dea563/assets/img/logo-flip-book/LogoBook_6.webp" data-label="Logo Book"></li>
+      <li data-src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/2f74b1f29013418e1205b4013f874c3126dea563/assets/img/logo-flip-book/LogoBook_7.webp" data-label="Logo Book"></li>
+      <li data-src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/2f74b1f29013418e1205b4013f874c3126dea563/assets/img/logo-flip-book/LogoBook_8.webp" data-label="Logo Book"></li>
+      <li data-src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/2f74b1f29013418e1205b4013f874c3126dea563/assets/img/logo-flip-book/LogoBook_9.webp" data-label="Logo Book"></li>
+    </ol>
+
+  </div>
+</section>
+
+
+
+
+
   <!-- ─── WORK SHOWCASE ─── -->
   <section class="section light reveal-on-scroll">
     <div class="container">
       <div class="showcase-header">
         <h2 style="color: var(--text-dark);">Selected<br>brand work.</h2>
         <p style="color: var(--muted-dark);">
-          A sample of brand identity systems across tech startups, product brands and service companies. Drop your images in — the grid is ready.
+          We use industry-standard software and deliver files in every format your team needs — whether you're handing off to developers, printers or in-house marketers. <br>
+          <b>All source files are included. You own everything, forever.</b>
         </p>
       </div>
  
@@ -917,56 +1186,7 @@
     </div>
   </section>
  
-  <!-- ─── TOOLS ─── -->
-  <section class="section light reveal-on-scroll">
-    <div class="container">
-      <div class="tools-section">
- 
-        <div class="tools-intro">
-          <h2 style="color: var(--text-dark);">The tools behind the work.</h2>
-          <p>
-            We use industry-standard software and deliver files in every format your team needs — whether you're handing off to developers, printers or in-house marketers.
-          </p>
-          <p style="margin-top:0.8rem;">
-            All source files are included. You own everything, forever.
-          </p>
-        </div>
- 
-        <div class="tools-list">
-          <div class="tool-row">
-            <div class="tool-icon" style="background:#fff3e0;">🖊</div>
-            <div class="tool-info">
-              <div class="tool-name">Adobe Illustrator</div>
-              <div class="tool-use">Logo construction, icon set, all vector assets</div>
-            </div>
-          </div>
-          <div class="tool-row">
-            <div class="tool-icon" style="background:#e8f5e9;">✦</div>
-            <div class="tool-info">
-              <div class="tool-name">Figma</div>
-              <div class="tool-use">Component library, social templates, shared handoff</div>
-            </div>
-          </div>
-          <div class="tool-row">
-            <div class="tool-icon" style="background:#e3f2fd;">🎨</div>
-            <div class="tool-info">
-              <div class="tool-name">Adobe Photoshop</div>
-              <div class="tool-use">Mockups, compositing, print-ready exports</div>
-            </div>
-          </div>
-          <div class="tool-row">
-            <div class="tool-icon" style="background:#f3e5f5;">▶</div>
-            <div class="tool-info">
-              <div class="tool-name">After Effects <span style="font-size:0.72rem;color:var(--muted-dark);font-weight:400;">(add-on)</span></div>
-              <div class="tool-use">Animated logo stings and Lottie motion versions</div>
-            </div>
-          </div>
-        </div>
- 
-      </div>
-    </div>
-  </section>
- 
+  
   <!-- ─── WHY THIS DIRECTION WORKS ─── -->
   <section class="section dark reveal-on-scroll">
     <div class="container">
@@ -1023,7 +1243,6 @@
           <p>
             Tell us about your brand — where it is now and where you want it to be. We'll get back to you within one business day.
           </p>
-          <p class="cta-bi-price">Projects typically start at <strong>$299</strong> — scope and complexity determine the final investment.</p>
         </div>
         <div class="cta-actions">
           <a href="contact.html" class="btn primary">Start a Brand Project</a>
@@ -1040,5 +1259,249 @@
 
 <script src="assets/js/components.js"></script>
 <script src="assets/js/script.js" defer></script>
+<script>
+  (() => {
+  const section = document.getElementById('logo-book');
+  if (!section) return;
+
+  const stage   = section.querySelector('.lb-stage');
+  const book    = section.querySelector('.lb-book');
+  const floor   = section.querySelector('.lb-floor');
+  const btnPrev = section.querySelector('#lbPrev');
+  const btnNext = section.querySelector('#lbNext');
+  const countEl = section.querySelector('#lbCount');
+  const barEl   = section.querySelector('#lbBar');
+
+  const items = [...section.querySelectorAll('.lb-source li')].map(li => ({
+    src: li.dataset.src || '', label: li.dataset.label || ''
+  }));
+  if (items.length < 2) return;
+  if (items.length % 2) items.splice(items.length - 1, 0, { src: '', label: '', blank: true });  // keep pages in pairs
+
+  /* ── tweak these ───────────────────────────────── */
+  const MAX_PW   = 520;    // widest a single page gets (px) → open book = 2 × this
+  const MOBILE_W = 760;    // below this width the book shows one page at a time
+  const SOFT_MS  = 850;    // inner page turn
+  const HARD_MS  = 1050;   // cover turn (slower, heavier)
+  const BEND     = 3.4;    // how much inner pages curl while turning (0 = stiff)
+  const STRIPS   = 14;     // smoothness of the curl
+  /* ──────────────────────────────────────────────── */
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pad    = n => String(n).padStart(2, '0');
+  const clamp  = (v, a, b) => Math.min(b, Math.max(a, v));
+  const V = '<svg class="lb-v" viewBox="310 208 458 690" aria-hidden="true"><path fill="currentColor" d="M539 218L632 350L539 510L447 353Z M320 505L410 505L539 730L668 505L758 505L539 888Z"/></svg>';
+
+  let single = false, pw = 440, leaves = [], strips = [], shades = [], hard = [], prog = [], tgt = [], tw = [], dirv = [];
+
+  /* artwork of one page */
+  function page(i) {
+    const it = items[i], last = items.length - 1;
+    let ph;
+    if (it.blank)        ph = '<div class="lb-ph"></div>';
+    else if (i === 0)    ph = `<div class="lb-ph lb-ph--cover">${V}<div><span class="lb-ph__n">Brand guidelines</span><span class="lb-ph__t">${it.label || 'Logo Book'}</span><span class="lb-ph__s">Graphy Vector Studio</span></div></div>`;
+    else if (i === last) ph = `<div class="lb-ph lb-ph--back">${V}</div>`;
+    else                 ph = `<div class="lb-ph"><div class="lb-top"><span>Graphy Vector</span><span>${pad(i)}</span></div>${V}<div><span class="lb-ph__n">${pad(i)}</span><span class="lb-ph__t">${it.label}</span></div></div>`;
+    const img = it.src ? `<img src="${it.src}" alt="${it.label}" draggable="false"${i > 3 ? ' loading="lazy"' : ''} onerror="this.remove()">` : '';
+    return ph + img;
+  }
+
+  /* nested strips: strip k+1 sits inside strip k, hinged at its right edge */
+  function stripHTML(k, N, f, b) {
+    const kid = k < N - 1 ? stripHTML(k + 1, N, f, b) : '';
+    return `<div class="lb-s${k === N - 1 ? ' lb-last' : ''}" style="--i:${k}">` +
+           `<div class="lb-sf lb-sf--front"><div class="lb-pg lb-pg--front">${f}</div><i class="lb-shade"></i></div>` +
+           (b ? `<div class="lb-sf lb-sf--back"><div class="lb-pg lb-pg--back">${b}</div><i class="lb-shade"></i></div>` : '') +
+           kid + '</div>';
+  }
+
+  function build() {
+    book.innerHTML = '<i class="lb-edge lb-edge--l"></i><i class="lb-edge lb-edge--r"></i>';
+    const n = items.length, count = single ? n : n / 2;
+    leaves = []; strips = []; shades = []; hard = []; prog = []; tgt = []; tw = []; dirv = [];
+    for (let i = 0; i < count; i++) {
+      const isHard = i === 0 || i === count - 1;
+      const N = isHard ? 1 : STRIPS;
+      const f = single ? page(i) : page(2 * i);
+      const b = single ? '' : page(2 * i + 1);
+      const leaf = document.createElement('div');
+      leaf.className = 'lb-leaf' + (isHard ? ' lb-hard' : '');
+      leaf.style.setProperty('--n', N);
+      leaf.innerHTML = stripHTML(0, N, f, b) + (isHard ? '<i class="lb-board"></i>' : '');
+      book.appendChild(leaf);
+      const ss = [...leaf.querySelectorAll('.lb-s')];
+      leaves.push(leaf); strips.push(ss);
+      shades.push(ss.map(s => [...s.querySelectorAll(':scope > .lb-sf > .lb-shade')]));
+      hard.push(isHard); prog.push(0); tgt.push(0); tw.push(0); dirv.push(1);
+    }
+  }
+
+  const maxT   = () => (single ? leaves.length - 1 : leaves.length);
+  const turned = () => tgt.reduce((a, b) => a + b, 0);
+
+  const dark = a => (0.42 * Math.pow(1 - Math.abs(Math.cos(a * Math.PI / 180)), 1.4)).toFixed(3);
+
+  function setProgress(i, p) {
+    prog[i] = p;
+    const L = leaves.length, ss = strips[i];
+    const th = -180 * p;
+    const bend = hard[i] ? 0 : BEND * Math.sin(p * Math.PI) * dirv[i];   // free edge lags behind the spine
+    ss[0].style.transform = `rotateY(${th}deg)`;
+    for (let k = 1; k < ss.length; k++) ss[k].style.transform = `rotateY(${bend.toFixed(3)}deg)`;
+    for (let k = 0; k < ss.length; k++) {
+      const o = dark(th + k * bend);
+      for (const s of shades[i][k]) s.style.opacity = o;
+    }
+    leaves[i].style.zIndex = p <= 0.001 ? L - i : p >= 0.999 ? i + 1 : L + 5;
+  }
+
+  /* slides the book so a closed cover sits in the middle, and updates edges + light */
+  function applyShift() {
+    const L = leaves.length, f = prog.reduce((a, b) => a + b, 0);
+    let x = 0, open = 1;
+    if (!single) {
+      if (f < 1) x = -pw / 2 * (1 - f);
+      else if (f > L - 1) x = pw / 2 * (f - (L - 1));
+      open = Math.min(clamp(f, 0, 1), clamp(L - f, 0, 1));
+    }
+    book.style.transform = `translateX(${x.toFixed(1)}px)`;
+    floor.style.width = ((single ? pw : pw * (1 + open)) * 1.08).toFixed(0) + 'px';
+    book.querySelector('.lb-edge--l').style.width = Math.min(9, f * 1.5).toFixed(1) + 'px';
+    book.querySelector('.lb-edge--r').style.width = Math.min(9, (L - f) * 1.5).toFixed(1) + 'px';
+  }
+
+  function ui() {
+    const t = turned(), n = items.length;
+    let label;
+    if (t === 0) label = 'Cover';
+    else if (single) label = t >= n - 1 ? 'Back cover' : `Page ${pad(t)} of ${pad(n - 2)}`;
+    else label = t >= leaves.length ? 'Back cover' : `Pages ${pad(2 * t - 1)} – ${pad(2 * t)}`;
+    countEl.textContent = label;
+    barEl.style.width = (t / maxT() * 100) + '%';
+    btnPrev.disabled = t <= 0;
+    btnNext.disabled = t >= maxT();
+  }
+
+  function refresh() { for (let i = 0; i < leaves.length; i++) setProgress(i, prog[i]); applyShift(); ui(); }
+
+  /* animate one sheet between flat-right (0) and flat-left (1) */
+  function go(i, to, ms) {
+    cancelAnimationFrame(tw[i]);
+    const from = prog[i];
+    if (to !== from) dirv[i] = to > from ? 1 : -1;
+    if (reduce || from === to) { setProgress(i, to); applyShift(); return; }
+    const t0 = performance.now(), d = Math.max(220, ms * Math.abs(to - from));
+    const step = now => {
+      const k = Math.min(1, (now - t0) / d);
+      const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      setProgress(i, from + (to - from) * e);
+      applyShift();
+      if (k < 1) tw[i] = requestAnimationFrame(step);
+    };
+    tw[i] = requestAnimationFrame(step);
+  }
+
+  const dur = i => (hard[i] ? HARD_MS : SOFT_MS);
+  function next() { const t = turned(); if (t >= maxT()) return; tgt[t] = 1;     go(t, 1, dur(t));     ui(); }
+  function prev() { const t = turned(); if (t <= 0)       return; tgt[t - 1] = 0; go(t - 1, 0, dur(t - 1)); ui(); }
+  btnNext.addEventListener('click', next);
+  btnPrev.addEventListener('click', prev);
+
+  /* ── drag a page / click a side ───────────────────── */
+  let drag = null;
+  stage.addEventListener('dragstart', e => e.preventDefault());
+
+  stage.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const r = book.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    if (x < 0 || x > r.width || y < 0 || y > r.height) return;       // only the book itself
+    const t = turned();
+    const dir = single ? (x >= r.width * .35 ? 1 : -1) : (x >= r.width / 2 ? 1 : -1);
+    if ((dir === 1 && t >= maxT()) || (dir === -1 && t <= 0)) return;
+    drag = { dir, idx: dir === 1 ? t : t - 1, x0: e.clientX, y0: e.clientY, moved: false };
+    stage.setPointerCapture(e.pointerId);
+  });
+
+  stage.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(dy)) return;    // vertical = let the page scroll
+      drag.moved = true;
+    }
+    cancelAnimationFrame(tw[drag.idx]);
+    dirv[drag.idx] = drag.dir;
+    const p = drag.dir === 1 ? clamp(-dx / pw, 0, 1) : clamp(1 - dx / pw, 0, 1);
+    setProgress(drag.idx, p);
+    applyShift();
+  });
+
+  const endDrag = (e, cancelled) => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    if (!d.moved) { if (!cancelled) (d.dir === 1 ? next() : prev()); return; }   // a click
+    const p = prog[d.idx];
+    const settle = cancelled ? tgt[d.idx]
+                 : d.dir === 1 ? (p > .28 ? 1 : 0)
+                 :               (p < .72 ? 0 : 1);
+    tgt[d.idx] = settle;
+    go(d.idx, settle, dur(d.idx) * .8);
+    ui();
+  };
+  stage.addEventListener('pointerup',     e => endDrag(e, false));
+  stage.addEventListener('pointercancel', e => endDrag(e, true));
+
+  /* ── keyboard (only while the book is on screen) ──── */
+  let inView = false, peeked = false;
+  addEventListener('keydown', e => {
+    if (!inView || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft')  prev();
+  });
+
+  /* a tiny "peek" the first time it scrolls into view, so people know it opens */
+  new IntersectionObserver(([en]) => {
+    inView = en.isIntersecting;
+    if (inView && !peeked && !reduce) {
+      peeked = true;
+      setTimeout(() => {
+        if (turned() === 0 && !drag) {
+          go(0, 0.14, 700);
+          setTimeout(() => { if (turned() === 0 && !drag) go(0, 0, 700); }, 1100);
+        }
+      }, 500);
+    }
+  }, { threshold: 0.55 }).observe(stage);
+
+  /* ── sizing: two pages on desktop, one page on phones ── */
+  function measure() {
+    const W = stage.clientWidth;
+    const wasSingle = single;
+    single = W < MOBILE_W;
+    pw = single ? Math.min(W - 24, 520) : Math.min(MAX_PW, Math.floor((W - 24) / 2));
+    book.style.setProperty('--pw', pw + 'px');
+    book.classList.toggle('is-single', single);
+    return wasSingle !== single;
+  }
+
+  function init(keepT) {
+    build();
+    for (let i = 0; i < Math.min(keepT, leaves.length); i++) { prog[i] = 1; tgt[i] = 1; }
+    refresh();
+  }
+
+  let ready = false;
+  new ResizeObserver(() => {
+    const t = turned();
+    const pg = single ? t : (t === 0 ? 0 : 2 * t - 1);
+    if (measure() || !ready) {
+      const t2 = single ? pg : Math.floor((pg + 1) / 2);      // keep your place when the layout switches
+      init(ready ? t2 : 0);
+      ready = true;
+    } else { applyShift(); }
+  }).observe(stage);
+})();
+</script>
 </body>
 </html>
