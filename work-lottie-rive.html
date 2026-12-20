@@ -2,31 +2,331 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Graphy Vector Studio | Home</title>
+  <title>Graphy Vector Studio | Web Animation</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  
+
   <link rel="stylesheet" href="assets/css/styles.css" />
-  
+
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="./assets/Favicon/favicon-small.svg">
   <link rel="icon" type="image/png" sizes="512x512" href="./assets/Favicon/favicon-big.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/Favicon/apple-touch-icon.png">
   <meta name="theme-color" content="#000000">
-  
+
+
+<style>
+/* Lottie & Rive page — every class is prefixed lr- */
+.section.lr-sec{padding:5rem 0}
+.lr-head{margin:0 0 2.6rem;max-width:780px}
+.lr-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.lr-h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin:.5rem 0 .8rem}
+.lr-lead{color:var(--muted-light);line-height:1.7;margin:0;font-size:.97rem;max-width:620px}
+.lr-head.center .lr-lead{margin-left:auto;margin-right:auto}
+.lr-card{background:#0a0a0a;border:1px solid var(--border-dark);border-radius:var(--radius-lg);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.lr-fail::after{content:"Animation couldn't load";position:absolute;inset:0;display:grid;place-items:center;font-size:.75rem;color:#888}
+
+/* shared: floating chip */
+.lr-chip{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#d4d4d4;background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:.3rem .7rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ═══════ 1 · HERO ═══════ */
+.lr-hero{--px:0;--py:0;position:relative}
+.lr-hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:3rem;align-items:center}
+.lr-hero-copy h1{font-size:clamp(2.5rem,5vw,3.9rem);line-height:1.02;letter-spacing:-.04em;margin:.4rem 0 1.1rem;font-weight:800}
+.lr-hero-copy .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.lr-hero-copy .hero-actions .btn img{display:inline-block}
+.lr-hero-meta{display:flex;gap:.45rem;flex-wrap:wrap;margin:1.8rem 0 0;padding:0;list-style:none}
+.lr-hero-meta li{font-size:.72rem;letter-spacing:.06em;color:var(--muted-light);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:.3rem .8rem}
+
+.lr-stage{--mx:50%;--my:45%;position:relative;aspect-ratio:1/1;width:100%;border-radius:32px;isolation:isolate;
+  background:#f1f3f6;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 110px rgba(47,157,255,.18),0 30px 80px rgba(0,0,0,.7)}
+.lr-stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(rgba(0,0,0,.13) 1px,transparent 1.6px) 0 0/22px 22px;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%)}
+.lr-stage::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(380px circle at var(--mx) var(--my),rgba(47,157,255,.2),transparent 62%)}
+.lr-stage-lot{position:absolute;inset:8%;z-index:1;transform:translate(calc(var(--px) * 10px),calc(var(--py) * 10px));transition:transform .25s ease-out}
+.lr-stage-lot svg{display:block;width:100%;height:100%}
+.lr-float{position:absolute;z-index:3;transform:translate(calc(var(--px) * var(--d) * 1px),calc(var(--py) * var(--d) * 1px));transition:transform .3s ease-out}
+.lr-float .lr-chip{display:inline-flex;animation:lr-bob 5s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.lr-float.a{top:9%;left:-3%;--d:-22}
+.lr-float.b{top:20%;right:-2%;--d:18;--dl:-1.4s}
+.lr-float.c{bottom:17%;left:-2%;--d:26;--dl:-2.6s}
+.lr-float.d{bottom:8%;right:4%;--d:-16;--dl:-.8s}
+.lr-chip i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);margin-right:.5rem;align-self:center}
+@keyframes lr-bob{50%{transform:translateY(-9px)}}
+
+/* ═══════ 2 · MOTION LAB ═══════ */
+.lr-lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2rem;align-items:start}
+.lr-view{--vbg:#070707;position:relative;aspect-ratio:6/5;border-radius:var(--radius-lg) var(--radius-lg) 0 0;overflow:hidden;background:var(--vbg);border:1px solid var(--border-dark);border-bottom:0;display:grid;place-items:center;transition:background .35s ease}
+.lr-view[data-bg=dark]{background:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.6px) 0 0/22px 22px,#070707}
+.lr-view[data-bg=light]{background:radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.6px) 0 0/22px 22px,#f1f3f6}
+.lr-view[data-bg=blue]{background:linear-gradient(145deg,#2f9dff,#1569c7)}
+.lr-view[data-bg=check]{background:conic-gradient(#1b1b1b 25%,#262626 0 50%,#1b1b1b 0 75%,#262626 0) 0 0/28px 28px}
+.lr-box{position:relative;width:calc(var(--size,64) * 1% * 0.83);aspect-ratio:1/1;opacity:0;transition:opacity .35s ease,width .2s ease}
+.lr-box.in{opacity:1}
+.lr-box svg{display:block;width:100%;height:100%}
+.lr-view-chips{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:.35rem;flex-wrap:wrap;pointer-events:none}
+.lr-view[data-bg=light] .lr-chip{color:#222;background:rgba(255,255,255,.7);border-color:rgba(0,0,0,.12)}
+
+.lr-ctl{background:#0c0c0c;border:1px solid var(--border-dark);border-radius:0 0 var(--radius-lg) var(--radius-lg);padding:.9rem 1rem 1rem;display:grid;gap:.85rem}
+.lr-r1{display:flex;align-items:center;gap:.8rem}
+.lr-r2{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+.lr-play{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;background:var(--accent);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(47,157,255,.4);transition:transform .15s}
+.lr-play:hover{transform:scale(1.07)}
+.lr-play svg{width:14px;height:14px;fill:#02101f}
+.lr-play .i-play{display:none}.lr-play.paused .i-play{display:block}.lr-play.paused .i-pause{display:none}
+.lr-frame{font-size:.72rem;color:var(--muted-light);font-variant-numeric:tabular-nums;min-width:72px;text-align:right}
+.lr-range{--pct:0%;flex:1;min-width:60px;height:20px;margin:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none;padding:0;border:0;border-radius:0}
+.lr-range::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent) var(--pct),rgba(255,255,255,.16) var(--pct))}
+.lr-range::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.16)}
+.lr-range::-moz-range-progress{height:4px;border-radius:4px;background:var(--accent)}
+.lr-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--accent);margin-top:-5px}
+.lr-range::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
+.lr-range:focus,.lr-range:focus-visible{outline:none;box-shadow:none;background:transparent}
+.lr-grp{display:flex;align-items:center;gap:.5rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-light);font-weight:700}
+.lr-seg{display:flex;gap:2px;background:rgba(255,255,255,.07);border-radius:999px;padding:2px}
+.lr-seg button{border:0;background:transparent;color:#aaa;font:inherit;font-size:.68rem;font-weight:700;padding:.3rem .55rem;border-radius:999px;cursor:pointer;letter-spacing:.02em;text-transform:none}
+.lr-seg button.on{background:#fff;color:#000}
+.lr-size{width:90px}
+.lr-sw{display:flex;gap:.4rem}
+.lr-sw button{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.18);cursor:pointer;padding:0}
+.lr-sw button.on{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
+.lr-sw [data-v=dark]{background:#070707}.lr-sw [data-v=light]{background:#f1f1f1}.lr-sw [data-v=blue]{background:#2f9dff}
+.lr-sw [data-v=check]{background:conic-gradient(#555 25%,#999 0 50%,#555 0 75%,#999 0) 0 0/10px 10px}
+.lr-play:focus-visible,.lr-seg button:focus-visible,.lr-sw button:focus-visible,.lr-tab:focus-visible,.lr-tile:focus-visible,.lr-rt:focus-visible,.lr-switch:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+.lr-tabs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.lr-tab{position:relative;width:100%;display:grid;grid-template-columns:44px 1fr;gap:.8rem;text-align:left;padding:1rem 1.1rem 1.1rem;border-radius:18px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer;overflow:hidden;transition:background .25s,border-color .25s}
+.lr-tab:hover{background:rgba(255,255,255,.035)}
+.lr-tab.on{background:rgba(47,157,255,.07);border-color:rgba(47,157,255,.38)}
+.lr-tab .n{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:rgba(255,255,255,.28);transition:color .25s}
+.lr-tab.on .n{color:var(--accent)}
+.lr-tab .t{font-size:1.02rem;font-weight:700;margin:0 0 .25rem}
+.lr-tab .d{font-size:.84rem;line-height:1.55;color:var(--muted-light);margin:0 0 .6rem}
+.lr-tags{display:flex;gap:.35rem;flex-wrap:wrap}
+.lr-tags span{font-size:.66rem;letter-spacing:.07em;padding:.22rem .6rem;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5)}
+.lr-tab.on .lr-tags span{border-color:rgba(47,157,255,.3);color:rgba(255,255,255,.75)}
+.lr-tab::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:calc(var(--prog,0) * 1%);background:var(--accent);box-shadow:0 0 10px var(--accent);opacity:0}
+.lr-tab.on::after{opacity:1}
+
+.lr-fig{margin:0}
+.lr-cap{margin-top:1rem;font-size:.86rem;color:var(--muted-light);line-height:1.6}
+.lr-cap strong{color:var(--text-light);font-weight:600}
+.lr-yt{position:relative;aspect-ratio:16/9;border-radius:var(--radius-lg);overflow:hidden;background:#0a0a0a;border:1px solid var(--border-dark);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.lr-yt-btn{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;color:#fff;font:inherit;display:grid;place-items:center;
+  background:radial-gradient(60% 80% at 50% 45%,rgba(47,157,255,.22),transparent 70%),repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 14px,transparent 14px 28px),#0a0a0a;background-size:cover;background-position:center}
+.lr-yt-btn .pl{width:76px;height:76px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(47,157,255,.18),0 16px 40px rgba(47,157,255,.5);transition:transform .2s}
+.lr-yt-btn:hover .pl{transform:scale(1.08)}
+.lr-yt-btn .pl svg{width:26px;height:26px;fill:#02101f;margin-left:4px}
+.lr-yt-btn .lb{position:absolute;left:18px;bottom:16px;right:18px;text-align:left;font-weight:700;font-size:1.05rem;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.lr-yt-btn .lb small{display:block;font-weight:500;font-size:.78rem;color:#cfcfcf;margin-top:.15rem}
+.lr-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* ═══════ 4 · WHY MOTION: static vs motion ═══════ */
+.lr-why{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:3rem;align-items:center}
+.lr-switch-wrap{display:flex;align-items:center;gap:.9rem;margin:0 0 1.6rem}
+.lr-switch{position:relative;display:inline-flex;align-items:center;width:156px;height:44px;border-radius:999px;background:#111;border:1px solid var(--border-dark);cursor:pointer;padding:0;font:inherit;color:#aaa}
+.lr-switch span{position:relative;z-index:1;flex:1;text-align:center;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:color .25s}
+.lr-switch::before{content:"";position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:34px;border-radius:999px;background:#fff;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.lr-switch[aria-checked=true]::before{transform:translateX(100%);background:var(--accent)}
+.lr-switch .s{color:#000}.lr-switch[aria-checked=true] .s{color:#aaa}
+.lr-switch[aria-checked=true] .m{color:#02101f}
+.lr-hint{font-size:.78rem;color:var(--muted-light);animation:lr-nudge 1.6s ease-in-out infinite}
+.lr-hint.off{animation:none;opacity:0}
+@keyframes lr-nudge{50%{transform:translateX(5px)}}
+.lr-ben{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.lr-ben li{display:grid;grid-template-columns:68px 1fr;gap:1rem;align-items:center;padding:.7rem .9rem;border-radius:16px;border:1px solid transparent;transition:background .25s,border-color .25s;cursor:default}
+.lr-ben li:hover{background:rgba(47,157,255,.06);border-color:rgba(47,157,255,.3)}
+.lr-ben-i{position:relative;width:68px;height:68px;border-radius:16px;background:#f1f3f6;overflow:hidden}
+.lr-ben-i svg{display:block;width:100%;height:100%}
+.lr-ben h3{margin:0 0 .2rem;font-size:1rem}
+.lr-ben p{margin:0;font-size:.84rem;line-height:1.5;color:var(--muted-light)}
+
+.lr-phonewrap{display:grid;place-items:center;position:relative}
+.lr-phonewrap::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(47,157,255,.22),transparent 70%);z-index:0;filter:blur(10px)}
+.lr-phone{position:relative;z-index:1;width:min(300px,100%);aspect-ratio:9/18;border-radius:42px;background:#0b0b0b;border:8px solid #181818;box-shadow:0 0 0 1px #2a2a2a,0 40px 90px rgba(0,0,0,.7);overflow:hidden}
+.lr-phone::before{content:"";position:absolute;top:8px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:999px;background:#000;z-index:5}
+.lr-screen{position:absolute;inset:0;padding:44px 16px 18px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,#0f1722,#080a0d 55%)}
+.lr-app-top{display:flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:700}
+.lr-app-top .lg{width:24px;height:24px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#02101f;font-size:.7rem;font-weight:800}
+.lr-app-top .sp{flex:1}
+.lr-app-top .bl{width:8px;height:8px;border-radius:50%;background:#ff5a5f}
+.lr-steps{display:flex;gap:6px;margin-top:4px}
+.lr-steps span{position:relative;flex:1;height:5px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
+.lr-steps span::after{content:"";position:absolute;inset:0;width:0;background:var(--accent);border-radius:5px}
+.lr-steps span:first-child::after{width:100%}
+.lr-screen h4{margin:6px 0 0;font-size:1.12rem;line-height:1.25;letter-spacing:-.01em}
+.lr-screen .sub{margin:-6px 0 0;font-size:.72rem;color:var(--muted-light)}
+.lr-feature{position:relative;display:flex;align-items:center;gap:.7rem;padding:.8rem;border-radius:16px;background:#121a25;border:1px solid rgba(255,255,255,.08)}
+.lr-fi{width:38px;height:38px;border-radius:12px;background:rgba(47,157,255,.18);display:grid;place-items:center;flex:0 0 auto}
+.lr-fi svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lr-feature b{font-size:.84rem;display:block}.lr-feature small{font-size:.68rem;color:var(--muted-light)}
+.lr-feature .new{margin-left:auto;font-size:.58rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:#02101f;border-radius:999px;padding:.2rem .5rem}
+.lr-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lr-rows li{display:flex;align-items:center;gap:.6rem;padding:.55rem .65rem;border-radius:12px;background:rgba(255,255,255,.04)}
+.lr-rows li::before{content:"";width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.1);flex:0 0 auto}
+.lr-rows li i{display:block;height:7px;border-radius:5px;background:rgba(255,255,255,.16)}
+.lr-rows li i:first-child{width:58%}
+.lr-rows li div{flex:1;display:grid;gap:6px}
+.lr-rows li div i:last-child{width:34%;opacity:.6}
+.lr-cta{position:relative;margin-top:auto;height:46px;border:0;border-radius:14px;background:var(--accent);color:#02101f;font:inherit;font-weight:800;font-size:.88rem;overflow:hidden;cursor:default}
+.lr-cta .a,.lr-cta .b{position:absolute;inset:0;display:grid;place-items:center}
+.lr-cta .b{opacity:0}
+.lr-phone [data-part]{transition:opacity .3s ease,transform .3s ease,filter .3s ease}
+.lr-phone[data-focus] [data-part]{opacity:.3;filter:saturate(.4)}
+.lr-phone[data-focus=steps] [data-part=steps],.lr-phone[data-focus=feature] [data-part=feature],
+.lr-phone[data-focus=cta] [data-part=cta],.lr-phone[data-focus=rows] [data-part=rows]{opacity:1;filter:none;transform:scale(1.03)}
+
+/* motion ON */
+.lr-phone.on .lr-steps span::after{animation:lr-fill 8s ease-in-out infinite;animation-delay:calc(var(--i) * 2s)}
+.lr-phone.on .lr-steps span:first-child::after{width:0}
+.lr-phone.on .lr-feature{animation:lr-glow 2.4s ease-in-out infinite}
+.lr-phone.on .lr-fi{animation:lr-pop 2.4s ease-in-out infinite}
+.lr-phone.on .lr-rows li{animation:lr-row 8s ease-out infinite;animation-delay:calc(var(--i) * .18s)}
+.lr-phone.on .lr-rows li i{background:linear-gradient(90deg,rgba(255,255,255,.12) 20%,rgba(255,255,255,.3) 50%,rgba(255,255,255,.12) 80%) 0 0/200% 100%;animation:lr-shim 1.6s linear infinite}
+.lr-phone.on .lr-cta{animation:lr-ctabg 8s ease-in-out infinite}
+.lr-phone.on .lr-cta .a{animation:lr-a 8s ease-in-out infinite}
+.lr-phone.on .lr-cta .b{animation:lr-b 8s ease-in-out infinite}
+@keyframes lr-fill{0%{width:0}22%{width:100%}90%{width:100%}100%{width:0}}
+@keyframes lr-glow{0%,100%{box-shadow:0 0 0 0 rgba(47,157,255,0);border-color:rgba(255,255,255,.08)}50%{box-shadow:0 0 0 6px rgba(47,157,255,.14),0 0 30px rgba(47,157,255,.3);border-color:rgba(47,157,255,.6)}}
+@keyframes lr-pop{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.14) rotate(-6deg)}}
+@keyframes lr-row{0%{opacity:0;transform:translateX(26px)}10%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-14px)}}
+@keyframes lr-shim{to{background-position:-200% 0}}
+@keyframes lr-ctabg{0%,52%{background:var(--accent);transform:scale(1)}56%{transform:scale(.96)}60%,90%{background:#22c55e;transform:scale(1)}100%{background:var(--accent)}}
+@keyframes lr-a{0%,52%{opacity:1;transform:none}58%,92%{opacity:0;transform:translateY(-12px)}100%{opacity:1;transform:none}}
+@keyframes lr-b{0%,52%{opacity:0;transform:translateY(12px)}58%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(-12px)}}
+
+/* ═══════ 10 · CTA ═══════ */
+.lr-cta-box{position:relative;overflow:hidden;text-align:center;padding:clamp(2.2rem,5vw,4rem) 1.5rem;isolation:isolate}
+.lr-cta-box::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 90% at 50% 0%,rgba(47,157,255,.22),transparent 70%)}
+.lr-cta-box h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.035em;margin:0 0 1rem;line-height:1.1}
+.lr-cta-box p{max-width:560px;margin:0 auto 1rem;color:var(--muted-light);line-height:1.7}
+.lr-cta-box .btn{margin-top:.8rem}
+/* lab: compact tabs */
+.lr-tab .d,.lr-tab .lr-tags{display:none}
+.lr-tab.on .d,.lr-tab.on .lr-tags{display:block}
+.lr-tab.on .lr-tags{display:flex}
+.lr-tab{padding:.8rem 1.1rem .9rem}
+.lr-tab .t{margin:0}.lr-tab.on .t{margin:0 0 .25rem}
+.lr-copy{border:1px solid rgba(255,255,255,.16);background:transparent;color:#ddd;font:inherit;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.4rem .8rem;cursor:pointer;transition:all .2s}
+.lr-copy:hover{border-color:var(--accent);color:#fff}
+.lr-copy.ok{background:var(--accent);border-color:var(--accent);color:#02101f}
+.lr-copy:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* what is lottie */
+.lr-what{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:2rem;align-items:center}
+.lr-facts{display:grid;gap:.8rem}
+.lr-fact{padding:1.1rem 1.2rem;border-radius:18px;border:1px solid var(--border-dark);background:#0a0a0a}
+.lr-fact b{display:block;font-size:1.02rem;margin-bottom:.2rem}
+.lr-fact span{font-size:.86rem;line-height:1.55;color:var(--muted-light)}
+
+/* what we create (static) */
+.lr-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.lr-c{padding:1.5rem;border-radius:24px;border:1px solid var(--border-dark);background:#0a0a0a;transition:border-color .3s,transform .3s}
+.lr-c:hover{border-color:rgba(47,157,255,.5);transform:translateY(-3px)}
+.lr-ic{width:48px;height:48px;border-radius:14px;background:rgba(47,157,255,.12);border:1px solid rgba(47,157,255,.3);display:grid;place-items:center;margin-bottom:1.1rem}
+.lr-ic svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lr-c .no{font-size:.7rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.lr-c h3{margin:.3rem 0 .4rem;font-size:1.1rem;letter-spacing:-.015em}
+.lr-c p{margin:0;color:var(--muted-light);font-size:.88rem;line-height:1.6}
+
+/* where it works (static) */
+.lr-where{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.lr-w{padding:1.6rem;border-radius:24px;border:1px solid var(--border-dark);background:#0a0a0a}
+.lr-w h3{margin:0 0 .5rem;font-size:1.3rem;letter-spacing:-.025em}
+.lr-w>p{margin:0 0 1rem;color:var(--muted-light);line-height:1.65;font-size:.92rem}
+.lr-w ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.lr-w li{display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;line-height:1.5}
+.lr-w li::before{content:"";flex:0 0 auto;width:18px;height:18px;margin-top:2px;border-radius:50%;background:rgba(47,157,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f9dff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+
+/* process (static) */
+.lr-tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;padding-top:3.4rem}
+.lr-tl::before{content:"";position:absolute;top:34px;left:12.5%;right:12.5%;height:2px;background:linear-gradient(90deg,var(--accent),rgba(47,157,255,.25))}
+.lr-st{position:relative;text-align:center}
+.lr-node{position:absolute;top:-3.4rem;left:50%;margin-left:-26px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#07121d;border:2px solid var(--accent);box-shadow:0 0 0 7px rgba(47,157,255,.12)}
+.lr-node img{width:24px;height:24px}
+.lr-st .no{display:block;font-size:.68rem;letter-spacing:.16em;color:var(--accent);font-weight:700;margin:.4rem 0 .3rem}
+.lr-st h4{margin:0 0 .4rem;font-size:1.1rem}
+.lr-st p{margin:0 auto;max-width:15em;font-size:.86rem;line-height:1.55;color:var(--muted-light)}
+
+/* lottie plays, rive reacts */
+.lr-rv{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:1.4rem;align-items:stretch}
+.lr-rstage{position:relative;min-height:420px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-dark);background:radial-gradient(60% 70% at 50% 45%,rgba(47,157,255,.16),transparent 70%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.6px) 0 0/22px 22px,#070707;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.lr-rstage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:none}
+.lr-rstage .tag{position:absolute;top:14px;left:14px;z-index:2}
+.lr-rhint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;display:flex;gap:.5rem;align-items:center;font-size:.74rem;color:#d4d4d4;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:.45rem .95rem;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.lr-rhint i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:lr-bob 1.6s ease-in-out infinite}
+.lr-rstage.touched .lr-rhint{opacity:0}
+.lr-rfb{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:1.5rem;font-size:.86rem;color:var(--muted-light);line-height:1.7}
+.lr-rfb code{color:#fff;background:rgba(255,255,255,.08);border-radius:6px;padding:.1rem .4rem}
+.lr-rstage.nofile .lr-rfb{display:grid}
+.lr-rstage.nofile .tag,.lr-rstage.nofile .lr-rhint{display:none}
+.lr-rside{display:flex;flex-direction:column;gap:1rem}
+.lr-rside .lr-card{padding:1.3rem 1.4rem}
+.lr-rside h3{margin:0 0 .3rem;font-size:1.25rem;letter-spacing:-.025em}
+.lr-rside p{margin:0;color:var(--muted-light);font-size:.88rem;line-height:1.6}
+.lr-cmp{list-style:none;margin:0;padding:0}
+.lr-cmp li{display:grid;grid-template-columns:78px 1fr 1fr;gap:.6rem;padding:.65rem 0;border-top:1px solid rgba(255,255,255,.07);font-size:.8rem;line-height:1.4}
+.lr-cmp li:first-child{border-top:0;padding-top:0;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.lr-cmp li:first-child span:nth-child(3){color:var(--accent)}
+.lr-cmp li span:first-child{color:var(--muted-light);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding-top:.1rem}
+.lr-cmp li:first-child span:first-child{color:transparent}
+.lr-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+.lr-pick div{padding:1.1rem 1.2rem;border-radius:18px;border:1px solid var(--border-dark);background:#0a0a0a;font-size:.88rem;line-height:1.55;color:var(--muted-light)}
+.lr-pick b{display:block;color:#fff;margin-bottom:.25rem}
+
+/* faq */
+.lr-faq{max-width:820px;margin:0 auto;display:grid;gap:.6rem}
+.lr-faq details{border:1px solid var(--border-dark);border-radius:18px;background:#0a0a0a;transition:border-color .25s}
+.lr-faq details[open]{border-color:rgba(47,157,255,.45)}
+.lr-faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.05rem 1.3rem;font-weight:700;font-size:.98rem}
+.lr-faq summary::-webkit-details-marker{display:none}
+.lr-faq summary::after{content:"+";flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);font-size:1.1rem;line-height:1;color:var(--accent);transition:transform .25s}
+.lr-faq details[open] summary::after{content:"–";transform:rotate(180deg)}
+.lr-faq summary:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:18px}
+.lr-faq p{margin:0;padding:0 1.3rem 1.2rem;color:var(--muted-light);line-height:1.65;font-size:.9rem;max-width:62ch}
+
+/* responsive */
+@media (max-width:980px){
+  .lr-hero-in,.lr-lab,.lr-what,.lr-why,.lr-rv{grid-template-columns:1fr}
+  .lr-stage{max-width:520px;margin:0 auto}
+  .lr-float.a{left:2%}.lr-float.b{right:2%}.lr-float.c{left:2%}
+  .lr-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lr-pick{grid-template-columns:1fr}
+  .lr-rstage{min-height:360px}
+}
+@media (max-width:720px){
+  .section.lr-sec{padding:3.5rem 0}
+  .lr-cards,.lr-where{grid-template-columns:1fr}
+  .lr-tl{grid-template-columns:1fr;gap:2rem;padding:0 0 0 3.6rem}
+  .lr-tl::before{top:26px;bottom:26px;left:25px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--accent),rgba(47,157,255,.25))}
+  .lr-st{text-align:left}
+  .lr-node{top:0;left:-3.6rem;margin-left:0}
+  .lr-st p{margin:0}
+  .lr-r2{justify-content:flex-start}
+  .lr-rstage{min-height:320px}
+  .lr-rhint{font-size:.68rem}
+  .lr-cmp li{grid-template-columns:64px 1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .lr-float .lr-chip,.lr-hint,.lr-rhint i{animation:none}
+  .lr-stage-lot,.lr-float{transition:none}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between Lottie and Rive?", "acceptedAnswer": {"@type": "Answer", "text": "Lottie plays an animation. Rive reacts to the user. We pick one per project, or use both."}}, {"@type": "Question", "name": "What files will I get?", "acceptedAnswer": {"@type": "Answer", "text": "Optimized .json (or .lottie) for Lottie, and a .riv file for Rive, ready for production."}}, {"@type": "Question", "name": "Will animation slow my site?", "acceptedAnswer": {"@type": "Answer", "text": "No. Files are vector and usually a few KB to a few dozen KB, and they load lazily."}}, {"@type": "Question", "name": "Can you animate my existing brand or illustrations?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We keep your colors, shapes and style, and only add the motion."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Simple animations take a few days. Larger motion systems take longer. Send your screens for a real estimate."}}, {"@type": "Question", "name": "Do you help with putting it on my site?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We send the files with copy-paste code for web, and notes for iOS and Android."}}]}</script>
 </head>
 <body>
 
 <gv-header page="works"></gv-header>
 
 <main class="page">
-<main class="page">
 
-  <!-- HERO -->
-  <section class="section dark hero reveal-on-scroll">
-    <div class="container hero-inner">
-      <div class="hero-copy">
+  <!-- ═══════════════ 1 · HERO ═══════════════ -->
+  <section class="section dark hero lr-hero reveal-on-scroll" id="lrHero">
+    <div class="container lr-hero-in">
+      <div class="lr-hero-copy">
         <p class="eyebrow">Motion with intent</p>
-        <h1>Motion & Lottie Animations</h1>
+        <h1>Motion &amp; <span class="accent-word">Lottie</span> Animations</h1>
         <p class="hero-sub">
           We design lightweight, performance-friendly motion using Lottie and
           modern animation techniques—focused on clarity, usability, and real
@@ -34,229 +334,513 @@
         </p>
         <div class="hero-actions">
           <a href="contact.html" class="btn primary">Discuss Your Project</a>
-          <a href="works.html" class="btn ghost">Download FREE Works on <img src="./assets/icons/lottiefiles.svg" style="width: 150px;"></a>
+          <a href="works.html" class="btn ghost">Download FREE Works on <img src="./assets/icons/lottiefiles.svg" style="width: 150px;" alt="LottieFiles"></a>
         </div>
+        <ul class="lr-hero-meta">
+          <li>Lottie JSON</li><li>Rive</li><li>Web &amp; App ready</li>
+        </ul>
+      </div>
+
+      <div class="lr-stage" id="lrStage">
+        <div class="lr-stage-lot" id="lrHeroLot"></div>
+        <div class="lr-float a"><span class="lr-chip"><i></i>Lottie JSON</span></div>
+        <div class="lr-float b"><span class="lr-chip">Loop ∞</span></div>
+        <div class="lr-float c"><span class="lr-chip">Vector · any size</span></div>
+        <div class="lr-float d"><span class="lr-chip"><i></i>Rive ready</span></div>
       </div>
     </div>
   </section>
 
-  <!-- WHY MOTION -->
-  <section class="section light reveal-on-scroll">
+  <!-- ═══════════════ WHAT IS LOTTIE ═══════════════ -->
+  <section class="section dark lr-sec reveal-on-scroll" id="learn">
     <div class="container">
-      <h2 class="section-title centered">Why Motion Matters</h2>
-      <p class="section-intro centered">
-        Motion is not decoration. When used correctly, it helps users understand,
-        navigate, and trust digital experiences faster.
-      </p>
-
-      <div class="why-grid">
-        <div class="card hover-tilt">
-          <div class="lottie-preview">
-          <lottie-player src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/refs/heads/main/assets/Lottie/explain-complex-ideas.json" loop autoplay>
-          </lottie-player>
-
-        </div>
-          <h3>Explains Complex Ideas</h3>
-        </div>
-
-        <div class="card hover-tilt">
-          <div class="lottie-preview">
-          <lottie-player src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/refs/heads/main/assets/Lottie/guides-attention.json" loop autoplay>
-          </lottie-player>
-
-        </div>
-          <h3>Guides Attention</h3>
-        </div>
-
-        <div class="card hover-tilt">
-          <div class="lottie-preview">
-          <lottie-player src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/refs/heads/main/assets/Lottie/improves-experience.json" loop autoplay>
-          </lottie-player>
-
-        </div>
-          <h3>Improves Experience</h3>
-        </div>
-
-        <div class="card hover-tilt">
-          <div class="lottie-preview">
-          <lottie-player src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/refs/heads/main/assets/Lottie/performance.json" loop autoplay>
-          </lottie-player>
-
-        </div>
-          <h3>Keeps Performance Fast</h3>
+      <header class="lr-head">
+        <p class="eyebrow">Start here</p>
+        <h2 class="lr-h2">What is <span class="accent-word">Lottie?</span></h2>
+        <p class="lr-lead">Watch it in two minutes: what Lottie is, how it works and where it belongs in a real product.</p>
+      </header>
+      <div class="lr-what">
+        <figure class="lr-fig">
+          <!-- 👉 YOUR VIDEO: paste the YouTube ID (the part after v=) into YT_ID in the script at the bottom of the page -->
+          <div class="lr-yt" id="lrYt">
+            <button class="lr-yt-btn" id="lrYtBtn" type="button" aria-label="Play video: What is Lottie?">
+              <span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span>
+              <span class="lb">What is Lottie, and where do you use it?<small id="lrYtSub">Add your video ID to play it here</small></span>
+            </button>
+          </div>
+        </figure>
+        <div class="lr-facts">
+          <div class="lr-fact"><b>Tiny files</b><span>A full animation is often a few KB, not MB.</span></div>
+          <div class="lr-fact"><b>Sharp at any size</b><span>Vector, so it stays crisp on every screen.</span></div>
+          <div class="lr-fact"><b>Plays everywhere</b><span>Web, iOS and Android from one file.</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  
 
-  <section class="section light reveal-on-scroll">
-  <div class="container">
-    <h2 class="section-title centered">Lottie Motion Previews</h2>
-    <p class="section-intro centered">
-      Lightweight, scalable animations designed for real product use —
-      onboarding, UI feedback, and feature explanation.
-    </p>
-
-    <div class="grid services-grid">
-
-      <!-- LOTTIE BLOCK 1 -->
-      <div class="card hover-tilt">
-        <div class="lottie-preview">
-          <lottie-player src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/refs/heads/main/assets/Lottie/onboarding-flow.json" loop autoplay>
-          </lottie-player>
-
-        </div>
-
-        <h4>Onboarding Flow</h4>
-        <p class="muted">
-          Used to explain steps clearly during first-time user experience.
-        </p>
-      </div>
-
-      <!-- LOTTIE BLOCK 2 -->
-      <div class="card hover-tilt">
-        <div class="lottie-preview">
-          <lottie-player src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/refs/heads/main/assets/Lottie/feature-highlight.json" loop autoplay>
-        </div>
-        <h4>Feature Highlight</h4>
-        <p class="muted">
-          Focuses user attention on key functionality without text overload.
-        </p>
-      </div>
-
-      <!-- LOTTIE BLOCK 3 -->
-      <div class="card hover-tilt">
-        <div class="lottie-preview">
-          <lottie-player src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/refs/heads/main/assets/Lottie/micro-interactions.json" loop autoplay>
-        </div>
-        <h4>Micro Interaction</h4>
-        <p class="muted">
-          Subtle feedback animations for buttons, success states, and UI events.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-
-
-
-<section class="section light reveal-on-scroll">
-  <div class="container">
-    <h2 class="section-title centered">How Motion Solves Real Problems</h2>
-    <p class="section-intro centered">
-      A typical example of how we apply motion design in real-world projects.
-    </p>
-
-    <div class="card-lg">
-
-        <img src="./assets/img/lottie-roadMap.webp" alt="" srcset="">
-
-    </div>
-  </div>
-</section>
-
-
-
-  <!-- WHAT WE DELIVER -->
-  <section class="section dark reveal-on-scroll">
+  <!-- ═══════════════ 2 · MOTION LAB ═══════════════ -->
+  <section class="section dark lr-sec reveal-on-scroll" id="lab">
     <div class="container">
-      <h2 class="section-title centered">What We Create</h2>
-      <p class="section-intro centered">
-        Motion assets designed for real-world use—not just visuals.
-      </p>
+      <header class="lr-head">
+        <p class="eyebrow">Motion Lab</p>
+        <h2 class="lr-h2">Play with <span class="accent-word">real</span> animations.</h2>
+        <p class="lr-lead">Lightweight, scalable animations designed for real product use — onboarding, UI feedback and feature explanation. Scrub them, speed them up, resize them, try them on any background.</p>
+      </header>
 
-      <div class="grid services-grid">
-        <div class="card service-card hover-tilt">Lottie Animations for Web & Apps</div>
-        <div class="card service-card hover-tilt">UI Micro-interactions</div>
-        <div class="card service-card hover-tilt">Product & Feature Walkthroughs</div>
-        <div class="card service-card hover-tilt">Landing Page Hero Animations</div>
-        <div class="card service-card hover-tilt">Icon & Illustration Animation</div>
-        <div class="card service-card hover-tilt">Interactive Motion Systems</div>
+      <div class="lr-lab">
+        <div>
+          <div class="lr-view" id="labView" data-bg="light">
+            <div class="lr-box" id="labBox"></div>
+            <div class="lr-view-chips" id="labSpecs"></div>
+          </div>
+          <div class="lr-ctl">
+            <div class="lr-r1">
+              <button class="lr-play" id="labPlay" type="button" aria-label="Play or pause">
+                <svg class="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></svg>
+                <svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+              </button>
+              <input class="lr-range" id="labRange" type="range" min="0" max="100" step="0.1" value="0" aria-label="Scrub timeline" />
+              <span class="lr-frame" id="labFrame">000 / 000</span>
+            </div>
+            <div class="lr-r2">
+              <div class="lr-grp">Speed
+                <div class="lr-seg" id="labSpeed"><button type="button" data-s="0.5">.5×</button><button type="button" data-s="1" class="on">1×</button><button type="button" data-s="2">2×</button></div>
+              </div>
+              <div class="lr-grp">Size
+                <input class="lr-range lr-size" id="labSize" type="range" min="30" max="90" value="64" aria-label="Animation size" />
+                <span id="labSizeV" style="min-width:2.4em">64%</span>
+              </div>
+              <button class="lr-copy" id="labCopy" type="button">Copy embed code</button>
+              <div class="lr-grp">Bg
+                <div class="lr-sw" id="labBg">
+                  <button type="button" data-v="light" class="on" aria-label="Light background"></button>
+                  <button type="button" data-v="dark" aria-label="Dark background"></button>
+                  <button type="button" data-v="blue" aria-label="Blue background"></button>
+                  <button type="button" data-v="check" aria-label="Transparency grid"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ol class="lr-tabs" id="labTabs"></ol>
       </div>
     </div>
   </section>
 
-  <!-- WHERE IT WORKS -->
-  <section class="section light reveal-on-scroll">
+  <!-- ═══════════════ 4 · WHY MOTION: static vs motion ═══════════════ -->
+  <section class="section dark lr-sec reveal-on-scroll" id="why">
     <div class="container">
-      <h2 class="section-title centered">Where This Works Best</h2>
-      <p class="section-intro centered">
-        Our motion approach adapts across industries and platforms where clarity
-        and experience matter.
-      </p>
+      <div class="lr-why">
+        <div>
+          <header class="lr-head" style="margin-bottom:1.6rem">
+            <p class="eyebrow">Why motion matters</p>
+            <h2 class="lr-h2">Motion is not <span class="accent-word">decoration.</span></h2>
+            <p class="lr-lead">When used correctly, it helps users understand, navigate and trust digital experiences faster. Flip the switch and see the same screen both ways.</p>
+          </header>
 
-      <div class="grid services-grid">
-        <div class="card service-card hover-tilt">SaaS & AI Platforms</div>
-        <div class="card service-card hover-tilt">Web Applications</div>
-        <div class="card service-card hover-tilt">Fintech & Dashboards</div>
-        <div class="card service-card hover-tilt">Education & Health Platforms</div>
-        <div class="card service-card hover-tilt">Startup Websites</div>
-        <div class="card service-card hover-tilt">Brand & Marketing Sites</div>
+          <div class="lr-switch-wrap">
+            <button class="lr-switch" id="lrSwitch" type="button" role="switch" aria-checked="false" aria-label="Turn motion on">
+              <span class="s">Static</span><span class="m">Motion</span>
+            </button>
+            <span class="lr-hint" id="lrHint">← Flip it</span>
+          </div>
+
+          <ul class="lr-ben" id="lrBen">
+            <li data-focus="steps"><div class="lr-ben-i" data-lot="explain-complex-ideas"></div><div><h3>Explains Complex Ideas</h3><p>Progress and steps make a flow obvious at a glance.</p></div></li>
+            <li data-focus="feature"><div class="lr-ben-i" data-lot="guides-attention"></div><div><h3>Guides Attention</h3><p>A pulse on the right feature beats a paragraph of text.</p></div></li>
+            <li data-focus="cta"><div class="lr-ben-i" data-lot="improves-experience"></div><div><h3>Improves Experience</h3><p>Buttons that answer back feel finished and trustworthy.</p></div></li>
+            <li data-focus="rows"><div class="lr-ben-i" data-lot="performance"></div><div><h3>Keeps Performance Fast</h3><p>Content that loads in with intent feels quicker than it is.</p></div></li>
+          </ul>
+        </div>
+
+        <div class="lr-phonewrap">
+          <div class="lr-phone" id="lrPhone">
+            <div class="lr-screen">
+              <div class="lr-app-top"><span class="lg">V</span>Your App<span class="sp"></span><span class="bl"></span></div>
+              <div class="lr-steps" data-part="steps"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span></div>
+              <h4>Let's set up your workspace</h4>
+              <p class="sub">Step 1 of 3</p>
+              <div class="lr-feature" data-part="feature">
+                <span class="lr-fi"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg></span>
+                <span><b>Smart reports</b><small>Auto-built every week</small></span>
+                <span class="new">New</span>
+              </div>
+              <ul class="lr-rows" data-part="rows">
+                <li style="--i:0"><div><i></i><i></i></div></li>
+                <li style="--i:1"><div><i></i><i></i></div></li>
+                <li style="--i:2"><div><i></i><i></i></div></li>
+              </ul>
+              <button class="lr-cta" data-part="cta" type="button" tabindex="-1" aria-hidden="true"><span class="a">Continue</span><span class="b">✓ All set</span></button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- PROCESS -->
-  <section class="section dark reveal-on-scroll">
+  <!-- ═══════════════ LOTTIE PLAYS, RIVE REACTS ═══════════════ -->
+  <section class="section dark lr-sec reveal-on-scroll" id="vs">
     <div class="container">
-      <h2 class="section-title centered">How We Approach Motion</h2>
+      <header class="lr-head">
+        <p class="eyebrow">Lottie vs Rive</p>
+        <h2 class="lr-h2">Lottie plays. <span class="accent-word">Rive reacts.</span></h2>
+        <p class="lr-lead">Lottie is a recording that plays back. Rive is a living component that answers the user. Try the live one below.</p>
+      </header>
 
-      <div class="roadmap-grid">
-        <div class="roadmap-step">
-          <div class="step-num"><img src="./assets/icons/LottiePage/understand.svg"></div>
-          <h4>Understand</h4>
-          <p>We study the product, flow, and user goals.</p>
+      <div class="lr-rv">
+        <!-- 👉 YOUR RIVE FILE: set RIVE_SRC (and RIVE_SM) in the script at the bottom of the page -->
+        <div class="lr-rstage" id="riveBox">
+          <span class="lr-chip tag"><i></i>Live · Rive</span>
+          <canvas id="riveCanvas" aria-label="Interactive Rive animation"></canvas>
+          <div class="lr-rhint"><i></i>Move your mouse or tap it</div>
+          <div class="lr-rfb"><div>Add your <code>.riv</code> file to play it here.<br>Set <code>RIVE_SRC</code> in the page script.</div></div>
         </div>
 
-        <div class="roadmap-step">
-          <div class="step-num"><img src="./assets/icons/HomePage/Execute.svg"></div>
-          <h4>Define</h4>
-          <p>We identify where motion adds clarity—not noise.</p>
+        <div class="lr-rside">
+          <div class="lr-card">
+            <h3>It reacts to you</h3>
+            <p>Rive uses state machines. Hover, click and values change what it does, so one file can be a button, a character or a whole component.</p>
+          </div>
+          <div class="lr-card">
+            <ul class="lr-cmp">
+              <li><span></span><span>Lottie</span><span>Rive</span></li>
+              <li><span>Does</span><span>Plays on its own</span><span>Reacts to input</span></li>
+              <li><span>Made in</span><span>After Effects</span><span>Rive editor</span></li>
+              <li><span>File</span><span>.json</span><span>.riv</span></li>
+              <li><span>Best for</span><span>Onboarding, feedback, explainers</span><span>Buttons, characters, game-like UI</span></li>
+            </ul>
+          </div>
         </div>
+      </div>
 
-        <div class="roadmap-step">
-          <div class="step-num"><img src="./assets/icons/HomePage/design.svg"></div>
-          <h4>Design</h4>
-          <p>We create purposeful, minimal animations.</p>
-        </div>
-
-        <div class="roadmap-step">
-          <div class="step-num"><img src="./assets/icons/HomePage/deliver.svg"></div>
-          <h4>Deliver</h4>
-          <p>Optimized Lottie files ready for production.</p>
-        </div>
+      <div class="lr-pick">
+        <div><b>Pick Lottie when</b>the animation plays on its own: onboarding, success states, explainers.</div>
+        <div><b>Pick Rive when</b>the animation has to react to the user, like a button, toggle or character.</div>
+        <div><b>Not sure?</b>Send us the screen. We'll tell you which fits and why.</div>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="section light reveal-on-scroll">
-    <div class="container card-lg">
-      <h2>Not Sure Where Motion Fits?</h2>
-      <p>
-        You don’t need animation everywhere. Often, one or two well-placed
-        motion elements make the biggest difference.
-      </p>
-      <p>
-        If you want a second opinion, we’re happy to review a screen or idea
-        and suggest where motion can help.
-      </p>
-      <a href="contact.html" class="btn primary">Start a Conversation</a>
+
+  <!-- ═══════════════ WHAT WE CREATE (static) ═══════════════ -->
+  <section class="section dark lr-sec reveal-on-scroll" id="create">
+    <div class="container">
+      <header class="lr-head">
+        <p class="eyebrow">What we create</p>
+        <h2 class="lr-h2">Motion assets built for <span class="accent-word">real use.</span></h2>
+        <p class="lr-lead">Not just visuals. Every piece has a job in your product.</p>
+      </header>
+      <div class="lr-cards">
+        <article class="lr-c"><div class="lr-ic"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><span class="no">01</span><h3>Lottie Animations for Web &amp; Apps</h3><p>Lightweight JSON that plays natively in browsers, iOS and Android.</p></article>
+        <article class="lr-c"><div class="lr-ic"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><circle cx="16" cy="12" r="2"/></svg></div><span class="no">02</span><h3>UI Micro-interactions</h3><p>Buttons, toggles and success states that answer back.</p></article>
+        <article class="lr-c"><div class="lr-ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.5l4 3M13.5 13.5l4 3"/></svg></div><span class="no">03</span><h3>Product &amp; Feature Walkthroughs</h3><p>Show how it works in seconds, with no wall of text.</p></article>
+        <article class="lr-c"><div class="lr-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h6"/></svg></div><span class="no">04</span><h3>Landing Page Hero Animations</h3><p>A first screen that earns the scroll.</p></article>
+        <article class="lr-c"><div class="lr-ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6 6.5.5-5 4.2 1.6 6.3L12 16.5 6.4 20l1.6-6.3-5-4.2L9.5 9z"/></svg></div><span class="no">05</span><h3>Icon &amp; Illustration Animation</h3><p>Static assets, brought to life and kept on-brand.</p></article>
+        <article class="lr-c"><div class="lr-ic"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></div><span class="no">06</span><h3>Interactive Motion Systems</h3><p>One motion language, consistent across every screen, built in Rive when it needs to react.</p></article>
+      </div>
     </div>
   </section>
 
-</main>
+
+  <!-- ═══════════════ WHERE IT WORKS (static) ═══════════════ -->
+  <section class="section dark lr-sec reveal-on-scroll" id="where">
+    <div class="container">
+      <header class="lr-head">
+        <p class="eyebrow">Where this works best</p>
+        <h2 class="lr-h2">One approach, <span class="accent-word">every industry.</span></h2>
+        <p class="lr-lead">Our motion approach adapts across industries and platforms where clarity and experience matter.</p>
+      </header>
+      <div class="lr-where">
+        <article class="lr-w"><h3>SaaS &amp; AI platforms</h3><p>Complex products need to feel simple in the first minute. Motion shows what the system is doing, so people trust it.</p><ul><li>Thinking and loading states that feel alive</li><li>Walkthroughs that replace long help articles</li><li>Success states that confirm the job is done</li></ul></article>
+        <article class="lr-w"><h3>Fintech &amp; dashboards</h3><p>Numbers are easier to read when they move with purpose. Motion points to what changed and builds confidence in the data.</p><ul><li>Charts that draw in, so trends read instantly</li><li>Counters and deltas that highlight what matters</li><li>Calm feedback on every transaction</li></ul></article>
+        <article class="lr-w"><h3>Education &amp; health platforms</h3><p>Progress should feel earned. Motion rewards small wins, keeps people going and explains routines without jargon.</p><ul><li>Progress rings and streaks that motivate</li><li>Step-by-step guidance for new routines</li><li>Gentle, friendly feedback instead of alerts</li></ul></article>
+        <article class="lr-w"><h3>Startup &amp; brand websites</h3><p>A first impression has a few seconds. Motion gives a site rhythm and personality, and makes the call to action hard to miss.</p><ul><li>Hero reveals that set the tone</li><li>Scroll moments that pace the story</li><li>A call to action that invites the click</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ HOW WE APPROACH MOTION (static) ═══════════════ -->
+  <section class="section dark lr-sec reveal-on-scroll" id="process">
+    <div class="container">
+      <header class="lr-head center">
+        <p class="eyebrow">How we approach motion</p>
+        <h2 class="lr-h2">Four steps, <span class="accent-word">no noise.</span></h2>
+      </header>
+      <div class="lr-tl">
+        <div class="lr-st"><div class="lr-node"><img src="./assets/icons/LottiePage/understand.svg" alt=""></div><span class="no">01</span><h4>Understand</h4><p>We study the product, flow, and user goals.</p></div>
+        <div class="lr-st"><div class="lr-node"><img src="./assets/icons/HomePage/Execute.svg" alt=""></div><span class="no">02</span><h4>Define</h4><p>We identify where motion adds clarity—not noise.</p></div>
+        <div class="lr-st"><div class="lr-node"><img src="./assets/icons/HomePage/design.svg" alt=""></div><span class="no">03</span><h4>Design</h4><p>We create purposeful, minimal animations.</p></div>
+        <div class="lr-st"><div class="lr-node"><img src="./assets/icons/HomePage/deliver.svg" alt=""></div><span class="no">04</span><h4>Deliver</h4><p>Optimized Lottie files ready for production.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ FAQ ═══════════════ -->
+  <section class="section dark lr-sec reveal-on-scroll" id="faq">
+    <div class="container">
+      <header class="lr-head center">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="lr-h2">Quick <span class="accent-word">answers.</span></h2>
+      </header>
+      <div class="lr-faq">
+        <details><summary>What is the difference between Lottie and Rive?</summary><p>Lottie plays an animation. Rive reacts to the user. We pick one per project, or use both.</p></details>
+        <details><summary>What files will I get?</summary><p>Optimized .json (or .lottie) for Lottie, and a .riv file for Rive, ready for production.</p></details>
+        <details><summary>Will animation slow my site?</summary><p>No. Files are vector and usually a few KB to a few dozen KB, and they load lazily.</p></details>
+        <details><summary>Can you animate my existing brand or illustrations?</summary><p>Yes. We keep your colors, shapes and style, and only add the motion.</p></details>
+        <details><summary>How long does it take?</summary><p>Simple animations take a few days. Larger motion systems take longer. Send your screens for a real estimate.</p></details>
+        <details><summary>Do you help with putting it on my site?</summary><p>Yes. We send the files with copy-paste code for web, and notes for iOS and Android.</p></details>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ 10 · CTA ═══════════════ -->
+  <section class="section dark lr-sec reveal-on-scroll">
+    <div class="container">
+      <div class="lr-card lr-cta-box">
+        <h2>Not Sure Where <span class="accent-word">Motion</span> Fits?</h2>
+        <p>You don’t need animation everywhere. Often, one or two well-placed motion elements make the biggest difference.</p>
+        <p>If you want a second opinion, we’re happy to review a screen or idea and suggest where motion can help.</p>
+        <a href="contact.html" class="btn primary">Start a Conversation</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <gv-footer></gv-footer>
 
-<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js"></script>
 <script src="assets/js/components.js"></script>
 <script src="assets/js/script.js" defer></script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   PAGE SCRIPT — settings you can edit are in this block
+═══════════════════════════════════════════════════════════ */
+var YT_ID     = '2e0svS9AHsQ';   /* 👉 your YouTube video ID, e.g. 'dQw4w9WgXcQ' (the part after v=). Empty = placeholder */
+var RIVE_SRC  = 'https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/2cb2aeb35c29144c682c67bdbfb096229a59595d/assets/Lottie/cat-button-rive.riv';   /* 👉 replace with your cat: 'assets/rive/cat.riv'. Empty = shows "add your file" note */
+var RIVE_SM   = '';   /* 👉 state machine name inside your .riv (needed for it to react). For your cat, copy the name from the Rive editor */
+
+(function () {
+  'use strict';
+
+  var BASE = 'https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/refs/heads/main/assets/Lottie/';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, c){ return (c || document).querySelector(s); }
+  function $$(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function pad(n){ n = Math.max(0, Math.round(n)); return ('00' + n).slice(-3); }
+
+  /* ── Lottie helpers (one fetch per file, shared everywhere) ── */
+  var cache = {};
+  function getLot(name){
+    return cache[name] || (cache[name] = fetch(BASE + name + '.json').then(function(r){
+      if (!r.ok) throw new Error(r.status); return r.text();
+    }));
+  }
+  /* Your files have a white "White Solid" layer baked in. Strip it so the
+     artwork sits on whatever stage it is placed on (and the Bg switcher works). */
+  function lotData(t){
+    var d = JSON.parse(t);
+    function white(c){ c = (c || '').toLowerCase(); return c === '#ffffff' || c === '#f3f3f3'; }
+    function clean(ls){ return (ls || []).filter(function(l){ return !(l.ty === 1 && white(l.sc)); }); }
+    d.layers = clean(d.layers);
+    (d.assets || []).forEach(function(a){ if (a.layers) a.layers = clean(a.layers); });
+    return d;
+  }
+  function mountLot(name, el, o){
+    o = o || {};
+    return getLot(name).then(function(t){
+      var d = lotData(t);
+      var a = lottie.loadAnimation({ container: el, renderer: 'svg', loop: o.loop !== false,
+        autoplay: !!o.autoplay && !reduce, animationData: d,
+        rendererSettings: { preserveAspectRatio: 'xMidYMid meet' } });
+      a.__bytes = t.length; a.__w = d.w; a.__h = d.h;
+      return a;
+    }).catch(function(){ el.classList.add('lr-fail'); return null; });
+  }
+  function poster(a, ratio){
+    if (!a) return;
+    function go(){ a.goToAndStop(Math.round((a.totalFrames || 1) * (ratio == null ? .5 : ratio)), true); }
+    if (a.isLoaded) go(); else a.addEventListener('DOMLoaded', go);
+  }
+  function whenNear(el, fn, margin){
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function(e){ if (e[0].isIntersecting) { io.disconnect(); fn(); } }, { rootMargin: margin || '250px' });
+    io.observe(el);
+  }
+
+  /* ═══ 1 · HERO ═══ */
+  (function(){
+    var hero = $('#lrHero'), stage = $('#lrStage'), lot = $('#lrHeroLot');
+    if (!hero) return;
+    mountLot('onboarding-flow', lot, { autoplay: true }).then(function(a){ if (reduce) poster(a, .6); });
+    hero.addEventListener('pointermove', function(e){
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5) * 2);
+      hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5) * 2);
+      var s = stage.getBoundingClientRect();
+      stage.style.setProperty('--mx', clamp((e.clientX - s.left) / s.width * 100, 0, 100) + '%');
+      stage.style.setProperty('--my', clamp((e.clientY - s.top) / s.height * 100, 0, 100) + '%');
+    });
+    hero.addEventListener('pointerleave', function(){ hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
+  })();
+
+  /* ═══ 2 · MOTION LAB ═══ */
+  (function(){
+    var tabsEl = $('#labTabs'); if (!tabsEl) return;
+    var FILES = [
+      { f:'onboarding-flow',      t:'Onboarding Flow',     d:'Used to explain steps clearly during first-time user experience.',       tags:['Onboarding','Product'] },
+      { f:'feature-highlight',    t:'Feature Highlight',   d:'Focuses user attention on key functionality without text overload.',     tags:['Feature','Attention'] },
+      { f:'micro-interactions',   t:'Micro Interaction',   d:'Subtle feedback animations for buttons, success states, and UI events.', tags:['Feedback','UI'] },
+      { f:'explain-complex-ideas',t:'Explains Complex Ideas',d:'Turns a hard-to-explain flow into something you can watch.',           tags:['Explainer'] },
+      { f:'guides-attention',     t:'Guides Attention',    d:'Pulls the eye to what matters, without extra text.',                     tags:['Focus','UX'] },
+      { f:'improves-experience',  t:'Improves Experience', d:'Small touches that make an interface feel responsive.',                  tags:['UX','Polish'] },
+      { f:'performance',          t:'Keeps Performance Fast',d:'Vector files that stay light and run smooth.',                         tags:['Speed','Vector'] }
+    ];
+    var box = $('#labBox'), view = $('#labView'), specs = $('#labSpecs'), play = $('#labPlay'),
+        rng = $('#labRange'), fr = $('#labFrame'), sizeR = $('#labSize'), sizeV = $('#labSizeV');
+    var anim = null, cur = -1, speed = 1, userPaused = false, tok = 0, visible = true, rows = [];
+
+    FILES.forEach(function(it, i){
+      var li = document.createElement('li');
+      li.innerHTML = '<button class="lr-tab" type="button"><span class="n">0' + (i+1) + '</span><span><p class="t">' + it.t + '</p><p class="d">' + it.d +
+        '</p><span class="lr-tags">' + it.tags.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</span></span></button>';
+      li.firstChild.addEventListener('click', function(){ select(i); });
+      tabsEl.appendChild(li); rows.push(li.firstChild);
+    });
+
+    function setIcon(){ play.classList.toggle('paused', !anim || anim.isPaused); }
+    function ui(f){
+      if (!anim) return;
+      var total = anim.totalFrames || 1, pct = Math.min(100, f / total * 100);
+      rng.value = f; rng.style.setProperty('--pct', pct + '%');
+      fr.textContent = pad(f) + ' / ' + pad(total);
+      if (rows[cur]) rows[cur].style.setProperty('--prog', pct);
+    }
+    function select(i){
+      var my = ++tok;
+      box.classList.remove('in');
+      getLot(FILES[i].f).then(function(t){
+        if (my !== tok) return;
+        if (anim) anim.destroy();
+        box.innerHTML = ''; cur = i;
+        var d = lotData(t);
+        var a = anim = lottie.loadAnimation({ container: box, renderer: 'svg', loop: true,
+          autoplay: !reduce && !userPaused && visible, animationData: d, rendererSettings: { preserveAspectRatio: 'xMidYMid meet' } });
+        function init(){
+          rng.max = a.totalFrames; a.setSpeed(speed);
+          var kb = t.length / 1024;
+          specs.innerHTML = '<span class="lr-chip">' + Math.round(a.frameRate) + ' fps</span><span class="lr-chip">' + (a.totalFrames / a.frameRate).toFixed(1) +
+            ' s</span><span class="lr-chip">' + a.totalFrames + ' frames</span><span class="lr-chip">' + (kb < 10 ? kb.toFixed(1) : Math.round(kb)) + ' KB</span><span class="lr-chip">' + d.w + '×' + d.h + '</span>';
+          if (reduce) a.goToAndStop(Math.round(a.totalFrames * .55), true);
+          ui(reduce ? a.totalFrames * .55 : 0); setIcon();
+          requestAnimationFrame(function(){ box.classList.add('in'); });
+        }
+        if (a.isLoaded) init(); else a.addEventListener('DOMLoaded', init);
+        a.addEventListener('enterFrame', function(e){ if (a === anim) ui(e.currentTime); });
+      }).catch(function(){ box.classList.add('lr-fail'); });
+      rows.forEach(function(r, k){ r.classList.toggle('on', k === i); if (k !== i) r.style.removeProperty('--prog'); });
+    }
+    var cp = $('#labCopy');
+    cp.addEventListener('click', function(){
+      var code = '<div id="anim" style="width:300px"></div>\n<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js"><\/script>\n<script>\nlottie.loadAnimation({\n  container: document.getElementById("anim"),\n  renderer: "svg", loop: true, autoplay: true,\n  path: "' + FILES[Math.max(cur,0)].f + '.json"\n});\n<\/script>';
+      function done(){ cp.textContent = 'Copied ✓'; cp.classList.add('ok'); setTimeout(function(){ cp.textContent = 'Copy embed code'; cp.classList.remove('ok'); }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, done); else done();
+    });
+    play.addEventListener('click', function(){
+      if (!anim) return;
+      if (anim.isPaused) { anim.play(); userPaused = false; } else { anim.pause(); userPaused = true; }
+      setIcon();
+    });
+    rng.addEventListener('input', function(){
+      if (!anim) return; anim.pause(); userPaused = true; setIcon();
+      anim.goToAndStop(+rng.value, true); ui(+rng.value);
+    });
+    $('#labSpeed').addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      speed = parseFloat(b.dataset.s); if (anim) anim.setSpeed(speed);
+      $$('button', this).forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+    sizeR.addEventListener('input', function(){ box.style.setProperty('--size', sizeR.value); sizeV.textContent = sizeR.value + '%'; });
+    $('#labBg').addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      view.dataset.bg = b.dataset.v; $$('button', this).forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(en){
+        visible = en[0].isIntersecting; if (!anim) return;
+        if (!visible) anim.pause(); else if (!userPaused && !reduce) anim.play();
+        setIcon();
+      }, { threshold: .15 }).observe(view);
+    }
+    whenNear(view, function(){ select(0); }, '300px');
+  })();
+
+  /* ═══ WHAT IS LOTTIE: YouTube facade ═══ */
+  (function(){
+    var yt = $('#lrYt'), btn = $('#lrYtBtn'); if (!yt) return;
+    if (YT_ID) {
+      $('#lrYtSub').textContent = 'Click to play';
+      btn.style.backgroundImage = 'linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.65)),url(https://i.ytimg.com/vi/' + YT_ID + '/hqdefault.jpg)';
+      btn.addEventListener('click', function(){
+if (location.protocol === 'file:') { window.open('https://www.youtube.com/watch?v=' + YT_ID, '_blank'); return; }
+yt.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + YT_ID + '?autoplay=1&rel=0" title="What is Lottie?" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';      });
+    } else { btn.style.cursor = 'default'; }
+  })();
+
+  /* ═══ 4 · STATIC vs MOTION ═══ */
+  (function(){
+    var sw = $('#lrSwitch'), ph = $('#lrPhone'); if (!sw) return;
+    sw.addEventListener('click', function(){
+      var on = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', on); ph.classList.toggle('on', on);
+      $('#lrHint').classList.add('off');
+    });
+    $$('#lrBen li').forEach(function(li){
+      li.addEventListener('pointerenter', function(){ ph.dataset.focus = li.dataset.focus; });
+      li.addEventListener('pointerleave', function(){ delete ph.dataset.focus; });
+    });
+    $$('#lrBen [data-lot]').forEach(function(el){
+      whenNear(el, function(){ mountLot(el.dataset.lot, el, { autoplay: true }).then(function(a){ if (reduce) poster(a, .5); }); });
+    });
+  })();
+
+  /* ═══ LOTTIE PLAYS, RIVE REACTS ═══ */
+  (function(){
+    var box = $('#riveBox'), cv = $('#riveCanvas'); if (!box) return;
+    function fail(){ box.classList.add('nofile'); cv.style.display = 'none'; }
+    if (!RIVE_SRC) { fail(); return; }
+    box.addEventListener('pointerdown', function(){ box.classList.add('touched'); });
+    box.addEventListener('pointermove', function(){ box.classList.add('touched'); }, { once: true });
+    whenNear(box, function(){
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/@rive-app/canvas@2.26.0';
+      s.onload = function(){
+        try {
+          var r;
+          var cfg = { src: RIVE_SRC, canvas: cv, autoplay: true,
+            layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.Center }),
+            onLoad: function(){
+            r.resizeDrawingSurfaceToCanvas();
+            if (!RIVE_SM && r.stateMachineNames && r.stateMachineNames.length) r.play(r.stateMachineNames[0]);
+            console.log('Rive state machines:', r.stateMachineNames, 'animations:', r.animationNames);
+},
+            onLoadError: fail };
+          if (RIVE_SM) cfg.stateMachines = RIVE_SM;
+          r = new rive.Rive(cfg);
+          window.addEventListener('resize', function(){ r.resizeDrawingSurfaceToCanvas(); });
+        } catch (e) { fail(); }
+      };
+      s.onerror = fail;
+      document.head.appendChild(s);
+    });
+  })();
+})();
+</script>
 </body>
 </html>
