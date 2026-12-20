@@ -98,18 +98,24 @@ body {
   padding: 0;
   background: var(--bg-dark);
   color: var(--text-light);
-  overflow-x: hidden;
-  overflow-y: auto;   /* allow natural scrolling */
   scroll-behavior: smooth;  /* smooth scroll effect */
 }
 
 
+html,
+body {
+  overflow-x: hidden;   /* fallback */
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
 body {
   line-height: 1.5;
-  overflow-x: hidden;                 /* keep horizontal clipping */
   -webkit-overflow-scrolling: touch;  /* smooth touch momentum on iOS */
   width: 100%;
 }
+
+
 
 img {
   max-width: 100%;
@@ -1461,6 +1467,16 @@ body.nav-open .nav-links {
   opacity: 1;
   pointer-events: auto;
 }
+
+
+/* Preloader: bigger on phones */
+@media (max-width: 768px) {
+  #preloader-video {
+    width: 100% !important;       /* full screen width instead of 45% */
+    transform: scale(1.8);        /* enlarges the logo inside the frame */
+  }
+}
+
 
 /* -------------------------
    Carousel seam & animation defaults
