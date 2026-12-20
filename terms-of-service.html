@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Terms of Service | Graphy Vector Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="The terms for using the Graphy Vector website and hiring Graphy Vector Creative Studio: quotes, payment, revisions, ownership, confidentiality and refunds." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="icon" type="image/x-icon" href="./assets/Favicon/favicon-small.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/Favicon/favicon-big.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/Favicon/apple-touch-icon.png">
+  <meta name="theme-color" content="#000000">
+  <style>
+/* sticky needs this: styles.css sets overflow-x:hidden on html+body, which breaks position:sticky */
+html,body{overflow-x:clip}
+.tos-hero{position:relative;overflow:hidden;background:#000;padding:4.5rem 0 3.6rem;isolation:isolate}
+.tos-hero::before{content:"";position:absolute;right:-8%;top:-30%;width:min(720px,80vw);aspect-ratio:1;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(47,157,255,.16),transparent 62%);filter:blur(30px)}
+.tos-hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin:.5rem 0 1.1rem}
+.tos-lede{max-width:560px;font-size:1.02rem;line-height:1.7;color:rgba(255,255,255,.55);margin:0 0 1.8rem}
+.tos-meta{display:flex;flex-wrap:wrap;gap:.6rem}
+.tos-meta span{font-size:.72rem;font-weight:600;letter-spacing:.06em;padding:.45rem .9rem;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6)}
+.tos-meta b{color:#fff;font-weight:700}
+
+.tos-wrap{background:#050505;border-top:1px solid rgba(255,255,255,.06);padding:3.6rem 0 6rem}
+.tos-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:4.5rem;align-items:start}
+
+.tos-toc{position:sticky;top:6.2rem;align-self:start}
+.tos-toc summary{list-style:none;cursor:pointer;font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:1rem}
+.tos-toc summary::-webkit-details-marker{display:none}
+.tos-toc ol{list-style:none;margin:0;padding:0;border-left:1px solid rgba(255,255,255,.08)}
+.tos-toc a{display:flex;gap:.7rem;padding:.42rem 0 .42rem 1rem;margin-left:-1px;border-left:2px solid transparent;font-size:.84rem;line-height:1.35;
+  color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s,border-color .2s}
+.tos-toc a span{font:700 .68rem/1.9 ui-monospace,Menlo,Consolas,monospace;color:rgba(255,255,255,.25);transition:color .2s}
+.tos-toc a:hover{color:#fff}
+.tos-toc a.on{color:#fff;border-left-color:var(--accent,#2f9dff)}
+.tos-toc a.on span{color:var(--accent,#2f9dff)}
+
+.tos-article{max-width:760px}
+.tos-sum{background:linear-gradient(160deg,rgba(47,157,255,.10),rgba(47,157,255,.02));border:1px solid rgba(47,157,255,.22);border-radius:22px;padding:1.8rem 2rem;margin-bottom:3rem}
+.tos-sum h2{font-size:1.15rem;font-weight:800;letter-spacing:-.01em;margin:0 0 1.1rem;color:#fff}
+.tos-sum ul{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.tos-sum li{position:relative;padding-left:1.8rem;font-size:.94rem;line-height:1.5;color:rgba(255,255,255,.8)}
+.tos-sum li::before{content:"";position:absolute;left:0;top:.18em;width:1.05rem;height:1.05rem;border-radius:50%;background:rgba(47,157,255,.2)}
+.tos-sum li::after{content:"";position:absolute;left:.38rem;top:.4em;width:.26rem;height:.5rem;border:solid var(--accent,#2f9dff);border-width:0 2px 2px 0;rotate:45deg}
+
+.tos-sec{padding-top:2.6rem;margin-top:2.6rem;border-top:1px solid rgba(255,255,255,.07);scroll-margin-top:6.2rem}
+.tos-sec:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.tos-sec h2{display:flex;align-items:baseline;gap:.9rem;font-size:1.55rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0 0 1.1rem;color:#fff}
+.tos-sec h2 span{font:700 .78rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;color:var(--accent,#2f9dff)}
+.tos-sec p,.tos-sec li{font-size:1rem;line-height:1.8;color:rgba(255,255,255,.72)}
+.tos-sec p{margin:0 0 1rem}
+.tos-sec ul{margin:0 0 1rem;padding-left:1.25rem;display:grid;gap:.55rem}
+.tos-sec li::marker{color:var(--accent,#2f9dff)}
+.tos-sec b{color:#fff;font-weight:700}
+.tos-sec a{color:var(--accent,#2f9dff);text-decoration:none;border-bottom:1px solid rgba(47,157,255,.4)}
+.tos-sec a:hover{color:#fff;border-bottom-color:#fff}
+.tos-note{margin:1.2rem 0 0;padding:1.1rem 1.3rem;border-left:3px solid var(--accent,#2f9dff);background:rgba(255,255,255,.04);border-radius:0 14px 14px 0;font-size:.95rem;line-height:1.7;color:rgba(255,255,255,.8)}
+.tos-note b{color:#fff}
+.tos-cta{margin-top:3.2rem;padding:2rem;border:1px solid rgba(255,255,255,.08);border-radius:22px;background:#0a0a0a;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.tos-cta p{margin:0;font-size:1rem;color:rgba(255,255,255,.7)}
+.tos-cta b{display:block;color:#fff;font-size:1.15rem;letter-spacing:-.01em;margin-bottom:.2rem}
+
+@media(max-width:900px){
+  .tos-hero{padding:3rem 0 2.6rem}.tos-wrap{padding:2rem 0 4rem}
+  .tos-layout{grid-template-columns:1fr;gap:2rem}
+  .tos-toc{position:static;background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1rem 1.2rem}
+  .tos-toc summary{margin:0;color:#fff}.tos-toc[open] summary{margin-bottom:1rem}
+  .tos-sec h2{font-size:1.3rem}.tos-sum{padding:1.4rem}
+}
+@media print{
+  gv-header,gv-footer,.tos-toc,.tos-hero::before,.tos-cta{display:none!important}
+  html,body,.tos-hero,.tos-wrap{background:#fff!important;color:#000!important}
+  .tos-hero h1,.tos-sec h2,.tos-sec b,.tos-sum h2{color:#000!important}
+  .tos-sec p,.tos-sec li,.tos-lede,.tos-sum li{color:#222!important}
+  .tos-layout{display:block}.tos-sum{border-color:#ccc;background:none}.page{padding-top:0!important}
+}
+</style>
+</head>
+<body>
+
+<gv-header page="terms"></gv-header>
+
+<main class="page">
+
+  <section class="tos-hero">
+    <div class="container">
+      <p class="eyebrow">Legal</p>
+      <h1>Terms of Service</h1>
+      <p class="tos-lede">The ground rules for working with Graphy Vector, written to be read.</p>
+      <div class="tos-meta"><span>Last updated: <b>17 December 2026</b></span><span>Applies to: <b>our website and every project</b></span></div>
+    </div>
+  </section>
+
+  <section class="tos-wrap">
+    <div class="container tos-layout">
+
+      <aside class="tos-toc" aria-label="Table of contents">
+        <details open>
+          <summary>On this page</summary>
+          <ol><li><a href="#about"><span>01</span>About these terms</a></li><li><a href="#services"><span>02</span>Our services</a></li><li><a href="#start"><span>03</span>Quotes and starting a project</a></li><li><a href="#payment"><span>04</span>Payment</a></li><li><a href="#revisions"><span>05</span>Revisions and feedback</a></li><li><a href="#delivery"><span>06</span>Timelines and delivery</a></li><li><a href="#responsibilities"><span>07</span>Your responsibilities</a></li><li><a href="#ownership"><span>08</span>Ownership and usage rights</a></li><li><a href="#portfolio"><span>09</span>Portfolio and credit</a></li><li><a href="#confidentiality"><span>10</span>Confidentiality</a></li><li><a href="#third-party"><span>11</span>Third-party assets and tools</a></li><li><a href="#marketplaces"><span>12</span>Fiverr and Upwork</a></li><li><a href="#refunds"><span>13</span>Cancellation and refunds</a></li><li><a href="#liability"><span>14</span>Warranties and liability</a></li><li><a href="#website"><span>15</span>Using this website</a></li><li><a href="#law"><span>16</span>Governing law and disputes</a></li><li><a href="#general"><span>17</span>General and changes</a></li><li><a href="#contact"><span>18</span>Contact</a></li></ol>
+        </details>
+      </aside>
+
+      <div class="tos-article">
+        <div class="tos-sum">
+          <h2>The short version</h2>
+          <ul>
+            <li>Work starts when the scope is agreed and the deposit is received.</li>
+            <li>Revisions are included as listed in your quote. Extra rounds are quoted separately.</li>
+            <li>You own the final work once the invoice is paid in full.</li>
+            <li>Your materials stay confidential, and we can sign an NDA.</li>
+            <li>We may show finished work in our portfolio unless you ask us not to.</li>
+            <li>If there is a problem, talk to us first. Indian law applies.</li>
+          </ul>
+        </div>
+
+<section class="tos-sec" id="about"><h2><span>01</span>About these terms</h2><p>These Terms of Service (&ldquo;Terms&rdquo;) apply when you visit our website or hire Graphy Vector Creative Studio (&ldquo;Graphy Vector&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) for design, animation or illustration work.</p>
+<p>By using the site, or by accepting a quote or placing an order, you agree to these Terms. If you don&rsquo;t agree, please don&rsquo;t use the site or start a project with us.</p>
+<p>&ldquo;You&rdquo; means the person or company that hires us or uses the site. If you hire us for a company, you confirm you&rsquo;re allowed to accept these Terms on its behalf.</p></section>
+<section class="tos-sec" id="services"><h2><span>02</span>Our services</h2><p>We offer brand identity, Lottie and Rive animation, 3D modeling and product animation, video editing and post-production, motion graphics and ad creatives, social media design, print design, HTML email signatures and templates, and 2D and book illustration.</p>
+<p>The exact deliverables for each project are written down in a quote, proposal or marketplace order (the &ldquo;Project Brief&rdquo;). If something isn&rsquo;t in the Project Brief, it isn&rsquo;t included, but we&rsquo;re happy to quote it.</p>
+<div class="tos-note"><b>Human-made work.</b> Our deliverables are created by our team. We don&rsquo;t hand over AI-generated artwork as finished work unless you ask for it in writing.</div></section>
+<section class="tos-sec" id="start"><h2><span>03</span>Quotes and starting a project</h2><ul>
+<li>Quotes stay valid for 14 days unless they say otherwise.</li>
+<li>A project starts when you accept the quote in writing (an email or message is fine) and we&rsquo;ve received the deposit.</li>
+<li>If the scope changes, we&rsquo;ll tell you what it does to the cost before we go ahead.</li>
+<li>We may decline a project, for example if it&rsquo;s unlawful, hateful, infringing, or outside what we do well.</li>
+</ul></section>
+<section class="tos-sec" id="payment"><h2><span>04</span>Payment</h2><ul>
+<li>Unless your quote says otherwise, a 50% deposit is due before work begins, and the balance is due before we release the final files.</li>
+<li>Prices are in the currency shown on the quote. They exclude taxes and bank or payment-platform fees unless the quote says otherwise.</li>
+<li>If an invoice is overdue, we may pause work. Final files are released after payment in full.</li>
+<li>Extra work outside the Project Brief is quoted and agreed before we start it.</li>
+</ul></section>
+<section class="tos-sec" id="revisions"><h2><span>05</span>Revisions and feedback</h2><p>Your quote says how many rounds of revisions are included. A revision refines the direction you approved. Changing the brief, the direction or the size of the project after approval is a change of scope and is quoted separately.</p>
+<p>Please send feedback as one consolidated list per round. It keeps projects fast and costs fair for everyone.</p></section>
+<section class="tos-sec" id="delivery"><h2><span>06</span>Timelines and delivery</h2><p>Delivery dates in the Project Brief are estimates. They assume we receive the materials, approvals and feedback we need on time. If those arrive late, the dates move with them.</p>
+<p>We deliver final files digitally, in the formats listed in the Project Brief. Please check them within 7 days of delivery and tell us about any problem. We&rsquo;ll fix errors on our side at no charge.</p></section>
+<section class="tos-sec" id="responsibilities"><h2><span>07</span>Your responsibilities</h2><ul>
+<li>Give us accurate information and the materials we ask for.</li>
+<li>Make sure you own, or have permission to use, anything you give us: logos, text, photos, music, fonts.</li>
+<li>Don&rsquo;t ask us to create anything unlawful, hateful, defamatory or infringing.</li>
+<li>Respond within a reasonable time. If a project goes quiet for 30 days we may pause it, and restarting may need a new slot or fee.</li>
+</ul></section>
+<section class="tos-sec" id="ownership"><h2><span>08</span>Ownership and usage rights</h2><p>Once you&rsquo;ve paid in full, you own the final deliverables we create for you, including the copyright in them, for the uses described in the Project Brief. Until payment is complete the work stays ours, and you can&rsquo;t use it publicly.</p>
+<p>Unless your quote says otherwise, we hand over editable source files with the final work.</p>
+<p>These stay ours: unused concepts, sketches and drafts; our tools, templates, techniques and know-how; and any third-party material (see section 11).</p></section>
+<section class="tos-sec" id="portfolio"><h2><span>09</span>Portfolio and credit</h2><p>We may show finished work in our portfolio, case studies and social channels. If you want a project kept private, tell us before it starts and we&rsquo;ll respect that. We&rsquo;ll also keep to any launch date or embargo you ask us to observe.</p></section>
+<section class="tos-sec" id="confidentiality"><h2><span>10</span>Confidentiality</h2><p>We treat your non-public materials and business information as confidential and use them only to deliver your project. If you need a formal NDA, ask before you share anything sensitive and we&rsquo;ll sign one.</p>
+<p>This doesn&rsquo;t cover information that is already public, or that we&rsquo;re legally required to disclose.</p></section>
+<section class="tos-sec" id="third-party"><h2><span>11</span>Third-party assets and tools</h2><p>Some projects use fonts, stock images, plugins, music or other third-party material, and each comes with its own license. We&rsquo;ll tell you when a paid license is needed. License costs are separate from our fees unless the quote includes them, and we&rsquo;ll set licenses up in your name wherever the license allows it.</p></section>
+<section class="tos-sec" id="marketplaces"><h2><span>12</span>Fiverr and Upwork</h2><p>If you hire us through Fiverr or Upwork, the platform&rsquo;s terms also apply. For payments, cancellations, refunds, disputes and reviews, the platform&rsquo;s rules come first wherever they conflict with these Terms.</p></section>
+<section class="tos-sec" id="refunds"><h2><span>13</span>Cancellation and refunds</h2><ul>
+<li><b>Before work starts:</b> you can cancel and we&rsquo;ll refund your deposit.</li>
+<li><b>After work starts:</b> you pay for the work completed up to the day you cancel. Your deposit counts towards that.</li>
+<li><b>If we can&rsquo;t deliver:</b> if we don&rsquo;t deliver what the Project Brief describes and can&rsquo;t put it right, we&rsquo;ll refund the part you&rsquo;ve paid for what is undelivered.</li>
+<li>Finished, approved and delivered work isn&rsquo;t refundable.</li>
+</ul>
+<p>Refunds go back through the original payment method.</p></section>
+<section class="tos-sec" id="liability"><h2><span>14</span>Warranties and liability</h2><p>We promise to create original work, to use only materials we have the right to use, and to deliver with professional care. We can&rsquo;t promise a business result such as more sales, followers or approvals.</p>
+<p><b>Logos and trademarks.</b> We don&rsquo;t run legal trademark searches or registrations. Before you adopt a name or logo commercially, check that it is clear to use and register it where needed.</p>
+<p>To the fullest extent the law allows, our total liability for any claim connected to a project is limited to the fees you paid us for that project, and we&rsquo;re not liable for indirect or consequential losses such as lost profit. Nothing in these Terms limits liability that can&rsquo;t be limited by law.</p></section>
+<section class="tos-sec" id="website"><h2><span>15</span>Using this website</h2><ul>
+<li>Use the site lawfully. Don&rsquo;t try to disrupt it, scrape it at scale or copy it.</li>
+<li>The site&rsquo;s text, design, animations, code and portfolio are ours or used under license. Don&rsquo;t copy, resell or republish them without permission.</li>
+<li>Some content is hosted or powered by others (for example LottieFiles previews, fonts and embedded media) and is subject to their terms.</li>
+<li>Information you send through our forms is used only to reply to you and run your project.</li>
+<li>We try to keep the site accurate and available, but we provide it &ldquo;as is&rdquo;, without guarantees. Links to other sites are for convenience, and we&rsquo;re not responsible for them.</li>
+</ul></section>
+<section class="tos-sec" id="law"><h2><span>16</span>Governing law and disputes</h2><p>If something goes wrong, tell us in writing and give us a fair chance to put it right. Most issues are solved this way.</p>
+<p>These Terms are governed by the laws of India. If a dispute can&rsquo;t be settled between us, the courts of Kolkata, West Bengal have jurisdiction, subject to any dispute process on the marketplace where you placed the order.</p></section>
+<section class="tos-sec" id="general"><h2><span>17</span>General and changes</h2><ul>
+<li>We may update these Terms. The date at the top shows the latest version. A project follows the Terms in force on the day you accepted its quote.</li>
+<li>These Terms and your Project Brief are the whole agreement. If they conflict, the Project Brief wins for that project.</li>
+<li>If a part of these Terms can&rsquo;t be enforced, the rest still applies. If we don&rsquo;t enforce something right away, we haven&rsquo;t given it up.</li>
+</ul></section>
+<section class="tos-sec" id="contact"><h2><span>18</span>Contact</h2><p>Questions about these Terms? Reach us at <a href="mailto:hello@graphyvector.com">hello@graphyvector.com</a> or <a href="tel:+917029933095">+91 70299 33095</a>, or use the <a href="contact.html">contact form</a>.</p>
+<p>Graphy Vector Creative Studio, Kolkata, India.</p></section>
+
+        <div class="tos-cta">
+          <p><b>Still have a question?</b>We reply to every message.</p>
+          <a class="btn primary" href="contact.html">Contact us</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<gv-footer></gv-footer>
+
+<script src="assets/js/components.js"></script>
+<script src="assets/js/script.js" defer></script>
+<script>
+(function () {
+  var toc = document.querySelector('.tos-toc'); if (!toc) return;
+  var det = toc.querySelector('details');
+  function sync() { det.open = window.innerWidth > 900; }
+  sync(); window.addEventListener('resize', sync);
+  var links = [].slice.call(toc.querySelectorAll('a'));
+  var secs  = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function mark(id) { links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); }); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    secs.forEach(function (s) { if (s) io.observe(s); });
+  }
+  mark(secs[0].id);
+  links.forEach(function (a) { a.addEventListener('click', function () { if (window.innerWidth <= 900) det.open = false; }); });
+})();
+</script>
+</body>
+</html>
