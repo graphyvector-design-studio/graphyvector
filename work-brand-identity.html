@@ -13,11 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/Favicon/apple-touch-icon.png">
   <meta name="theme-color" content="#000000">
   <style>
-    /* ── Page-specific styles ── */
-    /* Fix: overflow-x: hidden on body kills position: sticky globally */
-    html { overflow-x: clip; }
-    body { overflow-x: visible; }
- 
+
     /* HERO — full editorial split */
     .bi-hero {
       display: grid;
@@ -180,13 +176,6 @@
       align-items: start;
     }
  
-    .process-section {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
- 
     .process-sticky-col {
       height: 100%;
     }
@@ -266,6 +255,17 @@
       border: 1px solid rgba(255,255,255,0.12);
       color: rgba(255,255,255,0.5);
     }
+
+
+
+    .process-step{grid-template-columns:56px 1fr;gap:1.2rem;padding:1.5rem 0}
+    .process-step-num{font-size:34px !important;line-height:1;padding-top:.15rem}
+    .process-step-body h3{font-size:1.05rem;margin-bottom:.4rem}
+    .process-step-body p{font-size:.86rem;line-height:1.6}
+    .process-step-tags{margin-top:.7rem}
+
+
+
  
     /* WORK SHOWCASE — editorial grid */
     .showcase-header {
@@ -898,13 +898,413 @@
   .lb-stage { padding: 24px 0 56px; }
   .lb-meta { min-width: 130px; }
 }
+
+
+.gx{--gx-gap:1rem;--gx-r:22px;padding:0;background:transparent;color:var(--text-dark,#0a0a0a)}
+.gx > .container{padding:0;max-width:none;width:100%}
+
+/* ── grid ── */
+.gx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gx-gap);grid-auto-flow:dense}
+.gx-tile{position:relative;margin:0;aspect-ratio:1/1;border-radius:var(--gx-r);overflow:hidden;isolation:isolate;
+  background:#f3f3f3;border:1px solid #e4e4e4;
+  transition:opacity .7s ease,transform .55s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
+.gx-big{grid-column:span 2;grid-row:span 2}
+.gx-wide{grid-column:1/-1;aspect-ratio:4/1}
+.gx-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+
+/* hover: lift, image zoom, caption slides up */
+.gx-tile:hover{transform:translateY(-6px);box-shadow:0 24px 40px -26px rgba(0,0,0,.35)}
+.gx-tile:hover img{transform:scale(1.06)}
+.gx-tile figcaption{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:1.2rem;color:#fff;
+  background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 55%);opacity:0;transform:translateY(14px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.gx-tile:hover figcaption{opacity:1;transform:none}
+.gx-cat{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px;margin-bottom:.55rem;
+  background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.28)}
+.gx-tile strong{font-size:1rem;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.gx-big strong{font-size:1.45rem}
+
+/* entrance: tiles rise in, staggered per row (only when JS is running) */
+.gx-js .gx-tile{opacity:0;transform:translateY(30px) scale(.96)}
+.gx-js .gx-tile.in{opacity:1;transform:none;transition-delay:calc(var(--i,0)*80ms)}
+.gx-js .gx-tile.in.done{transition-delay:0s}
+.gx-js .gx-tile.in:hover{transform:translateY(-6px)}
+
+@media(max-width:1000px){.gx-grid{grid-template-columns:repeat(3,minmax(0,1fr))} .gx-wide{aspect-ratio:3/1}}
+@media(max-width:620px){
+  .gx-wide{aspect-ratio:2/1}
+  .gx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.gx-tile{border-radius:16px}.gx-big strong{font-size:1.1rem}}
+@media(hover:none){
+  .gx-tile figcaption{opacity:1;transform:none;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0) 42%);padding:.8rem}
+  .gx-cat{display:none}.gx-tile strong{font-size:.8rem}.gx-big strong{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.gx *{transition:none!important}.gx-js .gx-tile{opacity:1;transform:none}}
+
+
+
+
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg-dark);color:var(--text-light);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.container{width:100%;max-width:var(--max-width);margin:0 auto;padding:0 1.5rem}
+/* ═══ END PREVIEW ONLY ═══ */
+
+
+/* ═══════════════════════════════════════════
+   COMPARE SECTION  (all classes prefixed cmp-)
+═══════════════════════════════════════════ */
+.cmp-section{padding:5rem 0;background:var(--bg-dark)}
+
+.cmp-eyebrow{
+  font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 .8rem;
+}
+.cmp-title{
+  font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-.03em;
+  line-height:1.1;margin:0 0 .6rem;
+}
+.cmp-sub{color:var(--muted-light);max-width:520px;line-height:1.7;margin:0 0 2.6rem;font-size:.95rem}
+
+.cmp-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.cmp{margin:0}
+
+/* the square */
+.cmp-box{
+  --p:50;                                   /* handle position, 0–100 */
+  position:relative;aspect-ratio:1/1;
+  border-radius:var(--radius-lg);overflow:hidden;
+  border:1px solid var(--border-dark);
+  background:#0a0a0a;
+  cursor:ew-resize;
+  touch-action:pan-y;                       /* vertical scroll still works on phones */
+  user-select:none;-webkit-user-select:none;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+}
+
+.cmp-layer{position:absolute;inset:0}
+/* top layer is revealed to the RIGHT of the handle */
+.cmp-top{clip-path:inset(0 0 0 calc(var(--p) * 1%))}
+
+/* your real images: replace each .cmp-ph with one of these */
+.cmp-img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+
+/* placeholder (delete once images are in) */
+.cmp-ph{
+  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;
+  text-align:center;padding:1rem;
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 12px,transparent 12px 24px),
+    #141414;
+}
+.cmp-top .cmp-ph{
+  background:
+    repeating-linear-gradient(45deg,rgba(47,157,255,.07) 0 12px,transparent 12px 24px),
+    #0b1520;
+}
+.cmp-layer:not(.cmp-top) .cmp-ph{padding-right:55%}   /* keep labels clear of the handle */
+.cmp-top .cmp-ph{padding-left:55%}
+.cmp-ph svg{width:34px;height:34px;stroke:var(--muted-light);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.cmp-ph b{font-size:.9rem;font-weight:700;letter-spacing:.02em;color:var(--text-light)}
+.cmp-ph small{font-size:.72rem;color:var(--muted-light);letter-spacing:.04em}
+
+/* handle */
+.cmp-handle{
+  position:absolute;top:0;bottom:0;left:calc(var(--p) * 1%);
+  width:2px;margin-left:-1px;
+  background:var(--accent);
+  box-shadow:0 0 14px rgba(47,157,255,.7);
+  outline:none;z-index:5;
+}
+.cmp-knob{
+  position:absolute;top:50%;left:50%;
+  width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;
+  background:#000;border:2px solid var(--accent);
+  display:grid;place-items:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.6);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.cmp-knob svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cmp-box:hover .cmp-knob,
+.cmp-handle:focus-visible .cmp-knob{transform:scale(1.08);box-shadow:0 0 0 6px rgba(47,157,255,.18),0 6px 20px rgba(0,0,0,.6)}
+
+/* corner chips — fade out when the handle gets close */
+.cmp-chip{
+  position:absolute;top:14px;z-index:4;pointer-events:none;
+  font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:#d0d0d0;background:rgba(0,0,0,.55);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.3rem .75rem;
+}
+.cmp-chip.l{left:14px;opacity:clamp(0, calc((var(--p) - 12) / 18), 1)}
+.cmp-chip.r{right:14px;opacity:clamp(0, calc((88 - var(--p)) / 18), 1)}
+
+/* caption */
+.cmp-cap{margin-top:1rem;text-align:center;font-size:.86rem;color:var(--muted-light);line-height:1.6}
+.cmp-cap strong{color:var(--text-light);font-weight:600}
+
+@media (max-width:720px){
+  .cmp-row{grid-template-columns:1fr;gap:2.4rem}
+  .cmp-section{padding:3.5rem 0}
+}
+
+
+
+
+/* ── Brand in Motion ── */
+.bm { position: relative; overflow: hidden; }
+.bm-head { text-align: center; max-width: 680px; margin: 0 auto 2.6rem; }
+.bm-head h2 { margin: .35rem 0 .9rem; }
+.bm-head h2 em { font-style: normal; color: var(--accent); }
+.bm-sub { color: var(--muted-light); font-size: .95rem; line-height: 1.7; margin: 0; }
+
+.bm-lab { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+
+/* deck = stage + controls + specs, one rounded card */
+.bm-deck { border: 1px solid var(--border-dark); border-radius: var(--radius-lg); background: var(--card-dark); overflow: hidden; }
+
+/* the stage (backgrounds switch with data-bg) */
+.bm-stage {
+  --fg: #fff; --fg2: rgba(255,255,255,.55); --grid: rgba(255,255,255,.055); --mark: rgba(255,255,255,.4);
+  --s: .62; --ar: 1;
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden; color: var(--fg);
+  background:
+    radial-gradient(60% 70% at 50% 45%, rgba(47,157,255,.16), transparent 70%),
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 36px 36px,
+    #070707;
+}
+.bm-stage[data-bg="light"] {
+  --fg: #111; --fg2: rgba(0,0,0,.5); --grid: rgba(0,0,0,.06); --mark: rgba(0,0,0,.4);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 36px 36px,
+    #f1f1ef;
+}
+.bm-stage[data-bg="blue"] {
+  --grid: rgba(255,255,255,.16); --fg2: rgba(255,255,255,.75); --mark: rgba(255,255,255,.6);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(140deg, #3aa6ff, #1456c8);
+}
+.bm-stage[data-bg="check"] { background: conic-gradient(#1b1b1b 25%, #262626 0 50%, #1b1b1b 0 75%, #262626 0) 0 0 / 28px 28px; }
+
+/* soft light that follows the cursor */
+.bm-stage::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.08), transparent 60%);
+}
+.bm-stage:hover::before { opacity: 1; }
+
+/* registration marks in the corners, like a print proof */
+.bm-mark { position: absolute; width: 14px; height: 14px; border: 0 solid var(--mark); pointer-events: none; }
+.bm-mark--tl { top: 14px; left: 14px;  border-width: 1.5px 0 0 1.5px; }
+.bm-mark--tr { top: 14px; right: 14px; border-width: 1.5px 1.5px 0 0; }
+.bm-mark--bl { bottom: 14px; left: 14px;  border-width: 0 0 1.5px 1.5px; }
+.bm-mark--br { bottom: 14px; right: 14px; border-width: 0 1.5px 1.5px 0; }
+
+.bm-hud {
+  position: absolute; z-index: 2; display: flex; align-items: center; gap: .55rem;
+  font: 600 .64rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--fg2);
+}
+.bm-hud--l  { top: 18px;    left: 38px; }
+.bm-hud--r  { top: 18px;    right: 38px; }
+.bm-hud--bl { bottom: 18px; left: 38px; }
+.bm-hud--br { bottom: 18px; right: 38px; }
+.bm-live { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: bmPulse 1.6s infinite; }
+@keyframes bmPulse { 0% { box-shadow: 0 0 0 0 rgba(47,157,255,.7); } 70%,100% { box-shadow: 0 0 0 8px rgba(47,157,255,0); } }
+
+/* the animation lives here; --s (scale) and --ar (aspect) are set by the script */
+.bm-field { position: absolute; inset: 44px 40px; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center;}
+.bm-canvas {
+  position: relative; height: calc(var(--s) * 100%); aspect-ratio: var(--ar); max-width: 100%; max-height: 100%;;
+  transition: opacity .35s ease, transform .5s cubic-bezier(.2,.8,.2,1), filter .35s ease;
+}
+.bm-canvas.is-swap { opacity: 0; transform: scale(.9); filter: blur(8px); }
+.bm-canvas svg { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; }
+
+/* scan line when a new clip loads */
+.bm-stage.is-swap::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 3; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow: 0 0 22px 2px var(--accent);
+  animation: bmScan .8s cubic-bezier(.6,0,.3,1) forwards;
+}
+@keyframes bmScan { from { top: 0; opacity: 1; } to { top: 100%; opacity: 0; } }
+
+/* shown if a file can't load, so the stage never looks dead */
+.bm-fb { width: 100%; height: 100%; display: grid; place-items: center; align-content: center; gap: .9rem; text-align: center; }
+.bm-fb svg { width: 42%; max-height: 66%; overflow: visible; }
+.bm-fb path { fill: none; stroke: currentColor; stroke-width: 9; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: bmDraw 3s ease-in-out infinite; }
+@keyframes bmDraw { 0% { stroke-dashoffset: 100; } 55%,75% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+.bm-fb p { margin: 0; font: 600 .64rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+.bm-stage.is-fail ~ .bm-bar .bm-time,
+.bm-stage.is-fail ~ .bm-bar .bm-play,
+.bm-stage.is-fail ~ .bm-bar .bm-seg,
+.bm-stage.is-fail ~ .bm-bar .bm-scale { opacity: .35; pointer-events: none; }
+
+/* controls */
+.bm-bar { display: grid; gap: .95rem; padding: 1rem 1.2rem 1.1rem; border-top: 1px solid var(--border-dark); }
+.bm-row { display: flex; align-items: center; gap: 1rem; }
+.bm-row--opts { justify-content: space-between; flex-wrap: wrap; gap: .8rem 1.4rem; }
+
+.bm-play {
+  flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; padding: 0;
+  border: 1px solid var(--border-dark); background: rgba(255,255,255,.04); color: #fff;
+  display: grid; place-items: center; cursor: pointer; transition: border-color .2s, color .2s, transform .2s;
+}
+.bm-play:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.bm-play svg { width: 15px; height: 15px; fill: currentColor; }
+.bm-play .i-play { display: none; }
+.bm-play.is-paused .i-play { display: block; }
+.bm-play.is-paused .i-pause { display: none; }
+
+.bm-time { flex: 1; min-width: 0; display: flex; align-items: center; gap: .9rem; }
+.bm-time b { font: 600 .72rem/1 ui-monospace, Menlo, Consolas, monospace; color: var(--muted-light); white-space: nowrap; }
+
+.bm input[type="range"] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 18px; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; outline: none; background: transparent; cursor: pointer; --p: 0%; }
+.bm input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgba(47,157,255,.5); }
+.bm input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 5px rgba(47,157,255,.5); }
+.bm input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--accent) var(--p), #2c2c2c var(--p)); }
+.bm input[type="range"]::-moz-range-track { height: 3px; border-radius: 3px; background: #2c2c2c; }
+.bm input[type="range"]::-moz-range-progress { height: 3px; border-radius: 3px; background: var(--accent); }
+.bm input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5.5px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 0 0 4px rgba(47,157,255,.25); }
+.bm input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 0 0 4px rgba(47,157,255,.25); }
+
+.bm-seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--border-dark); border-radius: 999px; }
+.bm-seg button { border: 0; background: transparent; color: var(--muted-light); font: 600 .72rem/1 inherit; padding: .5rem .85rem; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
+.bm-seg button:hover { color: #fff; }
+.bm-seg button.on { background: #fff; color: #000; }
+
+.bm-scale { display: flex; align-items: center; gap: .8rem; flex: 1 1 170px; max-width: 280px; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-light); }
+
+.bm-bgs { display: flex; align-items: center; gap: .55rem; }
+.bm-bgs button { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 0; outline: 1px solid var(--border-dark); outline-offset: 2px; cursor: pointer; transition: outline-color .2s, transform .2s; }
+.bm-bgs button:hover { transform: scale(1.12); }
+.bm-bgs button.on { outline: 2px solid var(--accent); }
+.bm-bgs [data-bg="dark"]  { background: #070707; box-shadow: inset 0 0 0 1px #333; }
+.bm-bgs [data-bg="light"] { background: #f1f1ef; }
+.bm-bgs [data-bg="blue"]  { background: linear-gradient(140deg, #3aa6ff, #1456c8); }
+.bm-bgs [data-bg="check"] { background: conic-gradient(#555 25%, #999 0 50%, #555 0 75%, #999 0) 0 0 / 10px 10px; }
+
+.bm-specs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border-dark); }
+.bm-spec { padding: .9rem 1.2rem; border-right: 1px solid var(--border-dark); }
+.bm-spec:last-child { border-right: 0; }
+.bm-spec span { display: block; margin-bottom: .3rem; font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: #777; }
+.bm-spec b { font-size: .95rem; font-weight: 700; }
+
+/* the reel */
+.bm-reel-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .9rem; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted-light); }
+.bm-list { display: grid; gap: .6rem; }
+.bm-clip {
+  position: relative; display: grid; grid-template-columns: 68px 1fr auto; align-items: center; gap: 1rem;
+  width: 100%; padding: .65rem .95rem .65rem .65rem; text-align: left; color: inherit; font: inherit;
+  border: 1px solid var(--border-dark); border-radius: 16px; background: var(--card-dark); overflow: hidden; cursor: pointer;
+  transition: border-color .25s, background .25s, transform .25s;
+}
+.bm-clip:hover { transform: translateX(4px); border-color: #4a4a4a; }
+.bm-clip.on { border-color: var(--accent); background: linear-gradient(90deg, rgba(47,157,255,.12), rgba(47,157,255,.02)); }
+.bm-thumb { width: 68px; height: 68px; border-radius: 12px; background: #080808; border: 1px solid #1f1f1f; display: grid; place-items: center; overflow: hidden; }
+.bm-thumb svg { display: block; width: 100%; height: 100%; }
+.bm-thumb.is-fail svg { width: 44%; height: 44%; color: #fff; opacity: .4; }
+.bm-t { display: block; font-size: .95rem; font-weight: 700; letter-spacing: -.01em; }
+.bm-tag { display: inline-block; margin-top: .4rem; padding: .22rem .55rem; font-size: .58rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(47,157,255,.3); border-radius: 999px; }
+.bm-n { font: 700 .8rem/1 ui-monospace, Menlo, Consolas, monospace; color: #3d3d3d; }
+.bm-clip.on .bm-n { color: var(--accent); }
+.bm-fill { position: absolute; left: 0; bottom: 0; height: 2px; width: var(--p, 0%); background: var(--accent); opacity: 0; }
+.bm-clip.on .bm-fill { opacity: 1; }
+
+.bm-why { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+.bm-why span { padding: .4rem .8rem; font-size: .72rem; color: var(--muted-light); border: 1px solid var(--border-dark); border-radius: 999px; }
+.bm-why span::before { content: '\25C6'; margin-right: .5rem; font-size: .45rem; vertical-align: middle; color: var(--accent); }
+
+@media (max-width: 960px) {
+  .bm-lab { grid-template-columns: minmax(0, 1fr); }
+  .bm-list { display: flex; gap: .7rem; overflow-x: auto; padding-bottom: .5rem; scroll-snap-type: x mandatory; }
+  .bm-clip { flex: 0 0 min(78%, 280px); scroll-snap-align: start; }
+  .bm-clip:hover { transform: none; }
+}
+@media (max-width: 560px) {
+  .bm-stage { aspect-ratio: 1 / 1; }
+  .bm-field { inset: 40px 22px; }
+  .bm-hud--br { display: none; }
+  .bm-specs { grid-template-columns: repeat(2, 1fr); }
+  .bm-spec:nth-child(2) { border-right: 0; }
+  .bm-spec:nth-child(-n+2) { border-bottom: 1px solid var(--border-dark); }
+  .bm-row--opts { justify-content: flex-start; }
+  .bm-scale { flex-basis: 100%; max-width: none; order: 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bm *, .bm *::before, .bm *::after { animation: none !important; transition: none !important; }
+  .bm-fb path { stroke-dashoffset: 0; }
+}
+
+
+
+/* ── FAQ ── */
+.faq-wrap { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 4rem; align-items: start; }
+.faq-intro { position: sticky; top: 110px; }
+.faq-intro h2 { margin: .35rem 0 1.4rem; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; }
+.faq-note { margin: 0 0 .6rem; color: var(--muted-light); font-size: .9rem; }
+.faq-link {
+  display: inline-flex; align-items: center; gap: .5rem; color: var(--accent); font-weight: 600; font-size: .92rem;
+  text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .2s, gap .25s;
+}
+.faq-link:hover { border-bottom-color: var(--accent); gap: .8rem; }
+
+.faq-list { border-top: 1px solid var(--border-dark); }
+.faq-item { position: relative; border-bottom: 1px solid var(--border-dark); }
+.faq-item::before {                       /* accent line that grows when open */
+  content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 0; background: var(--accent); transition: width .5s cubic-bezier(.2,.8,.2,1);
+}
+.faq-item.is-open::before { width: 100%; }
+
+.faq-q {
+  display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; gap: .6rem;
+  width: 100%; padding: 1.35rem 0; text-align: left; background: none; border: 0; color: var(--text-light); font: inherit; cursor: pointer;
+}
+.faq-n { font: 700 .72rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .14em; color: #555; transition: color .25s; }
+.faq-t { font-size: clamp(1rem, 1.6vw, 1.2rem); font-weight: 600; letter-spacing: -.01em; transition: color .25s, transform .3s cubic-bezier(.2,.8,.2,1); }
+.faq-q:hover .faq-t { transform: translateX(4px); }
+.faq-item.is-open .faq-n, .faq-q:hover .faq-n { color: var(--accent); }
+
+/* plus -> minus */
+.faq-i { position: relative; width: 32px; height: 32px; border: 1px solid var(--border-dark); border-radius: 50%; transition: background .3s, border-color .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
+.faq-i::before, .faq-i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; margin: -.75px 0 0 -6px; background: currentColor; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.faq-i::after { transform: rotate(90deg); }
+.faq-q:hover .faq-i { border-color: var(--accent); }
+.faq-item.is-open .faq-i { background: var(--accent); border-color: var(--accent); color: #000; transform: rotate(180deg); }
+.faq-item.is-open .faq-i::after { transform: rotate(0deg); }
+
+/* smooth open/close without knowing the height */
+.faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1); }
+.faq-item.is-open .faq-a { grid-template-rows: 1fr; }
+.faq-a > div { overflow: hidden; }
+.faq-a p { margin: 0; padding: 0 3rem 1.5rem 3.6rem; color: var(--muted-light); font-size: .98rem; line-height: 1.7; opacity: 0; transform: translateY(-6px); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+.faq-item.is-open .faq-a p { opacity: 1; transform: none; transition-delay: .1s; }
+
+.faq-q:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+
+@media (max-width: 860px) {
+  .faq-wrap { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .faq-intro { position: static; }
+  .faq-intro h2 br { display: none; }
+}
+@media (max-width: 520px) {
+  .faq-q { grid-template-columns: 2.2rem 1fr auto; padding: 1.15rem 0; }
+  .faq-a p { padding: 0 0 1.3rem 2.8rem; font-size: .92rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq *, .faq *::before { transition: none !important; }
+}
+
+
+
+
   </style>
 </head>
 <body>
 
 <gv-header page="works"></gv-header>
 
-<main class="page">
 <main class="page">
  
   <!-- ─── HERO ─── -->
@@ -1062,6 +1462,85 @@
 
 
 
+  <section class="cmp-section" id="compare">
+  <div class="container">
+
+    <p class="cmp-eyebrow">Craft in detail</p>
+    <h2 class="cmp-title">From rough idea<br>to refined mark.</h2>
+    <p class="cmp-sub">Drag the line to compare.</p>
+
+    <div class="cmp-row">
+
+      <!-- ═════════ 1 · SKETCH / LOGO ═════════ -->
+      <figure class="cmp">
+        <div class="cmp-box">
+
+
+          <div class="cmp-layer">
+              <img class="cmp-img" src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/acae34ef49df7e34c3970c78d72d597eb7ba937e/assets/img/aquaTaura-drawing.webp" alt="Logo after" draggable="false">
+              <b>Sketch image</b><small>Square · 1200 × 1200 px</small>
+          </div>
+
+
+          <div class="cmp-layer cmp-top">
+            <img class="cmp-img" src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/acae34ef49df7e34c3970c78d72d597eb7ba937e/assets/img/aquaTaura-final.webp" alt="Logo after" draggable="false">
+            <b>Final logo image</b><small>Square · 1200 × 1200 px</small>
+          </div>
+
+          <span class="cmp-chip l">Sketch</span>
+          <span class="cmp-chip r">Logo</span>
+
+          <div class="cmp-handle" role="slider" tabindex="0"
+               aria-label="Reveal sketch or final logo"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <span class="cmp-knob">
+              <svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6"/><path d="M15 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+        </div>
+        <figcaption class="cmp-cap"><strong>Sketch → Logo.</strong> From first pencil lines to the final mark.</figcaption>
+      </figure>
+
+
+      <!-- ═════════ 2 · BEFORE / AFTER ═════════ -->
+      <figure class="cmp">
+        <div class="cmp-box">
+
+          <div class="cmp-layer">
+              <img class="cmp-img" src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/acae34ef49df7e34c3970c78d72d597eb7ba937e/assets/img/BDC-before-logo.webp" alt="Logo after" draggable="false">
+              <b>Before image</b><small>Square · 1200 × 1200 px</small>
+
+          </div>
+
+
+               
+          <div class="cmp-layer cmp-top">
+              <img class="cmp-img" src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/acae34ef49df7e34c3970c78d72d597eb7ba937e/assets/img/BDC-after-logo.webp" alt="Logo after" draggable="false">
+              <b>After image</b><small>Square · 1200 × 1200 px</small>
+          </div>
+
+          <span class="cmp-chip l">Before</span>
+          <span class="cmp-chip r">After</span>
+
+          <div class="cmp-handle" role="slider" tabindex="0"
+               aria-label="Reveal logo before or after"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <span class="cmp-knob">
+              <svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6"/><path d="M15 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+        </div>
+        <figcaption class="cmp-cap"><strong>Before → After.</strong> The same idea, rebuilt and refined.</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
 <section class="section dark lb-section reveal-on-scroll" id="logo-book">
   <div class="container">
 
@@ -1116,124 +1595,234 @@
         </p>
       </div>
  
-      <div class="showcase-grid">
- 
-        <!-- Tall left item -->
-        <div class="showcase-item tall">
-          <div class="ph tall" style="min-height:420px;">
-            <div class="ph-icon">
-              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-            </div>
-            <div class="ph-label">Primary Logo<br>&amp; Variations</div>
-          </div>
-          <div class="showcase-overlay">
-            <div class="showcase-overlay-label">Logo System</div>
-          </div>
-        </div>
- 
-        <!-- Two stacked right items -->
-        <div class="showcase-item">
-          <div class="ph" style="min-height:200px;">
-            <div class="ph-icon">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
-            </div>
-            <div class="ph-label">Color &amp; Typography</div>
-          </div>
-          <div class="showcase-overlay">
-            <div class="showcase-overlay-label">Color System</div>
-          </div>
-        </div>
- 
-        <div class="showcase-item">
-          <div class="ph" style="min-height:200px;">
-            <div class="ph-icon">
-              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-            </div>
-            <div class="ph-label">Stationery &amp; Print</div>
-          </div>
-          <div class="showcase-overlay">
-            <div class="showcase-overlay-label">Print Mockups</div>
-          </div>
-        </div>
- 
-        <!-- Wide bottom item -->
-        <div class="showcase-item wide">
-          <div class="ph wide" style="min-height:200px;">
-            <div class="ph-icon">
-              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            </div>
-            <div class="ph-label">Social Media Templates &amp; Brand in Use</div>
-          </div>
-          <div class="showcase-overlay">
-            <div class="showcase-overlay-label">Social Kit</div>
-          </div>
-        </div>
- 
-        <!-- Square item -->
-        <div class="showcase-item">
-          <div class="ph square" style="min-height:200px;">
-            <div class="ph-icon">
-              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </div>
-            <div class="ph-label">Icon Set</div>
-          </div>
-          <div class="showcase-overlay">
-            <div class="showcase-overlay-label">Custom Iconography</div>
-          </div>
-        </div>
- 
-      </div>
+          <section class="gx">
+              <div class="container">              
+                <div class="gx-grid" id="gxGrid">
+                
+                  <!-- 01 · BIG -->
+                  <figure class="gx-tile gx-big">
+                    <img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/69547798a28fa73ad43cfae2432378e8c91f40ab/assets/img/swaans-logo.webp" alt="Primary logo and variations" loading="lazy" onerror="this.remove()">
+                    <figcaption><span class="gx-cat">Logo</span><strong>Primary Logo &amp; Variations</strong></figcaption>
+                  </figure>
+                
+                  <figure class="gx-tile">
+                    <img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/69547798a28fa73ad43cfae2432378e8c91f40ab/assets/img/lexus-bcard.webp" alt="Logo on dark" loading="lazy" onerror="this.remove()">
+                    <figcaption><span class="gx-cat">Print</span><strong>Business card</strong></figcaption>
+                  </figure>
+                
+                  <figure class="gx-tile">
+                    <img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/69547798a28fa73ad43cfae2432378e8c91f40ab/assets/img/yukti-logo.webp" alt="Color palette" loading="lazy" onerror="this.remove()">
+                    <figcaption><span class="gx-cat">Logo</span><strong>Govt logo Competition</strong></figcaption>
+                  </figure>
+                
+                  <figure class="gx-tile">
+                    <img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/69547798a28fa73ad43cfae2432378e8c91f40ab/assets/img/bark_logo.webp" alt="Typography" loading="lazy" onerror="this.remove()">
+                    <figcaption><span class="gx-cat">logo</span><strong>Social Media Presence</strong></figcaption>
+                  </figure>
+                
+                  <figure class="gx-tile">
+                    <img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/69547798a28fa73ad43cfae2432378e8c91f40ab/assets/img/packageDesign02.webp" alt="Business cards" loading="lazy" onerror="this.remove()">
+                    <figcaption><span class="gx-cat">Print</span><strong>Packaging Design</strong></figcaption>
+                  </figure>
+                
+                  <figure class="gx-tile">
+                    <img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/69547798a28fa73ad43cfae2432378e8c91f40ab/assets/img/ln-Visiting-card.webp" alt="Stationery set" loading="lazy" onerror="this.remove()">
+                    <figcaption><span class="gx-cat">Print</span><strong>Greetings Card</strong></figcaption>
+                  </figure>
+                
+                  <figure class="gx-tile">
+                    <img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/69547798a28fa73ad43cfae2432378e8c91f40ab/assets/img/ghostGmaing02.webp" alt="Social media kit" loading="lazy" onerror="this.remove()">
+                    <figcaption><span class="gx-cat">logo</span><strong>Social Media Kit</strong></figcaption>
+                  </figure>
+                
+                  <!-- 08 · BIG -->
+                  <figure class="gx-tile gx-big">
+                    <img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/69547798a28fa73ad43cfae2432378e8c91f40ab/assets/img/kada-typography.webp" alt="Brand guidelines" loading="lazy" onerror="this.remove()">
+                    <figcaption><span class="gx-cat">Type</span><strong>Typography</strong></figcaption>
+                  </figure>
+                
+                  <figure class="gx-tile">
+                    <img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/69547798a28fa73ad43cfae2432378e8c91f40ab/assets/img/swaans-package.webp" alt="Packaging" loading="lazy" onerror="this.remove()">
+                    <figcaption><span class="gx-cat">Packaging</span><strong>Label Design</strong></figcaption>
+                  </figure>
+                
+                  <figure class="gx-tile">
+                    <img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/69547798a28fa73ad43cfae2432378e8c91f40ab/assets/img/MK-identity.webp" alt="Icon set" loading="lazy" onerror="this.remove()">
+                    <figcaption><span class="gx-cat">Mockup</span><strong>Logo Mockup</strong></figcaption>
+                  </figure>
+
+                  <figure class="gx-tile gx-wide" style="aspect-ratio:auto">
+                    <img style="position:static;height:auto;display:block; padding: 45px;" src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/4cb59096c0926ded033a6c949990bf5ed5fc626f/assets/img/icon-set.webp" alt="Line icon set" loading="lazy" onerror="this.remove()">
+                    <figcaption><span class="gx-cat">Icons</span><strong>Line Icon Set</strong></figcaption>
+                  </figure>
+                
+                </div>
+              </div>
+            </section>
     </div>
   </section>
  
   
-  <!-- ─── WHY THIS DIRECTION WORKS ─── -->
-  <section class="section dark reveal-on-scroll">
-    <div class="container">
-      <p class="eyebrow" style="margin-bottom:1.2rem;">Why it works</p>
-      <div class="why-grid-bi">
- 
-        <div class="why-card-bi reveal-on-scroll">
-          <div class="why-card-bi-num">01</div>
-          <h3>Scales from 16px to 16 feet</h3>
-          <p>Every logo is built on a strict geometric grid. It looks identical whether it's a favicon, a business card or a trade show banner — because geometry doesn't lie.</p>
-        </div>
- 
-        <div class="why-card-bi reveal-on-scroll">
-          <div class="why-card-bi-num">02</div>
-          <h3>Flexible, not random</h3>
-          <p>The system has strict rules and a layout language that keeps everything consistent — but enough room for your team to produce new content without calling us every time.</p>
-        </div>
- 
-        <div class="why-card-bi reveal-on-scroll">
-          <div class="why-card-bi-num">03</div>
-          <h3>Motion-ready from the start</h3>
-          <p>Shapes and letterforms are chosen so they animate cleanly in Lottie or After Effects — no visual noise, no awkward in-betweens. Your brand can move if it needs to.</p>
-        </div>
- 
-      </div>
+<section class="section dark bm reveal-on-scroll" id="brand-motion">
+  <div class="container">
+
+    <div class="bm-head">
+      <p class="eyebrow">Brand in Motion</p>
+      <h2>Your brand,<br><em>alive</em> on screen.</h2>
+      <p class="bm-sub">Mascots, hero scenes, icons and interactions, built as Lottie: tiny files, razor-sharp at any size, ready for web and apps. Play with them below.</p>
     </div>
-  </section>
- 
-  <!-- ─── TESTIMONIAL ─── -->
-  <section class="section dark reveal-on-scroll">
-    <div class="container">
-      <div class="testimonial-large">
-        <div class="testimonial-quote-mark">&ldquo;</div>
-        <p class="testimonial-text">
-          The identity system they built didn't just look good — it worked. Our social posts, pitch deck, and product UI finally felt like the same company. That's rare.
-        </p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">AK</div>
-          <div style="text-align:left;">
-            <div class="testimonial-name">A. Kapoor</div>
-            <div class="testimonial-role">Co-founder, SaaS startup (B2B, confidential)</div>
+
+    <div class="bm-lab">
+
+      <!-- the deck: stage + controls + specs -->
+      <div class="bm-deck" id="bmDeck">
+
+        <div class="bm-stage" id="bmStage" data-bg="dark">
+          <i class="bm-mark bm-mark--tl"></i><i class="bm-mark bm-mark--tr"></i>
+          <i class="bm-mark bm-mark--bl"></i><i class="bm-mark bm-mark--br"></i>
+
+          <div class="bm-hud bm-hud--l"><span class="bm-live"></span><span id="bmName">Loading</span></div>
+          <div class="bm-hud bm-hud--r"><span id="bmIdx">01 / 01</span></div>
+          <div class="bm-hud bm-hud--bl"><span id="bmPx">0 px</span></div>
+          <div class="bm-hud bm-hud--br"><span>Vector &middot; scales to any size</span></div>
+
+          <div class="bm-field"><div class="bm-canvas is-swap" id="bmCanvas"></div></div>
+        </div>
+
+        <div class="bm-bar">
+          <div class="bm-row">
+            <button class="bm-play" id="bmPlay" type="button" aria-label="Pause">
+              <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg>
+              <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8A.8.8 0 0 0 4 2.2z"/></svg>
+            </button>
+            <div class="bm-time">
+              <input type="range" id="bmSeek" min="0" max="100" step="1" value="0" aria-label="Timeline">
+              <b id="bmFrame">000 / 000</b>
+            </div>
+          </div>
+
+          <div class="bm-row bm-row--opts">
+            <div class="bm-seg" id="bmSpeed" role="group" aria-label="Speed">
+              <button type="button" data-v="0.5">0.5&times;</button>
+              <button type="button" data-v="1" class="on">1&times;</button>
+              <button type="button" data-v="2">2&times;</button>
+            </div>
+            <label class="bm-scale">Scale
+              <input type="range" id="bmScale" min="6" max="92" step="1" value="62" aria-label="Scale">
+            </label>
+            <div class="bm-bgs" id="bmBgs" role="group" aria-label="Background">
+              <button type="button" data-bg="dark" class="on" aria-label="Dark background"></button>
+              <button type="button" data-bg="light" aria-label="Light background"></button>
+              <button type="button" data-bg="blue" aria-label="Blue background"></button>
+              <button type="button" data-bg="check" aria-label="Transparency grid"></button>
+            </div>
           </div>
         </div>
+
+        <div class="bm-specs">
+          <div class="bm-spec"><span>Duration</span><b id="bmDur">&mdash;</b></div>
+          <div class="bm-spec"><span>Frame rate</span><b id="bmFps">&mdash;</b></div>
+          <div class="bm-spec"><span>Canvas</span><b id="bmCan">&mdash;</b></div>
+          <div class="bm-spec"><span>File size</span><b id="bmSize">&mdash;</b></div>
+        </div>
+      </div>
+
+      <!-- the reel -->
+      <aside class="bm-reel">
+        <div class="bm-reel-h"><span>The reel</span><span id="bmCount">0 clips</span></div>
+        <div class="bm-list" id="bmList"></div>
+        <div class="bm-why">
+          <span>Sharp at any size</span>
+          <span>Tiny files</span>
+          <span>Transparent background</span>
+          <span>Web, app &amp; email-ready</span>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- YOUR CLIPS — one <li> per Lottie file.
+         data-src   = link to the .json   (use the raw.githubusercontent.com link, like your other pages;
+                      a plain ./assets/... path only works once the site is hosted, not from a double-clicked file)
+         data-title = name shown in the reel
+         data-type  = small tag (Mascot, Hero, Icon, UI ...) -->
+    <ol class="bm-source" hidden>
+      <li data-src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/refs/heads/main/assets/Lottie/data-center-lottie-animation.json"   data-title="Brand identity"      data-type="Brand"></li>
+      <li data-src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/refs/heads/main/assets/Lottie/talking-lottie-animation.json"  data-title="Motion graphics"     data-type="Motion"></li>
+      <li data-src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/refs/heads/main/assets/Lottie/icon-animation.json" data-title="Micro-interactions" data-type="Icon"></li>
+      <li data-src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/refs/heads/main/assets/Lottie/fullscoop-hero-animation.json" data-title="Feature highlight"   data-type="Hero"></li>
+      <li data-src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/refs/heads/main/assets/Lottie/n8n-lottie-animation.json"   data-title="Onboarding flow"     data-type="UI"></li>
+    </ol>
+
+  </div>
+</section>
+
+ 
+
+
+
+
+
+
+<section class="section dark faq reveal-on-scroll" id="faq">
+  <div class="container">
+    <div class="faq-wrap">
+
+      <div class="faq-intro">
+        <p class="eyebrow">FAQ</p>
+        <h2>Quick <br>answers.</h2>
+        <p class="faq-note">Something else on your mind?</p>
+        <a href="contact.html" class="faq-link">Ask us directly <span aria-hidden="true">&rarr;</span></a>
+      </div>
+
+      <div class="faq-list">
+
+        <div class="faq-item is-open">
+          <button class="faq-q" type="button" aria-expanded="true">
+            <span class="faq-n">01</span><span class="faq-t">How long does it take?</span><i class="faq-i" aria-hidden="true"></i>
+          </button>
+          <div class="faq-a"><div><p>Usually 3&ndash;4 weeks, depending on scope.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span class="faq-n">02</span><span class="faq-t">How many revisions do I get?</span><i class="faq-i" aria-hidden="true"></i>
+          </button>
+          <div class="faq-a"><div><p>Every stage includes revisions. We iterate until it feels right.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span class="faq-n">03</span><span class="faq-t">Who owns the files?</span><i class="faq-i" aria-hidden="true"></i>
+          </button>
+          <div class="faq-a"><div><p>You do. All source files are included, forever.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span class="faq-n">04</span><span class="faq-t">What will I receive?</span><i class="faq-i" aria-hidden="true"></i>
+          </button>
+          <div class="faq-a"><div><p>Logo files in SVG, PNG, AI and EPS, a brand guidelines PDF and an editable Figma library.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span class="faq-n">05</span><span class="faq-t">What do you need from me?</span><i class="faq-i" aria-hidden="true"></i>
+          </button>
+          <div class="faq-a"><div><p>A short brief: your audience, competitors and the feeling your brand should own.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span class="faq-n">06</span><span class="faq-t">Do you work with clients abroad?</span><i class="faq-i" aria-hidden="true"></i>
+          </button>
+          <div class="faq-a"><div><p>Yes. We&rsquo;ve built brands for clients in 8 countries.</p></div></div>
+        </div>
+
       </div>
     </div>
-  </section>
- 
+  </div>
+</section>
   <!-- ─── CTA ─── -->
   <section class="section dark reveal-on-scroll" style="padding-top:0;">
     <div class="container">
@@ -1253,12 +1842,12 @@
   </section>
  
 </main>
-</main>
 
 <gv-footer></gv-footer>
 
 <script src="assets/js/components.js"></script>
 <script src="assets/js/script.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 <script>
   (() => {
   const section = document.getElementById('logo-book');
@@ -1502,6 +2091,334 @@
     } else { applyShift(); }
   }).observe(stage);
 })();
+
+
+
+(function () {
+  'use strict';
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function initCompare(box) {
+    var handle = box.querySelector('.cmp-handle');
+    var dragging = false;
+    var state = { stop: false };       // set true once the user touches it
+
+    function setP(v) {
+      v = clamp(v, 0, 100);
+      box.style.setProperty('--p', v);
+      handle.setAttribute('aria-valuenow', Math.round(v));
+    }
+
+    function fromEvent(e) {
+      var r = box.getBoundingClientRect();
+      setP(((e.clientX - r.left) / r.width) * 100);
+    }
+
+    box.addEventListener('pointerdown', function (e) {
+      state.stop = true;
+      dragging = true;
+      try { box.setPointerCapture(e.pointerId); } catch (err) {}
+      fromEvent(e);
+    });
+    box.addEventListener('pointermove', function (e) { if (dragging) fromEvent(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) {
+      box.addEventListener(t, function () { dragging = false; });
+    });
+
+    handle.addEventListener('keydown', function (e) {
+      var cur = parseFloat(box.style.getPropertyValue('--p')) || 50;
+      var step = e.shiftKey ? 10 : 3;
+      if (e.key === 'ArrowLeft')  { state.stop = true; setP(cur - step); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { state.stop = true; setP(cur + step); e.preventDefault(); }
+      if (e.key === 'Home')       { state.stop = true; setP(0);   e.preventDefault(); }
+      if (e.key === 'End')        { state.stop = true; setP(100); e.preventDefault(); }
+    });
+
+    /* one-time "hint" sweep when scrolled into view: 50 → 28 → 72 → 50 */
+    function sweep() {
+      if (reduce) return;
+      var stops = [50, 28, 72, 50], seg = 520, i = 0, t0 = null;
+      function frame(ts) {
+        if (state.stop) return;
+        if (t0 === null) t0 = ts;
+        var k = Math.min((ts - t0) / seg, 1);
+        var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        setP(stops[i] + (stops[i + 1] - stops[i]) * e);
+        if (k < 1) requestAnimationFrame(frame);
+        else if (++i < stops.length - 1) { t0 = null; requestAnimationFrame(frame); }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { sweep(); io.disconnect(); }
+      }, { threshold: 0.55 });
+      io.observe(box);
+    }
+
+    setP(50);
+  }
+
+  document.querySelectorAll('.cmp-box').forEach(initCompare);
+})();
+
+
+
+
+
+
+(() => {
+  const root = document.getElementById('brand-motion');
+  if (!root) return;
+  const $ = s => root.querySelector(s);
+
+  const deck = $('#bmDeck'), stage = $('#bmStage'), canvas = $('#bmCanvas');
+  const nameEl = $('#bmName'), idxEl = $('#bmIdx'), pxEl = $('#bmPx');
+  const playBtn = $('#bmPlay'), seek = $('#bmSeek'), frameEl = $('#bmFrame');
+  const speedEl = $('#bmSpeed'), scaleEl = $('#bmScale'), bgsEl = $('#bmBgs');
+  const durEl = $('#bmDur'), fpsEl = $('#bmFps'), canEl = $('#bmCan'), sizeEl = $('#bmSize');
+  const listEl = $('#bmList'), countEl = $('#bmCount');
+
+  const clips = [...root.querySelectorAll('.bm-source li')].map(li => ({
+    src: li.dataset.src || '', title: li.dataset.title || 'Untitled', type: li.dataset.type || ''
+  })).filter(c => c.src);
+  if (!clips.length) return;
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pad = (n, l = 2) => String(Math.max(0, Math.round(n))).padStart(l, '0');
+  const hasLib = () => !!(window.lottie && window.lottie.loadAnimation);
+  const VMARK = '<svg viewBox="310 208 458 690" aria-hidden="true"><path pathLength="100" fill="currentColor" stroke="none" d="M539 218L632 350L539 510L447 353Z M320 505L410 505L539 730L668 505L758 505L539 888Z"/></svg>';
+  const VDRAW = '<svg viewBox="310 208 458 690" aria-hidden="true"><path pathLength="100" d="M539 218L632 350L539 510L447 353Z M320 505L410 505L539 730L668 505L758 505L539 888Z"/></svg>';
+
+  let cur = -1, token = 0, anim = null, total = 0, fps = 30, ar = 1;
+  let playing = false, userPaused = reduce, inView = false, started = false;
+  let speed = 1, dragging = false, resume = false;
+  const sizes = new Map(), thumbs = [], btns = [];
+
+  /* ── build the reel ─────────────────────────────── */
+  clips.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bm-clip';
+    b.innerHTML = `<span class="bm-thumb"></span><span><b class="bm-t"></b><span class="bm-tag"></span></span><span class="bm-n">${pad(i + 1)}</span><i class="bm-fill"></i>`;
+    b.querySelector('.bm-t').textContent = c.title;
+    const tag = b.querySelector('.bm-tag');
+    if (c.type) tag.textContent = c.type; else tag.remove();
+    b.addEventListener('click', () => { if (!reduce) userPaused = false; load(i); });
+    listEl.appendChild(b);
+    btns.push(b);
+  });
+  countEl.textContent = clips.length + (clips.length === 1 ? ' clip' : ' clips');
+
+  /* little previews in the reel: still frame, plays on hover */
+  function initThumbs() {
+    clips.forEach((c, i) => {
+      const el = btns[i].querySelector('.bm-thumb');
+      const fail = () => { el.classList.add('is-fail'); el.innerHTML = VMARK; };
+      if (!hasLib()) return fail();
+      try {
+        const a = lottie.loadAnimation({ container: el, renderer: 'svg', loop: true, autoplay: false, path: c.src });
+        a.addEventListener('DOMLoaded', () => a.goToAndStop(Math.floor(a.totalFrames * .45), true));
+        a.addEventListener('data_failed', fail);
+        btns[i].addEventListener('pointerenter', () => { if (!reduce) a.play(); });
+        btns[i].addEventListener('pointerleave', () => a.pause());
+        thumbs.push(a);
+      } catch (e) { fail(); }
+    });
+  }
+
+  /* ── loading a clip onto the stage ──────────────── */
+  function load(i) {
+    if (i === cur) return;
+    cur = i;
+    const tk = ++token, c = clips[i];
+    btns.forEach((b, k) => b.classList.toggle('on', k === i));
+    nameEl.textContent = c.title;
+    idxEl.textContent = pad(i + 1) + ' / ' + pad(clips.length);
+    stage.classList.remove('is-swap'); void stage.offsetWidth; stage.classList.add('is-swap');
+    canvas.classList.add('is-swap');
+    if (anim) { try { anim.destroy(); } catch (e) {} anim = null; }
+    playing = false; sync();
+    setTimeout(() => { if (tk === token) mount(c, tk); }, started ? 190 : 0);
+  }
+
+  function resetSpecs() {
+    durEl.textContent = fpsEl.textContent = canEl.textContent = sizeEl.textContent = '—';
+    seek.max = 100; seek.value = 0; seek.style.setProperty('--p', '0%');
+    frameEl.textContent = '000 / 000';
+  }
+
+  function fallback(msg) {
+    anim = null; playing = false; sync();
+    stage.classList.add('is-fail');
+    stage.style.setProperty('--ar', 1); ar = 1;
+    canvas.innerHTML = `<div class="bm-fb">${VDRAW}<p></p></div>`;
+    canvas.querySelector('p').textContent = msg;
+    canvas.classList.remove('is-swap');
+    measure();
+  }
+
+  function mount(c, tk) {
+    canvas.innerHTML = '';
+    stage.classList.remove('is-fail');
+    resetSpecs();
+    if (!hasLib()) return fallback('Animation player not loaded');
+    let a;
+    try {
+      a = lottie.loadAnimation({
+        container: canvas, renderer: 'svg', loop: true, autoplay: false, path: c.src,
+        rendererSettings: { preserveAspectRatio: 'xMidYMid meet' }
+      });
+    } catch (e) { return fallback('Could not start this clip'); }
+    anim = a;
+
+    a.addEventListener('DOMLoaded', () => {
+      if (tk !== token) return;
+      const d = a.animationData || {};
+      ar = (d.w && d.h) ? d.w / d.h : 1;
+      stage.style.setProperty('--ar', ar);
+      total = a.totalFrames || 1; fps = a.frameRate || 30;
+      seek.max = Math.max(1, Math.floor(total) - 1);
+      durEl.textContent = (total / fps).toFixed(2) + ' s';
+      fpsEl.textContent = Math.round(fps) + ' fps';
+      canEl.textContent = d.w ? d.w + ' × ' + d.h : '—';
+      paintFrame(0);
+      a.setSpeed(speed);
+      canvas.classList.remove('is-swap');
+      if (!userPaused && inView) { a.play(); playing = true; }
+      else { a.goToAndStop(Math.floor(total * .4), true); playing = false; paintFrame(total * .4); }
+      sync(); measure();
+    });
+    a.addEventListener('enterFrame', () => { if (tk === token && !dragging) paintFrame(a.currentFrame); });
+    a.addEventListener('data_failed', () => { if (tk === token) fallback('Could not load ' + c.src.split('/').pop()); });
+    fileSize(c.src, tk);
+  }
+
+  function fmtSize(b) { return b < 10240 ? (b / 1024).toFixed(1) + ' KB' : Math.round(b / 1024) + ' KB'; }
+  function fileSize(src, tk) {
+    if (sizes.has(src)) { sizeEl.textContent = fmtSize(sizes.get(src)); return; }
+    fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); })
+      .then(b => { sizes.set(src, b.size); if (tk === token) sizeEl.textContent = fmtSize(b.size); })
+      .catch(() => { if (tk === token) sizeEl.textContent = '—'; });
+  }
+
+  /* ── playback UI ────────────────────────────────── */
+  function paintFrame(f) {
+    const pct = total ? Math.min(100, f / total * 100) : 0;
+    seek.value = f;
+    seek.style.setProperty('--p', (seek.max > 0 ? f / seek.max * 100 : 0) + '%');
+    frameEl.textContent = pad(f, 3) + ' / ' + pad(total, 3);
+    if (btns[cur]) btns[cur].style.setProperty('--p', pct + '%');
+  }
+  function sync() {
+    playBtn.classList.toggle('is-paused', !playing);
+    playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  }
+  function play()  { if (!anim) return; anim.play();  playing = true;  sync(); }
+  function pause() { if (!anim) return; anim.pause(); playing = false; sync(); }
+
+  playBtn.addEventListener('click', () => {
+    if (!anim) return;
+    if (playing) { userPaused = true; pause(); } else { userPaused = false; play(); }
+  });
+
+  seek.addEventListener('pointerdown', () => { dragging = true; resume = playing; });
+  seek.addEventListener('input', () => {
+    if (!anim) return;
+    if (playing) pause();
+    const f = +seek.value;
+    anim.goToAndStop(f, true);
+    paintFrame(f);
+  });
+  const endSeek = () => {
+    if (!dragging) return;
+    dragging = false;
+    if (resume && !userPaused && anim) { anim.goToAndPlay(+seek.value, true); playing = true; sync(); }
+  };
+  seek.addEventListener('pointerup', endSeek);
+  seek.addEventListener('pointercancel', endSeek);
+
+  speedEl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    speed = +b.dataset.v;
+    speedEl.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    if (anim) anim.setSpeed(speed);
+  });
+
+  bgsEl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    stage.dataset.bg = b.dataset.bg;
+    bgsEl.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  });
+
+  /* the scale slider: watch the vector stay sharp */
+  function paintScale() {
+    const mn = +scaleEl.min, mx = +scaleEl.max, v = +scaleEl.value;
+    scaleEl.style.setProperty('--p', ((v - mn) / (mx - mn) * 100) + '%');
+    stage.style.setProperty('--s', v / 100);
+    measure();
+  }
+  function measure() {
+    const w = Math.min(canvas.offsetWidth, canvas.offsetHeight * ar);
+    pxEl.textContent = Math.round(w) + ' px';
+  }
+  scaleEl.addEventListener('input', paintScale);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage);
+
+  stage.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect();
+    stage.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    stage.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+
+  /* ── only work while on screen ──────────────────── */
+  new IntersectionObserver(([en]) => {
+    inView = en.isIntersecting;
+    if (inView && !started) { started = true; initThumbs(); load(0); }
+    else if (anim) { if (inView) { if (!userPaused && !playing) play(); } else if (playing) { anim.pause(); playing = false; sync(); } }
+  }, { threshold: .2, rootMargin: '200px 0px' }).observe(deck);
+
+  paintScale();
+})();
+
+
+
+
+
+
+(() => {
+  const items = [...document.querySelectorAll('#faq .faq-item')];
+  items.forEach(item => {
+    const btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', () => {
+      const open = !item.classList.contains('is-open');
+      items.forEach(i => {                       // one open at a time
+        i.classList.remove('is-open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (open) { item.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+})();
+</script>
+
+<!-- Optional, helps Google show your answers: -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How long does it take?", "acceptedAnswer": { "@type": "Answer", "text": "Usually 3–4 weeks, depending on scope." } },
+    { "@type": "Question", "name": "How many revisions do I get?", "acceptedAnswer": { "@type": "Answer", "text": "Every stage includes revisions. We iterate until it feels right." } },
+    { "@type": "Question", "name": "Who owns the files?", "acceptedAnswer": { "@type": "Answer", "text": "You do. All source files are included, forever." } },
+    { "@type": "Question", "name": "What will I receive?", "acceptedAnswer": { "@type": "Answer", "text": "Logo files in SVG, PNG, AI and EPS, a brand guidelines PDF and an editable Figma library." } },
+    { "@type": "Question", "name": "What do you need from me?", "acceptedAnswer": { "@type": "Answer", "text": "A short brief: your audience, competitors and the feeling your brand should own." } },
+    { "@type": "Question", "name": "Do you work with clients abroad?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We've built brands for clients in 8 countries." } }
+  ]
+}
 </script>
 </body>
 </html>
