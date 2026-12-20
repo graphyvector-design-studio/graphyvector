@@ -239,7 +239,8 @@
     .sm-showcase {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: auto;
+      grid-auto-rows: 240px;
+      grid-auto-flow: dense;
       gap: 0.8rem;
       margin-top: 2rem;
     }
@@ -254,7 +255,8 @@
     }
 
     .sm-item.tall { grid-row: span 2; }
-    .sm-item.wide { grid-column: span 2; }
+    .sm-item.wide { grid-column: span 2; grid-row: span 2; }
+    .sm-item.full { grid-column: 1 / -1; }
 
     .sm-item-inner {
       width: 100%;
@@ -278,6 +280,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
       opacity: 0.85;
     }
 
@@ -635,8 +638,8 @@
       .sm-stats-strip { grid-template-columns: repeat(2, 1fr); }
       .sm-what-grid { grid-template-columns: repeat(2, 1fr); }
       .sm-showcase { grid-template-columns: 1fr 1fr; }
-      .sm-item.tall { grid-row: span 1; }
-      .sm-item.wide { grid-column: span 2; }
+      .sm-item.tall { grid-row: span 2; }
+      .sm-item.wide { grid-column: span 2; grid-row: span 2; }
       .platform-grid { grid-template-columns: 1fr; }
       .why-sm-grid { grid-template-columns: 1fr 1fr; }
       .sm-cta { padding: 3rem 1.5rem; }
@@ -644,579 +647,19 @@
 
     @media (max-width: 560px) {
       .sm-showcase { grid-template-columns: 1fr; }
-      .sm-item.wide { grid-column: span 1; }
+      .sm-item.tall { grid-row: span 2; }
+      .sm-item.wide { grid-column: span 1; grid-row: span 1; }
+      .sm-item.full { grid-column: span 1; }
       .why-sm-grid { grid-template-columns: 1fr; }
       .sm-stats-strip { grid-template-columns: 1fr 1fr; }
     }
-  </style>
-</head>
-<body>
-
-<gv-header page="works"></gv-header>
-
-<main class="page">
-<main class="page">
-
-  <!-- ─── HERO ─── -->
-  <section class="section dark sm-hero reveal-on-scroll">
-    <div class="sm-hero-bg"></div>
-    <div class="sm-hero-marquee-bg">SCROLL · STOP · CONVERT · SCROLL · STOP · CONVERT · SCROLL · STOP · CONVERT · SCROLL · STOP · CONVERT ·</div>
-    <div class="container sm-hero-inner">
-      <div class="sm-hero-label">Social Media Design &amp; Strategy</div>
-      <h1>Make them<br>stop. <em>Look.</em><br>Convert.</h1>
-      <div class="sm-hero-bottom">
-        <p class="sm-hero-desc">
-          We create <strong>ads and motion content</strong> that compete in the most aggressive attention economy ever built — feeds where you have 0.3 seconds to stop a thumb and make someone feel something.
-        </p>
-        <div class="sm-hero-platforms">
-          <div class="sm-platform-pill">Instagram</div>
-          <div class="sm-platform-pill">TikTok</div>
-          <div class="sm-platform-pill">YouTube</div>
-          <div class="sm-platform-pill">LinkedIn</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── STATS ─── -->
-  <section class="section dark" style="padding:0;">
-    <div class="container" style="padding:0;max-width:100%;">
-      <div class="sm-stats-strip">
-        <div class="sm-stat-item">
-          <div class="sm-stat-num"><span class="count-up" data-target="0.3" data-decimals="1" data-suffix="s">0</span></div>
-          <div class="sm-stat-lbl">To stop a scroll</div>
-        </div>
-        <div class="sm-stat-item">
-          <div class="sm-stat-num"><span class="count-up" data-target="3" data-suffix="×">0</span></div>
-          <div class="sm-stat-lbl">Higher engagement with motion vs static</div>
-        </div>
-        <div class="sm-stat-item">
-          <div class="sm-stat-num"><span class="count-up" data-target="80" data-suffix="%">0</span></div>
-          <div class="sm-stat-lbl">Of buyers discover brands via social first</div>
-        </div>
-        <div class="sm-stat-item">
-          <div class="sm-stat-num"><span class="count-up" data-target="4" data-suffix="K">0</span></div>
-          <div class="sm-stat-lbl">Export quality on all video deliverables</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── WHAT WE CREATE ─── -->
-  <section class="section dark reveal-on-scroll" style="padding-top:2rem;padding-bottom:2rem;">
-    <div class="container">
-      <p class="eyebrow" style="margin-bottom:0.8rem;">What we create</p>
-      <h2 style="font-size:2rem;font-weight:800;letter-spacing:-0.03em;">Content built to<br>perform, not just look good.</h2>
-
-      <div class="sm-what-grid">
-        <div class="sm-what-item reveal-on-scroll">
-          <div class="sm-what-num">01</div>
-          <div class="sm-what-title">Scroll-Stopping Ad Creatives</div>
-          <p class="sm-what-desc">Static and animated ads designed around the first frame — because that's the only frame that earns the next one. Bold, on-brand, conversion-focused.</p>
-          <div class="sm-what-platforms">
-            <span class="sm-what-platform">Instagram</span>
-            <span class="sm-what-platform">TikTok</span>
-            <span class="sm-what-platform">YouTube</span>
-          </div>
-        </div>
-
-        <div class="sm-what-item reveal-on-scroll">
-          <div class="sm-what-num">02</div>
-          <div class="sm-what-title">Motion Graphics Ads</div>
-          <p class="sm-what-desc">Animated ads that move with purpose — product reveals, feature highlights and brand stories told in 6 to 30 seconds, optimized for sound-off viewing.</p>
-          <div class="sm-what-platforms">
-            <span class="sm-what-platform">Reels</span>
-            <span class="sm-what-platform">Shorts</span>
-            <span class="sm-what-platform">TikTok</span>
-          </div>
-        </div>
-
-        <div class="sm-what-item reveal-on-scroll">
-          <div class="sm-what-num">03</div>
-          <div class="sm-what-title">Product Launch Content</div>
-          <p class="sm-what-desc">Full launch suites — hero video, supporting statics, stories, countdowns and post-launch content packs. Everything designed to hit together on launch day.</p>
-          <div class="sm-what-platforms">
-            <span class="sm-what-platform">All Platforms</span>
-          </div>
-        </div>
-
-        <div class="sm-what-item reveal-on-scroll">
-          <div class="sm-what-num">04</div>
-          <div class="sm-what-title">LinkedIn B2B Content</div>
-          <p class="sm-what-desc">Thought leadership carousels, data visualization posts and brand awareness content designed for professionals who scroll with intent — not impulse.</p>
-          <div class="sm-what-platforms">
-            <span class="sm-what-platform">LinkedIn</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── SHOWCASE — mixed grid ─── -->
-  <section class="section dark reveal-on-scroll" style="padding-top:0;">
-    <div class="container">
-      <h2 style="font-size:2rem;font-weight:800;letter-spacing:-0.03em;">Selected work.</h2>
-      <p style="color:rgba(255,255,255,0.4);font-size:0.88rem;margin-top:0.4rem;">Drop your ad videos and creatives in — grid is ready for both.</p>
-
-      <div class="sm-showcase">
-
-        <!-- TALL VIDEO — Instagram Reel -->
-        <div class="sm-item tall">
-          <span class="sm-item-tag video-tag">▶ Reel Ad</span>
-          <!--
-            TO ADD YOUR VIDEO:
-            <video src="./assets/vid/your-reel.mp4" autoplay muted loop playsinline></video>
-          -->
-          <div class="sm-item-inner">
-            <div class="sm-ph">
-              <div class="sm-ph-icon"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-              <div class="sm-ph-label">Instagram Reel Ad<br>9:16 · Motion</div>
-            </div>
-          </div>
-          <div class="sm-play-btn">
-            <div class="sm-play-circle"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-          </div>
-          <div class="sm-item-overlay">
-            <div class="sm-item-overlay-title">Product Launch Reel</div>
-            <div class="sm-item-overlay-sub">Instagram · 15s · Motion Graphics</div>
-          </div>
-        </div>
-
-        <!-- Static ad creative -->
-        <div class="sm-item">
-          <span class="sm-item-tag">Static Ad</span>
-          <!--
-            TO ADD YOUR IMAGE:
-            <img class="work-img" src="./assets/img/your-ad.jpg" alt="Ad creative">
-          -->
-          <div class="sm-item-inner">
-            <div class="sm-ph">
-              <div class="sm-ph-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
-              <div class="sm-ph-label">Static Ad Creative<br>1:1 · Feed Post</div>
-            </div>
-          </div>
-          <div class="sm-item-overlay">
-            <div class="sm-item-overlay-title">Brand Awareness Static</div>
-            <div class="sm-item-overlay-sub">Instagram Feed · 1080×1080</div>
-          </div>
-        </div>
-
-        <!-- Motion ad -->
-        <div class="sm-item">
-          <span class="sm-item-tag video-tag">▶ Motion Ad</span>
-          <div class="sm-item-inner">
-            <div class="sm-ph">
-              <div class="sm-ph-icon"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-              <div class="sm-ph-label">Motion Graphics Ad<br>1:1 · Animated</div>
-            </div>
-          </div>
-          <div class="sm-play-btn">
-            <div class="sm-play-circle"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-          </div>
-          <div class="sm-item-overlay">
-            <div class="sm-item-overlay-title">Feature Highlight Ad</div>
-            <div class="sm-item-overlay-sub">Instagram · 6s Loop</div>
-          </div>
-        </div>
-
-        <!-- Wide YouTube thumbnail/banner -->
-        <div class="sm-item wide">
-          <span class="sm-item-tag">YouTube Ad</span>
-          <div class="sm-item-inner">
-            <div class="sm-ph">
-              <div class="sm-ph-icon"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="none"/></svg></div>
-              <div class="sm-ph-label">YouTube Pre-roll Ad · 16:9 · 30s</div>
-            </div>
-          </div>
-          <div class="sm-item-overlay">
-            <div class="sm-item-overlay-title">YouTube Pre-roll Campaign</div>
-            <div class="sm-item-overlay-sub">16:9 · 30s · Skippable</div>
-          </div>
-        </div>
-
-        <!-- TikTok vertical -->
-        <div class="sm-item">
-          <span class="sm-item-tag video-tag">▶ TikTok</span>
-          <div class="sm-item-inner">
-            <div class="sm-ph">
-              <div class="sm-ph-icon"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-              <div class="sm-ph-label">TikTok Ad<br>9:16 · 15s</div>
-            </div>
-          </div>
-          <div class="sm-play-btn">
-            <div class="sm-play-circle"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-          </div>
-          <div class="sm-item-overlay">
-            <div class="sm-item-overlay-title">TikTok Spark Ad</div>
-            <div class="sm-item-overlay-sub">TikTok · 15s · Trending Format</div>
-          </div>
-        </div>
-
-        <!-- LinkedIn static -->
-        <div class="sm-item">
-          <span class="sm-item-tag">LinkedIn</span>
-          <div class="sm-item-inner">
-            <div class="sm-ph">
-              <div class="sm-ph-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
-              <div class="sm-ph-label">LinkedIn Carousel<br>B2B Content</div>
-            </div>
-          </div>
-          <div class="sm-item-overlay">
-            <div class="sm-item-overlay-title">B2B Thought Leadership</div>
-            <div class="sm-item-overlay-sub">LinkedIn · 8-slide Carousel</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── TICKER ─── -->
-  <div class="sm-ticker">
-    <div class="sm-ticker-track">
-      <span>Instagram Reels</span>
-      <span>TikTok Ads</span>
-      <span>YouTube Pre-roll</span>
-      <span>LinkedIn Carousels</span>
-      <span>Story Sequences</span>
-      <span>Motion Graphics</span>
-      <span>Product Launch Kits</span>
-      <span>Static Ad Creatives</span>
-      <span>Brand Awareness Campaigns</span>
-      <span>Instagram Reels</span>
-      <span>TikTok Ads</span>
-      <span>YouTube Pre-roll</span>
-      <span>LinkedIn Carousels</span>
-      <span>Story Sequences</span>
-      <span>Motion Graphics</span>
-      <span>Product Launch Kits</span>
-      <span>Static Ad Creatives</span>
-      <span>Brand Awareness Campaigns</span>
-    </div>
-  </div>
-
-  <!-- ─── MOBILE MOCKUP INTERACTIVE ─── -->
-  <section class="section dark reveal-on-scroll">
-    <div class="container">
-      <p class="eyebrow" style="margin-bottom:0.8rem;">Live Preview</p>
-      <h2 style="font-size:2rem;font-weight:800;letter-spacing:-0.03em;">Click a creative.<br>See it on the phone.</h2>
-      <p style="color:rgba(255,255,255,0.4);font-size:0.9rem;margin-top:0.5rem;margin-bottom:2.5rem;">Select any ad below to preview how it looks on mobile.</p>
-
-      <div class="mockup-layout">
-
-        <!-- LEFT: Creative selector cards -->
-        <div class="mockup-creatives">
-
-          <div class="mockup-card active" data-preview="reel" data-bg="#0a0a1a" data-label="Instagram Reel" data-sub="9:16 · Motion Graphics · 15s">
-            <div class="mockup-card-icon">▶</div>
-            <div class="mockup-card-body">
-              <div class="mockup-card-title">Product Reel Ad</div>
-              <div class="mockup-card-meta">Instagram · 9:16 · Motion</div>
-            </div>
-            <div class="mockup-card-platform ig">IG</div>
-          </div>
-
-          <div class="mockup-card" data-preview="static" data-bg="#111" data-label="Feed Post Ad" data-sub="1:1 · Static Creative · Conversion">
-            <div class="mockup-card-icon">🖼</div>
-            <div class="mockup-card-body">
-              <div class="mockup-card-title">Static Ad Creative</div>
-              <div class="mockup-card-meta">Instagram · 1:1 · Static</div>
-            </div>
-            <div class="mockup-card-platform ig">IG</div>
-          </div>
-
-          <div class="mockup-card" data-preview="tiktok" data-bg="#0d0d0d" data-label="TikTok Spark Ad" data-sub="9:16 · Native Format · 15s">
-            <div class="mockup-card-icon">▶</div>
-            <div class="mockup-card-body">
-              <div class="mockup-card-title">TikTok Spark Ad</div>
-              <div class="mockup-card-meta">TikTok · 9:16 · 15s</div>
-            </div>
-            <div class="mockup-card-platform tt">TT</div>
-          </div>
-
-          <div class="mockup-card" data-preview="linkedin" data-bg="#0a1929" data-label="LinkedIn Carousel" data-sub="1:1 · B2B · 8 slides">
-            <div class="mockup-card-icon">📊</div>
-            <div class="mockup-card-body">
-              <div class="mockup-card-title">LinkedIn Carousel</div>
-              <div class="mockup-card-meta">LinkedIn · B2B · 8 slides</div>
-            </div>
-            <div class="mockup-card-platform li">in</div>
-          </div>
-
-          <div class="mockup-card" data-preview="youtube" data-bg="#0d0000" data-label="YouTube Pre-roll" data-sub="16:9 · 30s · Skippable">
-            <div class="mockup-card-icon">▶</div>
-            <div class="mockup-card-body">
-              <div class="mockup-card-title">YouTube Pre-roll</div>
-              <div class="mockup-card-meta">YouTube · 16:9 · 30s</div>
-            </div>
-            <div class="mockup-card-platform yt">YT</div>
-          </div>
-
-        </div>
-
-        <!-- RIGHT: Phone mockup -->
-        <div class="mockup-phone-wrap">
-          <div class="mockup-phone">
-            <!-- Phone shell -->
-            <div class="phone-shell">
-              <div class="phone-notch"></div>
-              <div class="phone-screen">
-                <!-- Screen content changes on card click -->
-                <div class="phone-screen-inner" id="phone-screen">
-
-                  <!-- Default: Instagram Reel view -->
-                  <div class="phone-content" id="preview-reel">
-                    <div class="phone-ig-ui">
-                      <div class="phone-ig-top">
-                        <div class="phone-ig-avatar"></div>
-                        <div class="phone-ig-username">graphy.vector<br><small>Sponsored</small></div>
-                        <div class="phone-ig-more">···</div>
-                      </div>
-                      <div class="phone-ig-media reel-bg">
-                        <div class="phone-reel-label">Your Reel Ad<br>goes here</div>
-                        <div class="phone-play-icon">▶</div>
-                      </div>
-                      <div class="phone-ig-actions">
-                        <span>♡</span><span>💬</span><span>➤</span>
-                      </div>
-                      <div class="phone-ig-caption"><strong>graphy.vector</strong> Motion that converts. See how we built this campaign ↗</div>
-                      <div class="phone-ig-cta-btn">Learn More</div>
-                    </div>
-                  </div>
-
-                  <!-- Static ad view -->
-                  <div class="phone-content hidden" id="preview-static">
-                    <div class="phone-ig-ui">
-                      <div class="phone-ig-top">
-                        <div class="phone-ig-avatar"></div>
-                        <div class="phone-ig-username">graphy.vector<br><small>Sponsored</small></div>
-                        <div class="phone-ig-more">···</div>
-                      </div>
-                      <div class="phone-ig-media static-bg">
-                        <div class="phone-static-label">Your Static<br>Ad Creative</div>
-                      </div>
-                      <div class="phone-ig-actions">
-                        <span>♡</span><span>💬</span><span>➤</span>
-                      </div>
-                      <div class="phone-ig-caption"><strong>graphy.vector</strong> Scroll-stopping design that drives real clicks.</div>
-                      <div class="phone-ig-cta-btn">Shop Now</div>
-                    </div>
-                  </div>
-
-                  <!-- TikTok view -->
-                  <div class="phone-content hidden" id="preview-tiktok">
-                    <div class="phone-tt-ui">
-                      <div class="phone-tt-media">
-                        <div class="phone-reel-label">Your TikTok<br>Ad here</div>
-                        <div class="phone-play-icon">▶</div>
-                      </div>
-                      <div class="phone-tt-right">
-                        <div class="phone-tt-avatar"></div>
-                        <div class="phone-tt-icon">♡<small>24K</small></div>
-                        <div class="phone-tt-icon">💬<small>1.2K</small></div>
-                        <div class="phone-tt-icon">➤<small>Share</small></div>
-                      </div>
-                      <div class="phone-tt-bottom">
-                        <div class="phone-tt-username">@graphy.vector · Sponsored</div>
-                        <div class="phone-tt-caption">Motion that stops thumbs 🎬 #design #ads</div>
-                        <div class="phone-tt-cta">Visit Website →</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- LinkedIn view -->
-                  <div class="phone-content hidden" id="preview-linkedin">
-                    <div class="phone-li-ui">
-                      <div class="phone-li-top">
-                        <div class="phone-li-avatar"></div>
-                        <div>
-                          <div class="phone-li-name">Graphy Vector Studio</div>
-                          <div class="phone-li-meta">Sponsored · 🌐</div>
-                        </div>
-                      </div>
-                      <div class="phone-li-copy">We help startups build brands that scale. Here's our 8-step framework →</div>
-                      <div class="phone-li-carousel">
-                        <div class="phone-li-slide active-slide">Slide 1<br><small>Brand Audit</small></div>
-                        <div class="phone-li-slide">Slide 2<br><small>Strategy</small></div>
-                        <div class="phone-li-slide">Slide 3<br><small>Design</small></div>
-                      </div>
-                      <div class="phone-li-dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
-                      <div class="phone-li-actions">👍 Like &nbsp; 💬 Comment &nbsp; ➤ Share</div>
-                    </div>
-                  </div>
-
-                  <!-- YouTube view -->
-                  <div class="phone-content hidden" id="preview-youtube">
-                    <div class="phone-yt-ui">
-                      <div class="phone-yt-media">
-                        <div class="phone-reel-label" style="font-size:0.7rem;">Your YouTube Ad<br>16:9 Format</div>
-                        <div class="phone-play-icon">▶</div>
-                        <div class="phone-yt-skip">Skip Ad in 5s →</div>
-                        <div class="phone-yt-bar"></div>
-                      </div>
-                      <div class="phone-yt-info">
-                        <div class="phone-yt-title">Why motion design converts better</div>
-                        <div class="phone-yt-channel">Graphy Vector Studio · Ad</div>
-                        <div class="phone-yt-cta-btn">Visit Website</div>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-              <div class="phone-home-bar"></div>
-            </div>
-          </div>
-
-          <!-- Label below phone -->
-          <div class="phone-label-wrap">
-            <div class="phone-label-title" id="phone-label-title">Instagram Reel</div>
-            <div class="phone-label-sub" id="phone-label-sub">9:16 · Motion Graphics · 15s</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── PLATFORM BREAKDOWN ─── -->
-  <section class="section light reveal-on-scroll">
-    <div class="container">
-      <p class="eyebrow" style="color:var(--accent);margin-bottom:0.8rem;">Platform breakdown</p>
-      <h2 style="font-size:2rem;font-weight:800;letter-spacing:-0.03em;color:#111;">We speak every<br>platform's language.</h2>
-
-      <div class="platform-grid">
-
-        <div class="platform-item reveal-on-scroll">
-          <div class="platform-icon-row">
-            <div class="platform-icon pi-ig">📸</div>
-            <div>
-              <div class="platform-name">Instagram</div>
-              <div class="platform-handle">Feed · Reels · Stories</div>
-            </div>
-          </div>
-          <p class="platform-desc">High-impact visuals and motion reels designed for the Instagram algorithm — vertical-first, thumb-stopping first frame, captions baked in for silent viewing.</p>
-          <div class="platform-formats">
-            <span class="platform-format-tag">1080×1080 Feed</span>
-            <span class="platform-format-tag">1080×1920 Reel</span>
-            <span class="platform-format-tag">Stories Sequence</span>
-            <span class="platform-format-tag">Carousel</span>
-          </div>
-        </div>
-
-        <div class="platform-item reveal-on-scroll">
-          <div class="platform-icon-row">
-            <div class="platform-icon pi-tt">🎵</div>
-            <div>
-              <div class="platform-name">TikTok</div>
-              <div class="platform-handle">In-Feed · Spark Ads · TopView</div>
-            </div>
-          </div>
-          <p class="platform-desc">Native-feeling content that doesn't look like an ad — trending formats, text overlays, fast cuts and motion that matches TikTok's energy without being cringe.</p>
-          <div class="platform-formats">
-            <span class="platform-format-tag">9:16 Vertical</span>
-            <span class="platform-format-tag">15s · 30s · 60s</span>
-            <span class="platform-format-tag">Spark Ad Format</span>
-          </div>
-        </div>
-
-        <div class="platform-item reveal-on-scroll">
-          <div class="platform-icon-row">
-            <div class="platform-icon pi-yt">▶</div>
-            <div>
-              <div class="platform-name">YouTube</div>
-              <div class="platform-handle">Pre-roll · Shorts · Bumper</div>
-            </div>
-          </div>
-          <p class="platform-desc">6-second bumpers that earn attention before skip, 15–30 second pre-rolls with a hook in the first 5 seconds, and Shorts designed to keep viewers on your channel.</p>
-          <div class="platform-formats">
-            <span class="platform-format-tag">16:9 Pre-roll</span>
-            <span class="platform-format-tag">6s Bumper</span>
-            <span class="platform-format-tag">YouTube Shorts</span>
-          </div>
-        </div>
-
-        <div class="platform-item reveal-on-scroll">
-          <div class="platform-icon-row">
-            <div class="platform-icon pi-li">in</div>
-            <div>
-              <div class="platform-name">LinkedIn</div>
-              <div class="platform-handle">Thought Leadership · B2B Ads</div>
-            </div>
-          </div>
-          <p class="platform-desc">Data-driven carousels, professional motion ads and branded content that positions your business as an authority — not just another company with a logo.</p>
-          <div class="platform-formats">
-            <span class="platform-format-tag">1:1 Sponsored</span>
-            <span class="platform-format-tag">Carousel Posts</span>
-            <span class="platform-format-tag">Video Ads</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── WHY SCROLL-STOPPING ─── -->
-  <section class="section light reveal-on-scroll" style="padding-top:0;">
-    <div class="container">
-      <h2 style="font-size:1.8rem;font-weight:800;letter-spacing:-0.03em;color:#111;">What makes our ads<br>actually stop the scroll.</h2>
-
-      <div class="why-sm-grid">
-        <div class="why-sm-card reveal-on-scroll" data-num="01">
-          <div class="why-sm-icon">⚡</div>
-          <h3>Hook in frame one</h3>
-          <p>We design the first frame like a billboard — because that's all you get before someone keeps scrolling. Movement, contrast and tension built into second zero.</p>
-        </div>
-        <div class="why-sm-card reveal-on-scroll" data-num="02">
-          <div class="why-sm-icon">🎯</div>
-          <h3>Platform-native formats</h3>
-          <p>Every ad is designed for its platform — not resized and crammed. TikTok content feels like TikTok. LinkedIn content feels like LinkedIn. No one-size-fits-all.</p>
-        </div>
-        <div class="why-sm-card reveal-on-scroll" data-num="03">
-          <div class="why-sm-icon">🔇</div>
-          <h3>Silent-first design</h3>
-          <p>85% of social video is watched without sound. We bake in captions, visual storytelling and kinetic typography so the message lands even on mute.</p>
-        </div>
-        <div class="why-sm-card reveal-on-scroll" data-num="04">
-          <div class="why-sm-icon">📐</div>
-          <h3>Brand system consistency</h3>
-          <p>Every ad feels like it came from the same world — same color language, same motion timing, same type hierarchy. Brand recognition compounds over time.</p>
-        </div>
-        <div class="why-sm-card reveal-on-scroll" data-num="05">
-          <div class="why-sm-icon">🎬</div>
-          <h3>Motion over static</h3>
-          <p>We default to motion because motion performs. Even a 3-second loop outperforms a static image on every major platform's algorithm.</p>
-        </div>
-        <div class="why-sm-card reveal-on-scroll" data-num="06">
-          <div class="why-sm-icon">📦</div>
-          <h3>Full content packs</h3>
-          <p>We don't deliver one video. We deliver a full-size pack — feed, story, reel, thumbnail — so you can run across all placements without extra requests.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── CTA ─── -->
-  <section class="section dark reveal-on-scroll">
-    <div class="container">
-      <div class="sm-cta">
-        <h2>Ready to stop<br>the scroll?</h2>
-        <p>Tell us the platform, the product and the goal. We'll build content that actually performs.</p>
-        <div class="sm-cta-btns">
-          <a href="contact.html" class="btn primary">Start a Social Project</a>
-          <a href="works.html" class="btn ghost">Back to Works</a>
-        </div>
-        <p class="sm-cta-price">Projects typically start at <strong>$149</strong> — platform count and deliverables determine the final investment.</p>
-      </div>
-    </div>
-  </section>
-
-</main>
 
 
 
-  <style>
-    /* ── MOBILE MOCKUP SECTION ── */
+
+
+
+        /* ── MOBILE MOCKUP SECTION ── */
     .mockup-layout {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -1662,7 +1105,468 @@
       .mockup-layout { grid-template-columns: 1fr; }
       .mockup-phone-wrap { order: -1; }
     }
+
+
+
+    .phone-ig-media,.phone-tt-media,.phone-yt-media{overflow:hidden}
+    .phone-media-fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+
+    /* Reel preview: full-screen video with the UI on top */
+    #preview-reel .phone-ig-ui{position:relative}
+    #preview-reel .phone-ig-media{position:absolute;inset:0;min-height:0;z-index:0}
+    #preview-reel .phone-ig-ui::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(transparent,rgba(255, 255, 255, 0));z-index:1;pointer-events:none}
+    #preview-reel .phone-ig-top{position:relative;z-index:2;background:linear-gradient(rgba(255, 255, 255, 0),transparent)}
+    #preview-reel .phone-ig-actions{position:absolute;right:.6rem;bottom:4.2rem;flex-direction:column;gap:.9rem;padding:0;z-index:2}
+    #preview-reel .phone-ig-caption{position:absolute;left:0;right:3rem;bottom:1.4rem;z-index:2}
+
+
+    .phone-li-carousel{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;touch-action:pan-x}
+    .phone-li-carousel::-webkit-scrollbar{display:none}
+    .phone-li-carousel.drag{cursor:grabbing;scroll-snap-type:none}
+    .phone-li-slide{scroll-snap-align:start;user-select:none}
+    .phone-li-slide img{pointer-events:none;-webkit-user-drag:none}
+    .phone-li-dots .dot{cursor:pointer;transition:background .2s,transform .2s}
+    .phone-li-dots .dot.active{transform:scale(1.25)}
+
+    .phone-yt-media{height:auto;aspect-ratio:16/9;flex:none;background:#000;overflow:hidden}
+    .phone-yt-skip,.phone-yt-bar{z-index:2}
   </style>
+</head>
+<body>
+
+<gv-header page="works"></gv-header>
+
+<main class="page">
+<main class="page">
+
+  <!-- ─── HERO ─── -->
+  <section class="section dark sm-hero reveal-on-scroll">
+    <div class="sm-hero-bg"></div>
+    <div class="sm-hero-marquee-bg">SCROLL · STOP · CONVERT · SCROLL · STOP · CONVERT · SCROLL · STOP · CONVERT · SCROLL · STOP · CONVERT ·</div>
+    <div class="container sm-hero-inner">
+      <div class="sm-hero-label">Social Media Design &amp; Strategy</div>
+      <h1>Make them<br>stop. <em>Look.</em><br>Convert.</h1>
+      <div class="sm-hero-bottom">
+        <p class="sm-hero-desc">
+          We create <strong>ads and motion content</strong> that compete in the most aggressive attention economy ever built — feeds where you have 0.3 seconds to stop a thumb and make someone feel something.
+        </p>
+        <div class="sm-hero-platforms">
+          <div class="sm-platform-pill">Instagram</div>
+          <div class="sm-platform-pill">TikTok</div>
+          <div class="sm-platform-pill">YouTube</div>
+          <div class="sm-platform-pill">LinkedIn</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATS ─── -->
+  <section class="section dark" style="padding:0;">
+    <div class="container" style="padding:0;max-width:100%;">
+      <div class="sm-stats-strip">
+        <div class="sm-stat-item">
+          <div class="sm-stat-num"><span class="count-up" data-target="0.3" data-decimals="1" data-suffix="s">0</span></div>
+          <div class="sm-stat-lbl">To stop a scroll</div>
+        </div>
+        <div class="sm-stat-item">
+          <div class="sm-stat-num"><span class="count-up" data-target="3" data-suffix="×">0</span></div>
+          <div class="sm-stat-lbl">Higher engagement with motion vs static</div>
+        </div>
+        <div class="sm-stat-item">
+          <div class="sm-stat-num"><span class="count-up" data-target="80" data-suffix="%">0</span></div>
+          <div class="sm-stat-lbl">Of buyers discover brands via social first</div>
+        </div>
+        <div class="sm-stat-item">
+          <div class="sm-stat-num"><span class="count-up" data-target="4" data-suffix="K">0</span></div>
+          <div class="sm-stat-lbl">Export quality on all video deliverables</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHAT WE CREATE ─── -->
+  <section class="section dark reveal-on-scroll" style="padding-top:2rem;padding-bottom:2rem;">
+    <div class="container">
+      <p class="eyebrow" style="margin-bottom:0.8rem;">What we create</p>
+      <h2 style="font-size:2rem;font-weight:800;letter-spacing:-0.03em;">Content built to<br>perform, not just look good.</h2>
+
+      <div class="sm-what-grid">
+        <div class="sm-what-item reveal-on-scroll">
+          <div class="sm-what-num">01</div>
+          <div class="sm-what-title">Scroll-Stopping Ad Creatives</div>
+          <p class="sm-what-desc">Static and animated ads designed around the first frame — because that's the only frame that earns the next one. Bold, on-brand, conversion-focused.</p>
+          <div class="sm-what-platforms">
+            <span class="sm-what-platform">Instagram</span>
+            <span class="sm-what-platform">TikTok</span>
+            <span class="sm-what-platform">YouTube</span>
+          </div>
+        </div>
+
+        <div class="sm-what-item reveal-on-scroll">
+          <div class="sm-what-num">02</div>
+          <div class="sm-what-title">Motion Graphics Ads</div>
+          <p class="sm-what-desc">Animated ads that move with purpose — product reveals, feature highlights and brand stories told in 6 to 30 seconds, optimized for sound-off viewing.</p>
+          <div class="sm-what-platforms">
+            <span class="sm-what-platform">Reels</span>
+            <span class="sm-what-platform">Shorts</span>
+            <span class="sm-what-platform">TikTok</span>
+          </div>
+        </div>
+
+        <div class="sm-what-item reveal-on-scroll">
+          <div class="sm-what-num">03</div>
+          <div class="sm-what-title">Product Launch Content</div>
+          <p class="sm-what-desc">Full launch suites — hero video, supporting statics, stories, countdowns and post-launch content packs. Everything designed to hit together on launch day.</p>
+          <div class="sm-what-platforms">
+            <span class="sm-what-platform">All Platforms</span>
+          </div>
+        </div>
+
+        <div class="sm-what-item reveal-on-scroll">
+          <div class="sm-what-num">04</div>
+          <div class="sm-what-title">LinkedIn B2B Content</div>
+          <p class="sm-what-desc">Thought leadership carousels, data visualization posts and brand awareness content designed for professionals who scroll with intent — not impulse.</p>
+          <div class="sm-what-platforms">
+            <span class="sm-what-platform">LinkedIn</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SHOWCASE — mixed grid ─── -->
+  <section class="section dark reveal-on-scroll" style="padding-top:0;">
+    <div class="container">
+      <h2 style="font-size:2rem;font-weight:800;letter-spacing:-0.03em;">Selected work.</h2>
+      <p style="color:rgba(255,255,255,0.4);font-size:0.88rem;margin-top:0.4rem;">Drop your ad videos and creatives in — grid is ready for both.</p>
+
+      <div class="sm-showcase">
+
+        <!-- TALL VIDEO — Instagram Reel -->
+        <div class="sm-item tall">
+          <span class="sm-item-tag video-tag">▶ Reel Ad</span>
+
+            <video src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/6c183cafb9b5c685def0a1507588c120e121de65/assets/vid/assKicking_ad.webm" autoplay muted loop playsinline></video>
+
+          <div class="sm-item-overlay">
+            <div class="sm-item-overlay-title">Product Launch Reel</div>
+            <div class="sm-item-overlay-sub">Instagram · 15s · Motion Graphics</div>
+          </div>
+        </div>
+
+        <!-- Static ad creative -->
+        <div class="sm-item">
+          <span class="sm-item-tag">Static Ad</span>
+            <img class="work-img" src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/b8767fd395a4509ad432d2ed4026d7ee98b5c432/assets/img/social-media.webp" alt="Ad creative">
+          <div class="sm-item-overlay">
+            <div class="sm-item-overlay-title">Brand Awareness Static</div>
+            <div class="sm-item-overlay-sub">Instagram Feed · 1080×1080</div>
+          </div>
+        </div>
+
+        <!-- Motion ad -->
+        <div class="sm-item">
+          <span class="sm-item-tag video-tag">▶ Motion Ad</span>
+          <video src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/6c183cafb9b5c685def0a1507588c120e121de65/assets/img/Motion-ad.webm" autoplay muted loop playsinline></video>
+          <div class="sm-item-overlay">
+            <div class="sm-item-overlay-title">Feature Highlight Ad</div>
+            <div class="sm-item-overlay-sub">Instagram · 6s Loop</div>
+          </div>
+        </div>
+
+        <!-- Wide YouTube thumbnail/banner -->
+        <div class="sm-item wide">
+          <span class="sm-item-tag">YouTube Ad</span>
+          <video src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/6c183cafb9b5c685def0a1507588c120e121de65/assets/vid/SoftFoot_MotionGraphics.webm" autoplay muted loop playsinline></video>
+          <div class="sm-item-overlay">
+            <div class="sm-item-overlay-title">YouTube Pre-roll Campaign</div>
+            <div class="sm-item-overlay-sub">16:9 · 30s · Skippable</div>
+          </div>
+        </div>
+
+        <!-- TikTok vertical -->
+        <div class="sm-item">
+          <span class="sm-item-tag video-tag">▶ TikTok</span>
+          <video src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/b8767fd395a4509ad432d2ed4026d7ee98b5c432/assets/vid/CBD-reel.webm" autoplay muted loop playsinline></video>
+          <div class="sm-item-overlay">
+            <div class="sm-item-overlay-title">TikTok Spark Ad</div>
+            <div class="sm-item-overlay-sub">TikTok · 15s · Trending Format</div>
+          </div>
+        </div>
+
+        <!-- LinkedIn static -->
+        <div class="sm-item full">
+          <span class="sm-item-tag">LinkedIn</span>
+          <div class="sm-item-inner">
+            <div class="sm-ph">
+              <div class="sm-ph-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+              <div class="sm-ph-label">LinkedIn Carousel<br>B2B Content</div>
+            </div>
+          </div>
+          <div class="sm-item-overlay">
+            <div class="sm-item-overlay-title">B2B Thought Leadership</div>
+            <div class="sm-item-overlay-sub">LinkedIn · 8-slide Carousel</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TICKER ─── -->
+  <div class="sm-ticker">
+    <div class="sm-ticker-track">
+      <span>Instagram Reels</span>
+      <span>TikTok Ads</span>
+      <span>YouTube Pre-roll</span>
+      <span>LinkedIn Carousels</span>
+      <span>Story Sequences</span>
+      <span>Motion Graphics</span>
+      <span>Product Launch Kits</span>
+      <span>Static Ad Creatives</span>
+      <span>Brand Awareness Campaigns</span>
+      <span>Instagram Reels</span>
+      <span>TikTok Ads</span>
+      <span>YouTube Pre-roll</span>
+      <span>LinkedIn Carousels</span>
+      <span>Story Sequences</span>
+      <span>Motion Graphics</span>
+      <span>Product Launch Kits</span>
+      <span>Static Ad Creatives</span>
+      <span>Brand Awareness Campaigns</span>
+    </div>
+  </div>
+
+  <!-- ─── MOBILE MOCKUP INTERACTIVE ─── -->
+  <section class="section dark reveal-on-scroll">
+    <div class="container">
+      <p class="eyebrow" style="margin-bottom:0.8rem;">Live Preview</p>
+      <h2 style="font-size:2rem;font-weight:800;letter-spacing:-0.03em;">Click a creative.<br>See it on the phone.</h2>
+      <p style="color:rgba(255,255,255,0.4);font-size:0.9rem;margin-top:0.5rem;margin-bottom:2.5rem;">Select any ad below to preview how it looks on mobile.</p>
+
+      <div class="mockup-layout">
+
+        <!-- LEFT: Creative selector cards -->
+        <div class="mockup-creatives">
+
+          <div class="mockup-card active" data-preview="reel" data-bg="#0a0a1a" data-label="Instagram Reel" data-sub="9:16 · Motion Graphics · 15s">
+            <div class="mockup-card-icon">▶</div>
+            <div class="mockup-card-body">
+              <div class="mockup-card-title">Product Reel Ad</div>
+              <div class="mockup-card-meta">Instagram · 9:16 · Motion</div>
+            </div>
+            <div class="mockup-card-platform ig">IG</div>
+          </div>
+
+          <div class="mockup-card" data-preview="static" data-bg="#111" data-label="Feed Post Ad" data-sub="1:1 · Static Creative · Conversion">
+            <div class="mockup-card-icon">🖼</div>
+            <div class="mockup-card-body">
+              <div class="mockup-card-title">Static Ad Creative</div>
+              <div class="mockup-card-meta">Instagram · 1:1 · Static</div>
+            </div>
+            <div class="mockup-card-platform ig">IG</div>
+          </div>
+
+          <div class="mockup-card" data-preview="tiktok" data-bg="#0d0d0d" data-label="TikTok Spark Ad" data-sub="9:16 · Native Format · 15s">
+            <div class="mockup-card-icon">▶</div>
+            <div class="mockup-card-body">
+              <div class="mockup-card-title">TikTok Spark Ad</div>
+              <div class="mockup-card-meta">TikTok · 9:16 · 15s</div>
+            </div>
+            <div class="mockup-card-platform tt">TT</div>
+          </div>
+
+          <div class="mockup-card" data-preview="linkedin" data-bg="#0a1929" data-label="LinkedIn Carousel" data-sub="1:1 · B2B · 8 slides">
+            <div class="mockup-card-icon">📊</div>
+            <div class="mockup-card-body">
+              <div class="mockup-card-title">LinkedIn Carousel</div>
+              <div class="mockup-card-meta">LinkedIn · B2B · 8 slides</div>
+            </div>
+            <div class="mockup-card-platform li">in</div>
+          </div>
+
+          <div class="mockup-card" data-preview="youtube" data-bg="#0d0000" data-label="YouTube Pre-roll" data-sub="16:9 · 30s · Skippable">
+            <div class="mockup-card-icon">▶</div>
+            <div class="mockup-card-body">
+              <div class="mockup-card-title">YouTube Pre-roll</div>
+              <div class="mockup-card-meta">YouTube · 16:9 · 30s</div>
+            </div>
+            <div class="mockup-card-platform yt">YT</div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: Phone mockup -->
+        <div class="mockup-phone-wrap">
+          <div class="mockup-phone">
+            <!-- Phone shell -->
+            <div class="phone-shell">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <!-- Screen content changes on card click -->
+                <div class="phone-screen-inner" id="phone-screen">
+
+                  <!-- Default: Instagram Reel view -->
+                  <div class="phone-content" id="preview-reel">
+                    <div class="phone-ig-ui">
+                      <div class="phone-ig-media reel-bg">
+                        <video class="phone-media-fill" src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/bde8ce01f9d8ac2c09f9f7ffe0603ba873f90a58/assets/vid/socialMedia-reel1.webm" autoplay muted loop playsinline></video>
+                      </div>
+                      <div class="phone-ig-actions">
+                        <span>♡</span><span>💬</span><span>➤</span>
+                      </div>
+                      <div class="phone-ig-caption"><strong>graphy.vector</strong> Motion that converts. See how we built this campaign ↗</div>
+                    </div>
+                  </div>
+
+                  <!-- Static ad view -->
+                  <div class="phone-content hidden" id="preview-static">
+                    <div class="phone-ig-ui">
+                      <div class="phone-ig-top">
+                        <div class="phone-ig-avatar"></div>
+                        <div class="phone-ig-username">graphy.vector<br><small>Sponsored</small></div>
+                        <div class="phone-ig-more">···</div>
+                      </div>
+                      <img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/e2fc8a43e97ddb25eead866883a8ef19401ddb01/assets/img/vyom-ad-2.webp" alt="">
+                      <div class="phone-ig-actions">
+                        <span>♡</span><span>💬</span><span>➤</span>
+                      </div>
+                      <div class="phone-ig-caption"><strong>graphy.vector</strong> Scroll-stopping design that drives real clicks.</div>
+                      <div class="phone-ig-cta-btn">Shop Now</div>
+                    </div>
+                  </div>
+
+                  <!-- TikTok view -->
+                  <div class="phone-content hidden" id="preview-tiktok">
+                    <div class="phone-tt-ui">
+                      <video class="phone-media-fill" src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/bde8ce01f9d8ac2c09f9f7ffe0603ba873f90a58/assets/vid/socialMedia-reel2.webm" autoplay muted loop playsinline></video>
+                      <div class="phone-tt-right">
+                        <div class="phone-tt-icon">♡<small>24K</small></div>
+                        <div class="phone-tt-icon">💬<small>1.2K</small></div>
+                        <div class="phone-tt-icon">➤<small>Share</small></div>
+                      </div>
+                      <div class="phone-tt-bottom">
+                        <div class="phone-tt-username">@graphy.vector · Sponsored</div>
+                        <div class="phone-tt-caption">Motion that stops thumbs 🎬 #design #ads</div>
+                        <div class="phone-tt-cta">Visit Website →</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- LinkedIn view -->
+                  <div class="phone-content hidden" id="preview-linkedin">
+                    <div class="phone-li-ui">
+                      <div class="phone-li-top">
+                        <div class="phone-li-avatar"></div>
+                        <div>
+                          <div class="phone-li-name">Graphy Vector Studio</div>
+                          <div class="phone-li-meta">Sponsored · 🌐</div>
+                        </div>
+                      </div>
+                      <div class="phone-li-copy">We help startups build brands that scale. Here's our 8-step framework →</div>
+                      <div class="phone-li-carousel">
+                        <div class="phone-li-slide active-slide"><img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/e2fc8a43e97ddb25eead866883a8ef19401ddb01/assets/img/carousel-v2-01.webp" alt=""></div>
+                        <div class="phone-li-slide"><img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/e2fc8a43e97ddb25eead866883a8ef19401ddb01/assets/img/carousel-v2-02.webp" alt=""></div>
+                        <div class="phone-li-slide"><img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/e2fc8a43e97ddb25eead866883a8ef19401ddb01/assets/img/carousel-v2-03.webp" alt=""></div>
+                        <div class="phone-li-slide"><img src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/e2fc8a43e97ddb25eead866883a8ef19401ddb01/assets/img/carousel-v2-04.webp" alt=""></div>
+                      </div>
+                      <div class="phone-li-dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+                      <div class="phone-li-actions">👍 Like &nbsp; 💬 Comment &nbsp; ➤ Share</div>
+                    </div>
+                  </div>
+
+                  <!-- YouTube view -->
+                  <div class="phone-content hidden" id="preview-youtube">
+                    <div class="phone-yt-ui">
+                      <div class="phone-yt-media">
+                        <video class="phone-media-fill" src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/bde8ce01f9d8ac2c09f9f7ffe0603ba873f90a58/assets/vid/socialMedia-reel-3.webm" autoplay muted loop playsinline></video>
+                        <div class="phone-yt-skip">Skip Ad in 5s →</div>
+                        <div class="phone-yt-bar"></div>
+                      </div>
+                      <div class="phone-yt-info">
+                        <div class="phone-yt-title">Why motion design converts better</div>
+                        <div class="phone-yt-channel">Graphy Vector Studio · Ad</div>
+                        <div class="phone-yt-cta-btn">Visit Website</div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <div class="phone-home-bar"></div>
+            </div>
+          </div>
+
+          <!-- Label below phone -->
+          <div class="phone-label-wrap">
+            <div class="phone-label-title" id="phone-label-title">Instagram Reel</div>
+            <div class="phone-label-sub" id="phone-label-sub">9:16 · Motion Graphics · 15s</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── WHY SCROLL-STOPPING ─── -->
+  <section class="section light reveal-on-scroll">
+    <div class="container">
+      <h2 style="font-size:1.8rem;font-weight:800;letter-spacing:-0.03em;color:#111;">What makes our ads<br>actually stop the scroll.</h2>
+
+      <div class="why-sm-grid">
+        <div class="why-sm-card reveal-on-scroll" data-num="01">
+          <div class="why-sm-icon">⚡</div>
+          <h3>Hook in frame one</h3>
+          <p>We design the first frame like a billboard — because that's all you get before someone keeps scrolling. Movement, contrast and tension built into second zero.</p>
+        </div>
+        <div class="why-sm-card reveal-on-scroll" data-num="02">
+          <div class="why-sm-icon">🎯</div>
+          <h3>Platform-native formats</h3>
+          <p>Every ad is designed for its platform — not resized and crammed. TikTok content feels like TikTok. LinkedIn content feels like LinkedIn. No one-size-fits-all.</p>
+        </div>
+        <div class="why-sm-card reveal-on-scroll" data-num="03">
+          <div class="why-sm-icon">🔇</div>
+          <h3>Silent-first design</h3>
+          <p>85% of social video is watched without sound. We bake in captions, visual storytelling and kinetic typography so the message lands even on mute.</p>
+        </div>
+        <div class="why-sm-card reveal-on-scroll" data-num="04">
+          <div class="why-sm-icon">📐</div>
+          <h3>Brand system consistency</h3>
+          <p>Every ad feels like it came from the same world — same color language, same motion timing, same type hierarchy. Brand recognition compounds over time.</p>
+        </div>
+        <div class="why-sm-card reveal-on-scroll" data-num="05">
+          <div class="why-sm-icon">🎬</div>
+          <h3>Motion over static</h3>
+          <p>We default to motion because motion performs. Even a 3-second loop outperforms a static image on every major platform's algorithm.</p>
+        </div>
+        <div class="why-sm-card reveal-on-scroll" data-num="06">
+          <div class="why-sm-icon">📦</div>
+          <h3>Full content packs</h3>
+          <p>We don't deliver one video. We deliver a full-size pack — feed, story, reel, thumbnail — so you can run across all placements without extra requests.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <section class="section dark reveal-on-scroll">
+    <div class="container">
+      <div class="sm-cta">
+        <h2>Ready to stop<br>the scroll?</h2>
+        <p>Tell us the platform, the product and the goal. We'll build content that actually performs.</p>
+        <div class="sm-cta-btns">
+          <a href="contact.html" class="btn primary">Start a Social Project</a>
+          <a href="works.html" class="btn ghost">Back to Works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
 <script>
 (function(){
 
@@ -1728,6 +1632,35 @@
   });
 
 })();
+
+
+/* ── LINKEDIN CAROUSEL: drag + dots ── */
+var car=document.querySelector('.phone-li-carousel');
+if(car){
+  var slides=[].slice.call(car.querySelectorAll('.phone-li-slide'));
+  var dotsBox=document.querySelector('.phone-li-dots');
+  /* build one dot per slide */
+  if(dotsBox){
+    dotsBox.innerHTML='';
+    slides.forEach(function(s,i){
+      var d=document.createElement('span'); d.className='dot'+(i===0?' active':'');
+      d.addEventListener('click',function(){ car.scrollTo({left:s.offsetLeft-car.offsetLeft,behavior:'smooth'}); });
+      dotsBox.appendChild(d);
+    });
+  }
+  function syncDots(){
+    if(!dotsBox) return;
+    var best=0,min=1e9;
+    slides.forEach(function(s,i){ var d=Math.abs((s.offsetLeft-car.offsetLeft)-car.scrollLeft); if(d<min){min=d;best=i;} });
+    [].forEach.call(dotsBox.children,function(d,i){ d.classList.toggle('active',i===best); });
+  }
+  car.addEventListener('scroll',syncDots,{passive:true});
+  /* mouse drag for desktop */
+  var down=false,sx=0,sl=0;
+  car.addEventListener('mousedown',function(e){ down=true; sx=e.pageX; sl=car.scrollLeft; car.classList.add('drag'); });
+  window.addEventListener('mouseup',function(){ if(!down) return; down=false; car.classList.remove('drag'); });
+  window.addEventListener('mousemove',function(e){ if(!down) return; e.preventDefault(); car.scrollLeft=sl-(e.pageX-sx); });
+}
 </script>
 </main>
 
