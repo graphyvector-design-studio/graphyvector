@@ -200,7 +200,7 @@ class GVFooter extends HTMLElement {
         <li><a href="contact.html">Contact</a></li>
         <li><a href="works.html">Works &amp; Case Studies</a></li>
         <li><a href="contact.html">Start Consultation</a></li>
-        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
         <li><a href="terms-of-service.html">Terms of Service</a></li>
       </ul>
     </div>
