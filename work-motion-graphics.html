@@ -4,1643 +4,230 @@
   <meta charset="UTF-8" />
   <title>Motion Graphics for SaaS & Tech | Graphy Vector Studio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Graphy Vector Studio creates advanced motion graphics for SaaS products, AI platforms and tech companies — UI animations, product demos, explainer videos and launch films." />
+  <meta name="description" content="Graphy Vector Studio creates motion graphics for SaaS, AI and tech: UI animation, explainers, product demos and launch films." />
   <link rel="stylesheet" href="assets/css/styles.css" />
-  
+
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="./assets/Favicon/favicon-small.svg">
   <link rel="icon" type="image/png" sizes="512x512" href="./assets/Favicon/favicon-big.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/Favicon/apple-touch-icon.png">
   <meta name="theme-color" content="#000000">
   <style>
-
-    /* ── TOKENS ── */
-    :root {
-      --grid-line: rgba(255,255,255,0.04);
-      --accent2: #7c3aed;
-      --accent2-soft: rgba(124,58,237,0.12);
-      --accent-glow: 0 0 40px rgba(47,157,255,0.2);
-    }
-
-    /* ── GLOBAL GRID OVERLAY ── */
-    .mg-grid-bg {
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(var(--grid-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* ── HERO ── */
-    .mg-hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      padding: 8rem 0 6rem;
-    }
-
-    /* Glowing orbs */
-    .mg-orb {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      filter: blur(80px);
-    }
-
-    .mg-orb-1 {
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(47,157,255,0.12), transparent 70%);
-      top: -100px; right: -100px;
-      animation: orbFloat 10s ease-in-out infinite;
-    }
-
-    .mg-orb-2 {
-      width: 360px; height: 360px;
-      background: radial-gradient(circle, rgba(124,58,237,0.1), transparent 70%);
-      bottom: 0; left: 10%;
-      animation: orbFloat 14s ease-in-out 3s infinite;
-    }
-
-    .mg-orb-3 {
-      width: 200px; height: 200px;
-      background: radial-gradient(circle, rgba(47,157,255,0.08), transparent 70%);
-      top: 40%; left: 40%;
-      animation: orbFloat 8s ease-in-out 1s infinite;
-    }
-
-    @keyframes orbFloat {
-      0%,100% { transform: translateY(0) scale(1); }
-      50%      { transform: translateY(-30px) scale(1.06); }
-    }
-
-    .mg-hero-inner {
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Eyebrow with animated dot */
-    .mg-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 2rem;
-    }
-
-    .mg-eyebrow-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-      animation: dotPulse 2s ease-in-out infinite;
-    }
-
-    @keyframes dotPulse {
-      0%,100% { transform: scale(1); opacity: 1; }
-      50%      { transform: scale(1.6); opacity: 0.6; }
-    }
-
-    /* Hero headline — split lines */
-    .mg-h1 {
-      font-size: clamp(3.5rem, 7vw, 7rem);
-      font-weight: 900;
-      line-height: 0.92;
-      letter-spacing: -0.04em;
-      margin-bottom: 2.4rem;
-      max-width: 900px;
-    }
-
-    .mg-h1-line {
-      display: block;
-      overflow: hidden;
-    }
-
-    .mg-h1-line span {
-      display: block;
-      animation: lineReveal 0.9s cubic-bezier(0.16,1,0.3,1) both;
-    }
-
-    .mg-h1-line:nth-child(1) span { animation-delay: 0.1s; }
-    .mg-h1-line:nth-child(2) span { animation-delay: 0.2s; }
-    .mg-h1-line:nth-child(3) span { animation-delay: 0.3s; }
-
-    @keyframes lineReveal {
-      from { transform: translateY(110%); opacity: 0; }
-      to   { transform: translateY(0); opacity: 1; }
-    }
-
-    .mg-h1 .accent-word { color: var(--accent); }
-    .mg-h1 .outline-word {
-      -webkit-text-stroke: 1px rgba(255,255,255,0.2);
-      color: transparent;
-    }
-
-    .mg-hero-sub {
-      font-size: 1rem;
-      line-height: 1.75;
-      color: rgba(255,255,255,0.45);
-      max-width: 480px;
-      margin-bottom: 2.4rem;
-      animation: fadeUp 0.8s 0.5s both;
-    }
-
-    .mg-hero-sub strong { color: rgba(255,255,255,0.8); }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .mg-hero-actions {
-      display: flex;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-      animation: fadeUp 0.8s 0.65s both;
-    }
-
-    /* Client logos strip */
-    .mg-clients {
-      margin-top: 4rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      animation: fadeUp 0.8s 0.8s both;
-    }
-
-    .mg-clients-label {
-      font-size: 0.65rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.2);
-      margin-bottom: 1.2rem;
-    }
-
-    .mg-clients-row {
-      display: flex;
-      gap: 2rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .mg-client-pill {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: rgba(255,255,255,0.2);
-      padding: 0.4rem 1rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.07);
-      transition: all 0.2s;
-    }
-
-    .mg-client-pill:hover {
-      color: rgba(255,255,255,0.6);
-      border-color: rgba(255,255,255,0.15);
-    }
-
-    /* ── CANVAS — animated nodes ── */
-    .mg-canvas-section {
-      position: relative;
-      padding: 0;
-      overflow: hidden;
-    }
-
-    #nodeCanvas {
-      width: 100%;
-      height: 320px;
-      display: block;
-    }
-
-    .mg-canvas-label {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .mg-canvas-label h2 {
-      font-size: clamp(1.4rem, 3vw, 2.2rem);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      color: #fff;
-      margin-bottom: 0.4rem;
-    }
-
-    .mg-canvas-label p {
-      font-size: 0.82rem;
-      color: rgba(255,255,255,0.35);
-    }
-
-    /* ── WHAT WE MAKE — bento ── */
-    .mg-bento {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      grid-template-rows: auto auto;
-      gap: 1px;
-      background: rgba(255,255,255,0.05);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      margin-top: 2.4rem;
-    }
-
-    .mg-bento-cell {
-      background: #050508;
-      padding: 2.2rem 2rem;
-      position: relative;
-      overflow: hidden;
-      transition: background 0.3s;
-    }
-
-    .mg-bento-cell:hover { background: #07070c; }
-
-    .mg-bento-cell.tall { grid-row: span 2; }
-
-    /* Accent line top */
-    .mg-bento-cell::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .mg-bento-cell:hover::before { opacity: 1; }
-
-    /* Corner decoration */
-    .mg-bento-cell::after {
-      content: '';
-      position: absolute;
-      bottom: -40px; right: -40px;
-      width: 120px; height: 120px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(47,157,255,0.05), transparent 70%);
-      transition: transform 0.4s ease;
-    }
-
-    .mg-bento-cell:hover::after { transform: scale(1.5); }
-
-    .mg-cell-num {
-      font-size: 0.65rem;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: 0.18em;
-      margin-bottom: 1.2rem;
-    }
-
-    .mg-cell-icon {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      background: rgba(47,157,255,0.08);
-      border: 1px solid rgba(47,157,255,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      margin-bottom: 1rem;
-    }
-
-    .mg-cell-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
-      color: #fff;
-    }
-
-    .mg-cell-desc {
-      font-size: 0.84rem;
-      color: rgba(255,255,255,0.4);
-      line-height: 1.65;
-    }
-
-    .mg-cell-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.3rem;
-      margin-top: 1.2rem;
-    }
-
-    .mg-tag {
-      font-size: 0.65rem;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.08);
-      color: rgba(255,255,255,0.35);
-      font-weight: 500;
-    }
-
-    /* Tall cell animation */
-    .mg-bento-cell.tall .mg-cell-visual {
-      margin-top: 1.5rem;
-      height: 120px;
-      position: relative;
-    }
-
-    .mg-ui-anim {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .mg-ui-bar {
-      height: 8px;
-      border-radius: 4px;
-      background: rgba(47,157,255,0.15);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .mg-ui-bar::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(47,157,255,0.6), transparent);
-      animation: barShimmer 2.5s ease-in-out infinite;
-    }
-
-    .mg-ui-bar:nth-child(1)::after { animation-delay: 0s; width: 70%; }
-    .mg-ui-bar:nth-child(2)::after { animation-delay: 0.3s; width: 85%; }
-    .mg-ui-bar:nth-child(3)::after { animation-delay: 0.6s; width: 55%; }
-    .mg-ui-bar:nth-child(4)::after { animation-delay: 0.9s; width: 90%; }
-    .mg-ui-bar:nth-child(5)::after { animation-delay: 1.2s; width: 65%; }
-
-    @keyframes barShimmer {
-      0%   { transform: translateX(-100%); opacity: 0; }
-      20%  { opacity: 1; }
-      80%  { opacity: 1; }
-      100% { transform: translateX(200%); opacity: 0; }
-    }
-
-    /* ── SaaS DEMO MOCKUP ── */
-    .saas-mockup-section {
-      position: relative;
-    }
-
-    .saas-mockup-wrap {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      margin-top: 2.4rem;
-    }
-
-    .saas-screen {
-      width: 100%;
-      max-width: 800px;
-      background: #07070f;
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 60px 120px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.04);
-      position: relative;
-    }
-
-    /* Glow under screen */
-    .saas-screen::before {
-      content: '';
-      position: absolute;
-      bottom: -60px;
-      left: 10%; right: 10%;
-      height: 60px;
-      background: rgba(47,157,255,0.15);
-      filter: blur(40px);
-      pointer-events: none;
-    }
-
-    .saas-titlebar {
-      background: #0a0a14;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      padding: 0.7rem 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .saas-tb-dot { width: 9px; height: 9px; border-radius: 50%; }
-    .saas-tb-dot.r { background: #ff5f57; }
-    .saas-tb-dot.y { background: #febc2e; }
-    .saas-tb-dot.g { background: #28c840; }
-
-    .saas-tb-title {
-      flex: 1;
-      text-align: center;
-      font-size: 0.65rem;
-      color: rgba(255,255,255,0.2);
-      letter-spacing: 0.1em;
-    }
-
-    .saas-body {
-      display: grid;
-      grid-template-columns: 52px 1fr;
-    }
-
-    /* Left nav */
-    .saas-nav {
-      background: #060610;
-      border-right: 1px solid rgba(255,255,255,0.04);
-      padding: 1rem 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .saas-nav-icon {
-      width: 32px; height: 32px;
-      border-radius: 8px;
-      background: rgba(255,255,255,0.03);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.2);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .saas-nav-icon:hover,
-    .saas-nav-icon.active {
-      background: rgba(47,157,255,0.12);
-      color: var(--accent);
-    }
-
-    /* Main content */
-    .saas-content {
-      padding: 1.2rem;
-      min-height: 360px;
-    }
-
-    .saas-content-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.2rem;
-    }
-
-    .saas-page-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .saas-header-btns {
-      display: flex;
-      gap: 0.4rem;
-    }
-
-    .saas-header-btn {
-      font-size: 0.62rem;
-      padding: 0.3rem 0.7rem;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-
-    .saas-header-btn.primary {
-      background: var(--accent);
-      color: #000;
-    }
-
-    .saas-header-btn.ghost {
-      background: rgba(255,255,255,0.05);
-      color: rgba(255,255,255,0.5);
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-
-    /* Metric cards */
-    .saas-metrics {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.6rem;
-      margin-bottom: 1rem;
-    }
-
-    .saas-metric {
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 10px;
-      padding: 0.8rem;
-    }
-
-    .saas-metric-label {
-      font-size: 0.58rem;
-      color: rgba(255,255,255,0.3);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.3rem;
-    }
-
-    .saas-metric-val {
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: #fff;
-      letter-spacing: -0.03em;
-    }
-
-    .saas-metric-delta {
-      font-size: 0.55rem;
-      color: #4ade80;
-      margin-top: 0.2rem;
-    }
-
-    .saas-metric-delta.down { color: #f87171; }
-
-    /* Chart area */
-    .saas-chart-area {
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 10px;
-      padding: 0.8rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .saas-chart-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.8rem;
-    }
-
-    .saas-chart-title {
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: rgba(255,255,255,0.6);
-    }
-
-    .saas-chart-pills {
-      display: flex;
-      gap: 0.3rem;
-    }
-
-    .saas-chart-pill {
-      font-size: 0.55rem;
-      padding: 0.15rem 0.5rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.08);
-      color: rgba(255,255,255,0.25);
-    }
-
-    .saas-chart-pill.active {
-      background: var(--accent);
-      color: #000;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* Animated SVG chart */
-    #saasChart {
-      width: 100%;
-      height: 80px;
-    }
-
-    .chart-line {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 1.5;
-      stroke-dasharray: 800;
-      stroke-dashoffset: 800;
-      animation: drawLine 2.5s ease forwards 0.5s;
-    }
-
-    .chart-area {
-      fill: url(#chartGrad);
-      opacity: 0;
-      animation: fadeIn 1s ease forwards 1s;
-    }
-
-    @keyframes drawLine {
-      to { stroke-dashoffset: 0; }
-    }
-
-    @keyframes fadeIn {
-      to { opacity: 1; }
-    }
-
-    /* Bottom row */
-    .saas-bottom-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.6rem;
-    }
-
-    .saas-table {
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .saas-table-header {
-      padding: 0.5rem 0.8rem;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-      font-size: 0.6rem;
-      font-weight: 700;
-      color: rgba(255,255,255,0.4);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .saas-table-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.8rem;
-      border-bottom: 1px solid rgba(255,255,255,0.03);
-      font-size: 0.6rem;
-    }
-
-    .saas-table-row:last-child { border-bottom: none; }
-
-    .saas-row-dot {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .saas-row-name { flex: 1; color: rgba(255,255,255,0.6); }
-    .saas-row-val  { color: rgba(255,255,255,0.4); font-family: monospace; }
-
-    .saas-activity {
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 10px;
-      padding: 0.6rem 0.8rem;
-    }
-
-    .saas-act-header {
-      font-size: 0.6rem;
-      font-weight: 700;
-      color: rgba(255,255,255,0.4);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.5rem;
-    }
-
-    .saas-act-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .saas-act-dot {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: var(--accent);
-      margin-top: 4px;
-      flex-shrink: 0;
-      animation: actPulse 2s ease-in-out infinite;
-    }
-
-    .saas-act-dot:nth-child(odd) { animation-delay: 0.5s; }
-
-    @keyframes actPulse {
-      0%,100% { opacity: 1; }
-      50%      { opacity: 0.3; }
-    }
-
-    .saas-act-text {
-      font-size: 0.58rem;
-      color: rgba(255,255,255,0.4);
-      line-height: 1.4;
-    }
-
-    .saas-act-time {
-      font-size: 0.55rem;
-      color: rgba(255,255,255,0.2);
-      margin-left: auto;
-      flex-shrink: 0;
-    }
-
-    /* ── PROCESS — horizontal scroll cards ── */
-    .mg-process-track {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 1px;
-      background: rgba(255,255,255,0.05);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      margin-top: 2.4rem;
-    }
-
-    .mg-process-step {
-      background: #050508;
-      padding: 2rem 1.5rem;
-      position: relative;
-      overflow: hidden;
-      transition: background 0.2s;
-    }
-
-    .mg-process-step:hover { background: #07070c; }
-
-    /* Connecting line */
-    .mg-process-step:not(:last-child)::after {
-      content: '→';
-      position: absolute;
-      top: 1.8rem;
-      right: -0.6rem;
-      color: rgba(47,157,255,0.3);
-      font-size: 0.8rem;
-      z-index: 2;
-    }
-
-    .mg-step-num {
-      font-size: 0.62rem;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: 0.15em;
-      margin-bottom: 1rem;
-    }
-
-    .mg-step-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 0.4rem;
-      letter-spacing: -0.01em;
-    }
-
-    .mg-step-desc {
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.35);
-      line-height: 1.6;
-    }
-
-    .mg-step-tool {
-      margin-top: 1rem;
-      font-size: 0.62rem;
-      color: rgba(47,157,255,0.5);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-    }
-
-    /* ── STATS ── */
-    .mg-stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: rgba(255,255,255,0.05);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      margin-top: 2.4rem;
-    }
-
-    .mg-stat-item {
-      background: #050508;
-      padding: 2.4rem 2rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .mg-stat-item::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 0%, rgba(47,157,255,0.05), transparent 60%);
-    }
-
-    .mg-stat-val {
-      font-size: 3rem;
-      font-weight: 900;
-      letter-spacing: -0.05em;
-      line-height: 1;
-      color: #fff;
-      position: relative;
-    }
-
-    .mg-stat-val span { color: var(--accent); }
-
-    .mg-stat-lbl {
-      font-size: 0.7rem;
-      color: rgba(255,255,255,0.3);
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      margin-top: 0.5rem;
-      position: relative;
-    }
-
-    /* ── TOOLS GRID ── */
-    .mg-tools {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 1px;
-      background: rgba(255,255,255,0.05);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-top: 2rem;
-    }
-
-    .mg-tool {
-      background: #050508;
-      padding: 1.4rem 1rem;
-      text-align: center;
-      transition: background 0.2s;
-    }
-
-    .mg-tool:hover { background: #07070e; }
-
-    .mg-tool-icon {
-      font-size: 1.4rem;
-      margin-bottom: 0.5rem;
-      display: block;
-    }
-
-    .mg-tool-name {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: rgba(255,255,255,0.6);
-    }
-
-    .mg-tool-type {
-      font-size: 0.6rem;
-      color: rgba(255,255,255,0.2);
-      margin-top: 0.2rem;
-    }
+    /* ═══ MOTION PAGE: styled like a video editor ═══ */
+    .mx{--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--rec:#ff3b3b}
+    .mx-ey{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 .8rem;display:flex;align-items:center;gap:.6rem}
+    .mx-ey::before{content:"";width:26px;height:1px;background:var(--accent)}
+    .mx-h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:900;letter-spacing:-.045em;line-height:1;margin:0}
+
+    /* ── HERO (animated vector motion path, no video) ── */
+    .mx-hero{position:relative;min-height:calc(100vh - 80px);min-height:calc(100svh - 80px);display:flex;align-items:flex-end;overflow:hidden;padding:0 0 3.2rem;background:#000}
+    .mx-bg{position:absolute;inset:-3%;width:106%;height:106%;z-index:0;transition:transform .5s cubic-bezier(.16,1,.3,1);pointer-events:none}
+    .mx-bg .grid{stroke:rgba(255,255,255,.06);stroke-width:1}
+    .mx-bg .trail{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 10px rgba(47,157,255,.9));animation:mxDraw 4.7s cubic-bezier(.45,0,.2,1) infinite}
+    .mx-bg .ghost{fill:none;stroke:rgba(255,255,255,.12);stroke-width:1.5;stroke-dasharray:4 7}
+    @keyframes mxDraw{0%{stroke-dashoffset:1}85%,100%{stroke-dashoffset:0}}
+    .mx-bg .hd{stroke:rgba(47,157,255,.45);stroke-width:1}
+    .mx-bg .hp{fill:#000;stroke:var(--accent);stroke-width:2}
+    .mx-bg .kf{fill:var(--accent);transform-box:fill-box;transform-origin:center;transform:rotate(45deg) scale(0);animation:mxKf 4.7s infinite}
+    .mx-bg .kf.b{animation-delay:.0s}
+    @keyframes mxKf{0%,28%{transform:rotate(45deg) scale(0)}34%{transform:rotate(45deg) scale(1.5)}40%,100%{transform:rotate(45deg) scale(1)}}
+    .mx-bg .kf2{animation-name:mxKf2}
+    @keyframes mxKf2{0%,58%{transform:rotate(45deg) scale(0)}64%{transform:rotate(45deg) scale(1.5)}70%,100%{transform:rotate(45deg) scale(1)}}
+    .mx-bg text{font-family:var(--mono);font-size:13px;fill:rgba(255,255,255,.45);letter-spacing:.08em}
+    .mx-bg .ball{fill:#fff;filter:drop-shadow(0 0 16px #2f9dff) drop-shadow(0 0 40px #2f9dff)}
+    .mx-bg .shape{fill:none;stroke:rgba(255,255,255,.28);stroke-width:2}
+    .mx-bg .shape.f{fill:rgba(47,157,255,.14);stroke:var(--accent)}
+    .mx-hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 60% at 70% 30%,rgba(47,157,255,.22),transparent 70%),linear-gradient(to top,#000 4%,transparent 55%,rgba(0,0,0,.55))}
+    .mx-hero-in{position:relative;z-index:2;width:100%}
+    .mx-hero h1{margin:0;font-size:clamp(3.6rem,min(13vw,21vh),12rem);font-weight:900;line-height:.82;letter-spacing:-.07em}
+    .mx-hero h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+    .mx-hero h1 span i{display:inline-block;font-style:normal;transform:translateY(110%);animation:mxUp 1.1s cubic-bezier(.16,1,.3,1) forwards}
+    .mx-hero h1 span:nth-child(2) i{animation-delay:.15s;background:linear-gradient(180deg,#fff 20%,#8cc8ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+    .mx-hero h1 span:nth-child(3) i{animation-delay:.3s;color:var(--accent)}
+    @keyframes mxUp{to{transform:none}}
+    .mx-hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-top:2.4rem;flex-wrap:wrap}
+    .mx-hero-sub{margin:0;font-size:1.1rem;color:rgba(255,255,255,.65);max-width:26ch;line-height:1.4}
+    .mx-hero-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+    .mx-hud{position:absolute;z-index:2;top:6.5rem;left:0;right:0;font-family:var(--mono);font-size:.72rem;color:rgba(255,255,255,.6);letter-spacing:.08em}
+    .mx-hud .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .mx-rec{display:inline-flex;align-items:center;gap:.5rem;color:#fff}
+    .mx-rec i{width:9px;height:9px;border-radius:50%;background:var(--rec);animation:mxBlink 1.1s steps(2) infinite}
+    @keyframes mxBlink{50%{opacity:0}}
+    .mx-tc{color:#fff;font-size:.9rem}
+
+    /* ── TICKER ── */
+    .mx-tick{background:var(--accent);color:#001a33;overflow:hidden;white-space:nowrap;padding:.8rem 0;font-weight:900;letter-spacing:.06em;font-size:.82rem;text-transform:uppercase}
+    .mx-tick div{display:inline-flex;gap:1.6rem;animation:mxTick 26s linear infinite}
+    .mx-tick span::after{content:"◆";margin-left:1.6rem;font-size:.55rem;vertical-align:middle}
+    @keyframes mxTick{to{transform:translateX(-50%)}}
+
+    /* ── PLAYER ── */
+    .mx-player-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1.2rem;margin-top:2.2rem}
+    .mx-stage{position:relative;background:#000;border-radius:var(--radius-lg);overflow:hidden;border:1px solid #262626;aspect-ratio:16/9;box-shadow:0 40px 90px rgba(47,157,255,.12)}
+    .mx-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;cursor:pointer}
+    .mx-stage-top{position:absolute;left:1.2rem;top:1rem;right:1.2rem;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:2;font-family:var(--mono);font-size:.7rem;color:#fff}
+    .mx-chip{background:rgba(0,0,0,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:.3rem .8rem;letter-spacing:.08em;text-transform:uppercase}
+    .mx-ctl{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:.8rem;padding:2.2rem 1.1rem .9rem;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+    .mx-b{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;transition:background .2s}
+    .mx-b:hover{background:var(--accent);border-color:var(--accent)}
+    .mx-b svg{width:16px;height:16px;fill:#fff}
+    .mx-scrub{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--p,0%),rgba(255,255,255,.22) var(--p,0%));outline:none;cursor:pointer}
+    .mx-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 4px rgba(47,157,255,.35)}
+    .mx-scrub::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:0}
+    .mx-time{font-family:var(--mono);font-size:.72rem;color:#fff;white-space:nowrap}
+    .mx-title{position:absolute;left:1.2rem;bottom:4.6rem;z-index:2;pointer-events:none;color:#fff}
+    .mx-title b{display:block;font-size:1.4rem;font-weight:900;letter-spacing:-.03em}
+    .mx-title small{font-family:var(--mono);font-size:.7rem;color:rgba(255,255,255,.6)}
+
+    .mx-pl{display:flex;flex-direction:column;gap:.7rem;height:0;min-height:100%;overflow-y:auto;scrollbar-width:none}
+    .mx-pl::-webkit-scrollbar{display:none}
+    .mx-pi{position:relative;display:block;text-align:left;border:1px solid #262626;background:#0a0a0a;border-radius:16px;overflow:hidden;padding:0;cursor:pointer;color:#fff;font:inherit;flex:none;transition:border-color .25s,transform .25s}
+    .mx-pi:hover{transform:translateX(4px);border-color:#555}
+    .mx-pi.on{border-color:var(--accent)}
+    .mx-pi video{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;opacity:.7;transition:opacity .25s;background:#050505}
+    .mx-pi:hover video,.mx-pi.on video{opacity:1}
+    .mx-pi-t{position:absolute;left:.8rem;bottom:.6rem;right:.8rem;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;text-shadow:0 1px 8px #000}
+    .mx-pi-t b{font-size:.9rem;font-weight:800}
+    .mx-pi-t i{font-style:normal;font-family:var(--mono);font-size:.65rem;color:rgba(255,255,255,.7)}
+    .mx-pi.on::after{content:"NOW PLAYING";position:absolute;top:.6rem;left:.7rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;background:var(--accent);color:#001a33;font-weight:800;padding:.18rem .5rem;border-radius:999px}
+
+    /* ── LOOP STRIP ── */
+    .mx-strip{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;padding:2.2rem 0 1rem;scrollbar-width:none;margin:0 calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+    .mx-strip::-webkit-scrollbar{display:none}
+    .mx-tile{flex:none;position:relative;height:clamp(300px,46vh,440px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0a0a0a;border:1px solid #262626;scroll-snap-align:center;cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s;margin:0}
+    .mx-tile:hover{transform:translateY(-8px) scale(1.02);border-color:var(--accent)}
+    .mx-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .mx-tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1rem .9rem;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;justify-content:space-between;align-items:flex-end;gap:.5rem;color:#fff}
+    .mx-tile figcaption b{font-size:.92rem;font-weight:800}
+    .mx-tile figcaption i{font-style:normal;font-family:var(--mono);font-size:.62rem;padding:.22rem .55rem;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:rgba(255,255,255,.8)}
+    .mx-tile::after{content:"";position:absolute;right:.9rem;top:.9rem;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M14 4h6v6M10 14L20 4M20 14v6H4V4h6'/%3E%3C/svg%3E") center/16px no-repeat;opacity:0;transition:opacity .25s}
+    .mx-tile:hover::after{opacity:1}
+
+    /* ── LAYERS (timeline) ── */
+    .mx-tl{position:relative;margin-top:2.4rem;border:1px solid #262626;border-radius:var(--radius-lg);background:#080808;overflow:hidden;--lw:210px}
+    .mx-tl-head{display:grid;grid-template-columns:var(--lw) 1fr;border-bottom:1px solid #1d1d1d;font-family:var(--mono);font-size:.62rem;color:#666}
+    .mx-tl-head div{padding:.7rem 1rem}
+    .mx-ruler{display:flex;justify-content:space-between;border-left:1px solid #1d1d1d}
+    .mx-row{display:grid;grid-template-columns:var(--lw) 1fr;align-items:center;border-bottom:1px solid #141414;transition:background .2s}
+    .mx-row:last-child{border-bottom:0}
+    .mx-row:hover{background:#0e0e0e}
+    .mx-lbl{display:flex;align-items:center;gap:.7rem;padding:1.15rem 1rem;font-weight:800;font-size:.95rem;color:#fff;letter-spacing:-.01em}
+    .mx-lbl s{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none;text-decoration:none}
+    .mx-track{position:relative;height:100%;min-height:62px;border-left:1px solid #1d1d1d;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#131313 calc(10% - 1px) 10%)}
+    .mx-bar{position:absolute;top:50%;height:30px;margin-top:-15px;left:var(--l);width:0;border-radius:8px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));display:flex;align-items:center;padding:0 .8rem;font-family:var(--mono);font-size:.64rem;font-weight:700;color:#00101f;overflow:hidden;white-space:nowrap;transition:width 1.1s cubic-bezier(.16,1,.3,1);transition-delay:var(--d)}
+    .mx-tl.on .mx-bar{width:var(--w)}
+    .mx-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
+    .mx-row:hover .mx-bar::after{transform:translateX(120%)}
+    .mx-ph{position:absolute;top:0;bottom:0;width:0;z-index:3;pointer-events:none}
+    .mx-ph::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--rec)}
+    .mx-ph b{position:absolute;top:0;left:0;transform:translateX(-50%);background:var(--rec);color:#fff;font-family:var(--mono);font-size:.62rem;padding:.18rem .45rem;border-radius:0 0 6px 6px;white-space:nowrap}
+
+    /* ── EASING LAB ── */
+    .mx-lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2rem;align-items:center;margin-top:2.4rem}
+    .mx-curves{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+    .mx-cv{border:1px solid #262626;background:#0a0a0a;border-radius:18px;padding:1rem;color:#fff;font:inherit;cursor:pointer;text-align:left;transition:border-color .25s,transform .25s}
+    .mx-cv:hover{transform:translateY(-3px)}
+    .mx-cv.on{border-color:var(--accent);background:rgba(47,157,255,.07)}
+    .mx-cv svg{display:block;width:100%;height:70px;margin-bottom:.6rem}
+    .mx-cv path{fill:none;stroke:#555;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+    .mx-cv.on path{stroke:var(--accent)}
+    .mx-cv b{font-size:.88rem;font-weight:800;display:block}
+    .mx-cv small{font-family:var(--mono);font-size:.62rem;color:#666}
+    .mx-run{position:relative;height:200px;border-radius:var(--radius-lg);border:1px solid #262626;background:radial-gradient(60% 100% at 50% 100%,rgba(47,157,255,.12),#050505);overflow:hidden}
+    .mx-rail{position:absolute;left:8%;right:8%;top:50%;height:2px;background:#222}
+    .mx-ball{position:absolute;left:8%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#a855f7);box-shadow:0 14px 40px rgba(47,157,255,.5)}
+    .mx-run small{position:absolute;left:1rem;top:.8rem;font-family:var(--mono);font-size:.64rem;color:#666}
+
+    /* ── KEYFRAMES (process) ── */
+    .mx-kf{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:3.4rem}
+    .mx-kf::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:linear-gradient(90deg,var(--accent),rgba(47,157,255,.1))}
+    .mx-k{position:relative;padding-top:3rem}
+    .mx-k::before{content:"";position:absolute;top:6px;left:0;width:18px;height:18px;background:#000;border:2px solid var(--accent);transform:rotate(45deg);transition:background .3s,transform .4s}
+    .mx-k:hover::before{background:var(--accent);transform:rotate(225deg) scale(1.2)}
+    .mx-k small{font-family:var(--mono);font-size:.64rem;color:var(--accent)}
+    .mx-k h3{margin:.3rem 0 .2rem;font-size:1.3rem;font-weight:900;letter-spacing:-.03em;color:#fff}
+    .mx-k p{margin:0;font-size:.86rem;color:rgba(255,255,255,.45)}
+
+    /* ── STATS + TOOLS ── */
+    .mx-nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #1d1d1d;border-bottom:1px solid #1d1d1d}
+    .mx-n{padding:2.6rem 1rem;text-align:center;border-right:1px solid #1d1d1d}
+    .mx-n:last-child{border-right:0}
+    .mx-n b{display:block;font-size:clamp(3rem,7vw,5.6rem);font-weight:900;letter-spacing:-.06em;line-height:1;color:#fff}
+    .mx-n b em{font-style:normal;color:var(--accent)}
+    .mx-n span{font-family:var(--mono);font-size:.68rem;color:#666;letter-spacing:.1em;text-transform:uppercase}
+    .mx-tools{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:2rem}
+    .mx-tool{padding:.7rem 1.3rem;border-radius:999px;border:1px solid #262626;background:#0a0a0a;font-weight:800;font-size:.88rem;color:#fff;transition:all .25s}
+    .mx-tool:hover{background:var(--accent);border-color:var(--accent);color:#001a33;transform:translateY(-3px)}
 
     /* ── CTA ── */
-    .mg-cta {
-      position: relative;
-      overflow: hidden;
-      padding: 6rem 3rem;
-      border-radius: var(--radius-lg);
-      background: #030306;
-      border: 1px solid rgba(255,255,255,0.06);
-      text-align: center;
-    }
-
-    .mg-cta::before {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 600px; height: 300px;
-      background: radial-gradient(ellipse, rgba(47,157,255,0.06) 0%, rgba(124,58,237,0.04) 40%, transparent 70%);
-      pointer-events: none;
-    }
-
-    /* Rotating ring decoration */
-    .mg-cta-ring {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 400px; height: 400px;
-      border-radius: 50%;
-      border: 1px solid rgba(47,157,255,0.06);
-      animation: ringRotate 20s linear infinite;
-      pointer-events: none;
-    }
-
-    .mg-cta-ring::before {
-      content: '';
-      position: absolute;
-      top: -3px; left: 50%;
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-    }
-
-    .mg-cta-ring-2 {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 600px; height: 600px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.03);
-      animation: ringRotate 30s linear infinite reverse;
-      pointer-events: none;
-    }
-
-    @keyframes ringRotate {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to   { transform: translate(-50%, -50%) rotate(360deg); }
-    }
-
-    .mg-cta-inner { position: relative; z-index: 2; }
-
-    .mg-cta h2 {
-      font-size: clamp(2.2rem, 5vw, 4rem);
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin-bottom: 1rem;
-    }
-
-    .mg-cta h2 em {
-      font-style: normal;
-      color: var(--accent);
-    }
-
-    .mg-cta p {
-      font-size: 1rem;
-      color: rgba(255,255,255,0.4);
-      max-width: 420px;
-      margin: 0 auto 2.4rem;
-      line-height: 1.7;
-    }
-
-    .mg-cta-btns {
-      display: flex;
-      gap: 0.8rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .mg-cta-price {
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.2);
-      margin-top: 1.2rem;
-    }
-
-    .mg-cta-price strong { color: var(--accent); }
-
-    /* ══════════════════════════════════════
-       BENTO CELL VISUAL UPGRADES
-    ══════════════════════════════════════ */
-
-    /* Cell visual containers */
-    .mg-cell-visual-new {
-      margin-top: 1.4rem;
-      position: relative;
-    }
-
-    /* ── 01 UI Anim: floating window cards ── */
-    .bento-ui-windows {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 1.2rem;
-    }
-
-    .bento-win {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 8px;
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      animation: winSlideIn 0.6s cubic-bezier(.2,.9,.2,1) both;
-    }
-
-    .bento-win:nth-child(1) { animation-delay: 0.1s; }
-    .bento-win:nth-child(2) { animation-delay: 0.25s; }
-    .bento-win:nth-child(3) { animation-delay: 0.4s; }
-    .bento-win:nth-child(4) { animation-delay: 0.55s; }
-
-    @keyframes winSlideIn {
-      from { opacity: 0; transform: translateX(-12px); }
-      to   { opacity: 1; transform: translateX(0); }
-    }
-
-    .bento-win-dots { display: flex; gap: 3px; flex-shrink: 0; }
-    .bento-win-dot  { width: 5px; height: 5px; border-radius: 50%; }
-
-    .bento-win-bar {
-      flex: 1;
-      height: 5px;
-      border-radius: 3px;
-      background: rgba(255,255,255,0.06);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .bento-win-bar::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 3px;
-      animation: barFill 2.4s ease-in-out infinite;
-    }
-
-    .bento-win:nth-child(1) .bento-win-bar::after { background: rgba(47,157,255,0.55); animation-delay: 0s; width: 72%; }
-    .bento-win:nth-child(2) .bento-win-bar::after { background: rgba(124,58,237,0.5); animation-delay: 0.3s; width: 88%; }
-    .bento-win:nth-child(3) .bento-win-bar::after { background: rgba(47,157,255,0.4); animation-delay: 0.6s; width: 55%; }
-    .bento-win:nth-child(4) .bento-win-bar::after { background: rgba(74,222,128,0.45); animation-delay: 0.9s; width: 91%; }
-
-    @keyframes barFill {
-      0%   { transform: scaleX(0); transform-origin: left; }
-      60%  { transform: scaleX(1); transform-origin: left; }
-      100% { transform: scaleX(1); transform-origin: left; }
-    }
-
-    .bento-win-val {
-      font-size: 0.58rem;
-      font-weight: 700;
-      color: rgba(255,255,255,0.25);
-      min-width: 26px;
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    /* ── 02 Explainer: timeline track ── */
-    .bento-timeline {
-      margin-top: 1.2rem;
-      position: relative;
-      padding-left: 16px;
-    }
-
-    .bento-timeline::before {
-      content: '';
-      position: absolute;
-      left: 5px;
-      top: 6px;
-      bottom: 6px;
-      width: 1px;
-      background: rgba(255,255,255,0.07);
-    }
-
-    .bento-tl-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      animation: tlFadeIn 0.5s ease both;
-    }
-
-    .bento-tl-item:nth-child(1) { animation-delay: 0.1s; }
-    .bento-tl-item:nth-child(2) { animation-delay: 0.25s; }
-    .bento-tl-item:nth-child(3) { animation-delay: 0.4s; }
-    .bento-tl-item:nth-child(4) { animation-delay: 0.55s; }
-
-    @keyframes tlFadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .bento-tl-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      position: relative;
-      left: -19px;
-      margin-right: -8px;
-      border: 1px solid rgba(47,157,255,0.4);
-    }
-
-    .bento-tl-dot.filled { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 6px rgba(47,157,255,0.5); }
-
-    .bento-tl-label {
-      font-size: 0.65rem;
-      color: rgba(255,255,255,0.35);
-      flex: 1;
-    }
-
-    .bento-tl-dur {
-      font-size: 0.58rem;
-      color: rgba(255,255,255,0.18);
-      font-family: monospace;
-    }
-
-    .bento-tl-bar-wrap {
-      flex: 2;
-      height: 4px;
-      background: rgba(255,255,255,0.05);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .bento-tl-bar {
-      height: 100%;
-      border-radius: 2px;
-      background: linear-gradient(90deg, var(--accent), rgba(47,157,255,0.3));
-      animation: tlBar 2s ease both;
-    }
-
-    @keyframes tlBar {
-      from { width: 0; }
-    }
-
-    /* ── 03 Launch Film: cinematic frame ── */
-    .bento-film {
-      margin-top: 1.2rem;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #000;
-      position: relative;
-      aspect-ratio: 16/7;
-      border: 1px solid rgba(255,255,255,0.07);
-    }
-
-    .bento-film-scan {
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent,
-        transparent 3px,
-        rgba(0,0,0,0.18) 4px
-      );
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .bento-film-glow {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47,157,255,0.08), transparent 70%);
-      animation: filmPulse 4s ease-in-out infinite;
-      z-index: 1;
-    }
-
-    @keyframes filmPulse {
-      0%,100% { opacity: 0.6; }
-      50%      { opacity: 1; }
-    }
-
-    .bento-film-horizon {
-      position: absolute;
-      bottom: 30%;
-      left: 0; right: 0;
-      height: 1px;
-      background: rgba(255,255,255,0.06);
-      z-index: 2;
-    }
-
-    .bento-film-title {
-      position: absolute;
-      bottom: 1rem;
-      left: 1rem;
-      z-index: 4;
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: rgba(255,255,255,0.35);
-      text-transform: uppercase;
-    }
-
-    .bento-film-play {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%,-55%);
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 4;
-      animation: playPulse 3s ease-in-out infinite;
-    }
-
-    @keyframes playPulse {
-      0%,100% { box-shadow: 0 0 0 0 rgba(47,157,255,0); }
-      50%      { box-shadow: 0 0 0 8px rgba(47,157,255,0.1); }
-    }
-
-    .bento-film-play svg {
-      width: 12px; height: 12px;
-      fill: rgba(255,255,255,0.5);
-      margin-left: 2px;
-    }
-
-    .bento-film-corners {
-      position: absolute;
-      inset: 8px;
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    .bento-film-corners::before,
-    .bento-film-corners::after {
-      content: '';
-      position: absolute;
-      width: 12px; height: 12px;
-      border-color: rgba(255,255,255,0.12);
-      border-style: solid;
-    }
-
-    .bento-film-corners::before {
-      top: 0; left: 0;
-      border-width: 1px 0 0 1px;
-    }
-
-    .bento-film-corners::after {
-      bottom: 0; right: 0;
-      border-width: 0 1px 1px 0;
-    }
-
-    /* ── 04 Data Viz: mini animated bar chart ── */
-    .bento-chart {
-      margin-top: 1.2rem;
-      display: flex;
-      align-items: flex-end;
-      gap: 5px;
-      height: 70px;
-      padding-bottom: 1px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .bento-bar {
-      flex: 1;
-      border-radius: 3px 3px 0 0;
-      position: relative;
-      animation: barGrow 1s cubic-bezier(.2,.9,.2,1) both;
-      transform-origin: bottom;
-    }
-
-    .bento-bar:nth-child(1)  { background: rgba(47,157,255,0.35); animation-delay:.05s; }
-    .bento-bar:nth-child(2)  { background: rgba(47,157,255,0.5);  animation-delay:.12s; }
-    .bento-bar:nth-child(3)  { background: rgba(124,58,237,0.4);  animation-delay:.19s; }
-    .bento-bar:nth-child(4)  { background: rgba(47,157,255,0.7);  animation-delay:.26s; }
-    .bento-bar:nth-child(5)  { background: rgba(47,157,255,0.45); animation-delay:.33s; }
-    .bento-bar:nth-child(6)  { background: rgba(74,222,128,0.5);  animation-delay:.4s; }
-    .bento-bar:nth-child(7)  { background: rgba(47,157,255,0.9);  animation-delay:.47s; }
-    .bento-bar:nth-child(8)  { background: rgba(47,157,255,0.6);  animation-delay:.54s; }
-    .bento-bar:nth-child(9)  { background: rgba(124,58,237,0.55); animation-delay:.61s; }
-    .bento-bar:nth-child(10) { background: rgba(47,157,255,1);    animation-delay:.68s; }
-
-    @keyframes barGrow {
-      from { transform: scaleY(0); opacity: 0; }
-      to   { transform: scaleY(1); opacity: 1; }
-    }
-
-    .bento-chart-label {
-      margin-top: 6px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.55rem;
-      color: rgba(255,255,255,0.18);
-      font-family: monospace;
-    }
-
-    /* ── 05 Ad Motion: screen with ad preview ── */
-    .bento-ad {
-      margin-top: 1.2rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .bento-ad-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 8px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      animation: adCardIn 0.5s ease both;
-    }
-
-    .bento-ad-card:nth-child(1) { animation-delay: 0.1s; }
-    .bento-ad-card:nth-child(2) { animation-delay: 0.25s; }
-
-    @keyframes adCardIn {
-      from { opacity: 0; transform: scale(0.94); }
-      to   { opacity: 1; transform: scale(1); }
-    }
-
-    .bento-ad-label {
-      font-size: 0.55rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.2);
-    }
-
-    .bento-ad-bar {
-      height: 4px;
-      border-radius: 2px;
-      background: rgba(255,255,255,0.05);
-      overflow: hidden;
-    }
-
-    .bento-ad-bar::after {
-      content: '';
-      display: block;
-      height: 100%;
-      border-radius: 2px;
-      animation: adBarFill 1.8s ease both;
-    }
-
-    .bento-ad-card:nth-child(1) .bento-ad-bar::after { background: var(--accent); width: 78%; animation-delay: 0.3s; }
-    .bento-ad-card:nth-child(2) .bento-ad-bar::after { background: #a855f7; width: 91%; animation-delay: 0.5s; }
-
-    @keyframes adBarFill {
-      from { width: 0; }
-    }
-
-    .bento-ad-stat {
-      font-size: 1rem;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      color: #fff;
-    }
-
-    .bento-ad-delta {
-      font-size: 0.58rem;
-      color: #4ade80;
-    }
-
-    /* ── 06 Motion System: token grid ── */
-    .bento-tokens {
-      margin-top: 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .bento-token-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      animation: tokenRow 0.5s ease both;
-    }
-
-    .bento-token-row:nth-child(1) { animation-delay: 0.05s; }
-    .bento-token-row:nth-child(2) { animation-delay: 0.15s; }
-    .bento-token-row:nth-child(3) { animation-delay: 0.25s; }
-    .bento-token-row:nth-child(4) { animation-delay: 0.35s; }
-
-    @keyframes tokenRow {
-      from { opacity: 0; transform: translateX(10px); }
-      to   { opacity: 1; transform: translateX(0); }
-    }
-
-    .bento-token-key {
-      font-size: 0.58rem;
-      font-family: monospace;
-      color: var(--accent);
-      min-width: 80px;
-    }
-
-    .bento-token-val {
-      flex: 1;
-      height: 5px;
-      border-radius: 3px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .bento-token-fill {
-      position: absolute;
-      inset: 0;
-      border-radius: 3px;
-      animation: tokenFill 1.2s cubic-bezier(.2,.9,.2,1) both;
-    }
-
-    .bento-token-row:nth-child(1) .bento-token-fill { background: rgba(47,157,255,0.5); width: 30%; animation-delay: 0.3s; }
-    .bento-token-row:nth-child(2) .bento-token-fill { background: rgba(47,157,255,0.5); width: 60%; animation-delay: 0.4s; }
-    .bento-token-row:nth-child(3) .bento-token-fill { background: rgba(47,157,255,0.5); width: 80%; animation-delay: 0.5s; }
-    .bento-token-row:nth-child(4) .bento-token-fill { background: rgba(47,157,255,0.5); width: 95%; animation-delay: 0.6s; }
-
-    @keyframes tokenFill {
-      from { width: 0; }
-    }
-
-    .bento-token-num {
-      font-size: 0.58rem;
-      font-family: monospace;
-      color: rgba(255,255,255,0.2);
-      min-width: 32px;
-      text-align: right;
-    }
-
-    /* ══════════════════════════════════════
-       LAPTOP FRAME MOCKUP
-    ══════════════════════════════════════ */
-
-    .laptop-wrap {
-      position: relative;
-      margin-top: 2.4rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    /* The screen bezel */
-    .laptop-lid {
-      width: 100%;
-      max-width: 880px;
-      background: linear-gradient(160deg, #1a1a1e 0%, #111115 100%);
-      border-radius: 18px 18px 0 0;
-      padding: 14px 14px 0;
-      border: 1.5px solid rgba(255,255,255,0.08);
-      border-bottom: none;
-      position: relative;
-      box-shadow:
-        0 -4px 40px rgba(0,0,0,0.5),
-        inset 0 1px 0 rgba(255,255,255,0.06);
-    }
-
-    /* Camera dot */
-    .laptop-camera {
-      position: absolute;
-      top: 7px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: #1a1a1a;
-      border: 1px solid rgba(255,255,255,0.07);
-    }
-
-    .laptop-camera::after {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%,-50%);
-      width: 3px; height: 3px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.06);
-    }
-
-    /* Screen inner — this is where the app lives */
-    .laptop-screen {
-      width: 100%;
-      background: #07070f;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.04);
-      position: relative;
-    }
-
-    /* Screen glare overlay */
-    .laptop-screen::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 40%;
-      background: linear-gradient(to bottom, rgba(255,255,255,0.03), transparent);
-      pointer-events: none;
-      z-index: 100;
-      border-radius: 6px 6px 0 0;
-    }
-
-    /* The base / hinge */
-    .laptop-base {
-      width: 100%;
-      max-width: 940px;
-      background: linear-gradient(to bottom, #1c1c20, #141417);
-      height: 22px;
-      border-radius: 0 0 6px 6px;
-      border: 1.5px solid rgba(255,255,255,0.07);
-      border-top: none;
-      position: relative;
-      box-shadow: 0 12px 50px rgba(0,0,0,0.6);
-    }
-
-    /* Hinge groove */
-    .laptop-base::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 50%;
-      transform: translateX(-50%);
-      width: 80px; height: 4px;
-      background: rgba(0,0,0,0.4);
-      border-radius: 0 0 4px 4px;
-    }
-
-    /* Desk surface glow */
-    .laptop-base::after {
-      content: '';
-      position: absolute;
-      bottom: -30px; left: 10%; right: 10%;
-      height: 30px;
-      background: rgba(47,157,255,0.06);
-      filter: blur(20px);
-    }
-
-    /* The notch edge detail at bottom of lid */
-    .laptop-lip {
-      width: 100%;
-      max-width: 880px;
-      height: 6px;
-      background: linear-gradient(to bottom, #252528, #1a1a1d);
-      border-radius: 0;
-      border-left: 1.5px solid rgba(255,255,255,0.07);
-      border-right: 1.5px solid rgba(255,255,255,0.07);
-    }
-
-    /* Glow under whole laptop */
-    .laptop-glow {
-      position: absolute;
-      bottom: -60px;
-      left: 15%; right: 15%;
-      height: 80px;
-      background: rgba(47,157,255,0.1);
-      filter: blur(40px);
-      pointer-events: none;
-    }
-
-    /* ══════════════════════════════════════
-       SVG TOOL BADGES
-    ══════════════════════════════════════ */
-
-    .mg-tools-new {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 12px;
-      margin-top: 2rem;
-    }
-
-    .mg-tool-new {
-      background: #070710;
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 14px;
-      padding: 1.4rem 1rem 1.2rem;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.6rem;
-      transition: border-color 0.25s, background 0.25s, transform 0.25s;
-      cursor: default;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .mg-tool-new::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 0%, rgba(47,157,255,0.05), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .mg-tool-new:hover {
-      border-color: rgba(47,157,255,0.25);
-      background: #08081a;
-      transform: translateY(-4px);
-    }
-
-    .mg-tool-new:hover::before { opacity: 1; }
-
-    .mg-tool-badge {
-      width: 44px; height: 44px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .mg-tool-new-name {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: rgba(255,255,255,0.65);
-    }
-
-    .mg-tool-new-type {
-      font-size: 0.58rem;
-      color: rgba(255,255,255,0.2);
-      line-height: 1.3;
-    }
-
-    /* Responsive additions */
-    @media (max-width: 960px) {
-      .mg-tools-new { grid-template-columns: repeat(3, 1fr); }
-      .laptop-lid { border-radius: 12px 12px 0 0; }
-    }
-
-    @media (max-width: 600px) {
-      .mg-tools-new { grid-template-columns: repeat(2, 1fr); }
-      .laptop-lid { padding: 10px 10px 0; border-radius: 10px 10px 0 0; }
-      .laptop-camera { display: none; }
-    }
+    .mx-cta{position:relative;overflow:hidden;text-align:center;padding:5.5rem 1.5rem;border-radius:var(--radius-lg);background:#000;border:1px solid #262626}
+    .mx-cta::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 90% at 50% 0%,rgba(47,157,255,.22),transparent 70%)}
+    .mx-cta>div{position:relative;z-index:2}
+    .mx-cta h2{font-size:clamp(2.4rem,7vw,5.4rem);font-weight:900;letter-spacing:-.06em;line-height:.92;margin:0 0 1.8rem}
+    .mx-cta h2 em{font-style:normal;color:var(--accent)}
+    .mx-cta .row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+
+    /* ── LIGHTBOX ── */
+    .mx-lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:1.2rem}
+    .mx-lb.on{display:flex;animation:mxIn .3s}
+    @keyframes mxIn{from{opacity:0}}
+    .mx-lb video{max-width:min(94vw,1200px);max-height:88vh;border-radius:16px;background:#000;box-shadow:0 30px 100px rgba(0,0,0,.8)}
+    .mx-lb button{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border-radius:50%;border:1px solid #444;background:#111;color:#fff;font-size:1.2rem;cursor:pointer}
 
     /* ── RESPONSIVE ── */
-    @media (max-width: 960px) {
-      .mg-bento { grid-template-columns: 1fr 1fr; }
-      .mg-bento-cell.tall { grid-row: span 1; }
-      .mg-process-track { grid-template-columns: 1fr 1fr; }
-      .mg-process-step:not(:last-child)::after { display: none; }
-      .mg-stats { grid-template-columns: repeat(2, 1fr); }
-      .mg-tools { grid-template-columns: repeat(3, 1fr); }
-      .saas-metrics { grid-template-columns: repeat(2, 1fr); }
-      .saas-body { grid-template-columns: 1fr; }
-      .saas-nav { display: none; }
+    @media(max-width:960px){
+      .mx-player-wrap{grid-template-columns:1fr}
+      .mx-pl{flex-direction:row;height:auto;min-height:0;overflow-x:auto;overflow-y:hidden}
+      .mx-pi{width:210px}
+      .mx-pi:hover{transform:none}
+      .mx-lab{grid-template-columns:1fr}
+      .mx-kf{grid-template-columns:1fr 1fr;row-gap:2rem}
+      .mx-kf::before{display:none}
+      .mx-k{padding-top:2.4rem}
     }
+    @media(max-width:640px){
+      .mx-hero{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;padding-bottom:2.4rem}
+      .mx-bg{inset:auto;left:0;top:8.5rem;width:100%;height:auto;aspect-ratio:1200/700}
+      .mx-hero h1{font-size:min(25vw,7rem);line-height:.86}
+      .mx-hero-row{margin-top:1.6rem;gap:1.2rem}
+      .mx-hero-sub{max-width:none}
+      .mx-hud{top:5.2rem}
+      .mx-tl{--lw:112px}
+      .mx-lbl{font-size:.78rem;padding:1rem .6rem;gap:.45rem}
+      .mx-bar{font-size:0}
+      .mx-nums{grid-template-columns:1fr}
+      .mx-n{border-right:0;border-bottom:1px solid #1d1d1d;padding:1.6rem 1rem}
+      .mx-time,#mxFs{display:none}
+      .mx-ctl{gap:.6rem;padding:2rem .8rem .7rem}
+      .mx-title b{font-size:1rem}
+      .mx-title{bottom:4rem}
+      .mx-kf{grid-template-columns:1fr}
+      .mx-tile{height:340px}
+    }
+    @media(prefers-reduced-motion:reduce){.mx-hero h1 span i{animation:none;transform:none}.mx-tick div,.mx-rec i{animation:none}}
 
-    @media (max-width: 600px) {
-      .mg-bento { grid-template-columns: 1fr; }
-      .mg-process-track { grid-template-columns: 1fr; }
-      .mg-tools { grid-template-columns: repeat(2, 1fr); }
-      .mg-stats { grid-template-columns: 1fr 1fr; }
-      .saas-bottom-row { grid-template-columns: 1fr; }
-      .mg-cta { padding: 4rem 1.5rem; }
-      .mg-cta-ring, .mg-cta-ring-2 { display: none; }
+
+    .mx-plw{position:relative;min-height:0;min-width:0}
+    .mx-plw .mx-pl{position:absolute;inset:0;height:auto;min-height:0;overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--accent) #161616}
+    .mx-pl::-webkit-scrollbar{display:block;width:5px}
+    .mx-pl::-webkit-scrollbar-track{background:#161616;border-radius:5px}
+    .mx-pl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:5px}
+    .mx-fade{position:absolute;left:0;right:8px;height:96px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:2}
+    .mx-fade.t{top:0;background:linear-gradient(#000,transparent)}
+    .mx-fade.b{bottom:0;background:linear-gradient(transparent,#000 85%)}
+    .mx-plw.has-t .mx-fade.t,.mx-plw.has-b .mx-fade.b{opacity:1}
+    .mx-more{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;display:none;align-items:center;gap:.4rem;background:var(--accent);color:#001a33;border:0;border-radius:999px;font-family:var(--mono);font-weight:800;font-size:.74rem;padding:.6rem 1.1rem;cursor:pointer;box-shadow:0 10px 30px rgba(47,157,255,.55);animation:mxBob 1.4s ease-in-out infinite}
+    .mx-plw.has-b .mx-more{display:inline-flex}
+    @keyframes mxBob{50%{transform:translate(-50%,5px)}}
+    @keyframes mxBobX{50%{transform:translate(5px,-50%)}}
+    @media(max-width:960px){
+    .mx-player-wrap{grid-template-columns:minmax(0,1fr)}
+    .mx-plw .mx-pl{position:static;overflow-x:auto;overflow-y:hidden;padding:0 0 8px}
+    .mx-pl::-webkit-scrollbar{height:5px;width:auto}
+    .mx-fade{top:0;bottom:8px;height:auto;width:70px}
+    .mx-fade.t{left:0;right:auto;background:linear-gradient(90deg,#000,transparent)}
+    .mx-fade.b{right:0;left:auto;background:linear-gradient(90deg,transparent,#000 85%)}
+    .mx-more{left:auto;right:10px;top:50%;bottom:auto;transform:translateY(-50%);animation-name:mxBobX}
     }
   </style>
 </head>
@@ -1648,775 +235,351 @@
 
 <gv-header page="works"></gv-header>
 
-<main class="page">
-<!-- Grid background -->
-<div class="mg-grid-bg"></div>
-
-
-
-<main class="page">
+<main class="page mx">
 
   <!-- ─── HERO ─── -->
-  <section class="section dark mg-hero">
-    <div class="mg-orb mg-orb-1"></div>
-    <div class="mg-orb mg-orb-2"></div>
-    <div class="mg-orb mg-orb-3"></div>
-
-    <div class="container mg-hero-inner">
-      <div class="mg-eyebrow">
-        <div class="mg-eyebrow-dot"></div>
-        Motion Graphics · SaaS &amp; Tech
-      </div>
-
-      <h1 class="mg-h1">
-        <span class="mg-h1-line"><span>Motion that</span></span>
-        <span class="mg-h1-line"><span class="accent-word">explains,</span></span>
-        <span class="mg-h1-line"><span class="outline-word">converts.</span></span>
-      </h1>
-
-      <p class="mg-hero-sub">
-        We build <strong>product-grade motion</strong> for SaaS companies, AI platforms and tech startups — UI animations, feature explainers, onboarding flows and launch films that make complex products feel inevitable.
-      </p>
-
-      <div class="mg-hero-actions">
-        <a href="contact.html" class="btn primary">Start a Motion Project</a>
-        <a href="#showcase" class="btn ghost">See Live Demo ↓</a>
-      </div>
-
-      <div class="mg-clients">
-        <div class="mg-clients-label">Built for companies like</div>
-        <div class="mg-clients-row">
-          <span class="mg-client-pill">SaaS Platforms</span>
-          <span class="mg-client-pill">AI Tools</span>
-          <span class="mg-client-pill">Fintech</span>
-          <span class="mg-client-pill">Dev Tools</span>
-          <span class="mg-client-pill">Health Tech</span>
-          <span class="mg-client-pill">EdTech</span>
+  <section class="mx-hero">
+    <svg class="mx-bg" id="mxBg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><pattern id="mxGrid" width="60" height="60" patternUnits="userSpaceOnUse"><path class="grid" d="M60 0H0V60" fill="none"/></pattern></defs>
+      <rect width="1200" height="700" fill="url(#mxGrid)"/>
+      <!-- the motion path -->
+      <path id="mxPath" class="ghost" d="M-50,560 C150,560 220,200 420,200 C600,200 640,330 820,330 C1000,330 1080,260 1260,260"/>
+      <path class="trail" pathLength="1" d="M-50,560 C150,560 220,200 420,200 C600,200 640,330 820,330 C1000,330 1080,260 1260,260"/>
+      <!-- handles -->
+      <g><line class="hd" x1="220" y1="200" x2="600" y2="200"/><circle class="hp" cx="220" cy="200" r="5"/><circle class="hp" cx="600" cy="200" r="5"/>
+         <line class="hd" x1="640" y1="330" x2="1000" y2="330"/><circle class="hp" cx="640" cy="330" r="5"/><circle class="hp" cx="1000" cy="330" r="5"/></g>
+      <!-- keyframes -->
+      <rect class="kf" x="412" y="192" width="16" height="16"/>
+      <rect class="kf kf2" x="812" y="322" width="16" height="16"/>
+      <text x="440" y="176">K1 · 0:01</text><text x="840" y="306">K2 · 0:03</text>
+      <!-- the thing that moves -->
+      <circle class="ball" r="11"><animateMotion dur="4.7s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1;1" keyTimes="0;.85;1" keySplines=".45 0 .2 1;0 0 1 1"><mpath href="#mxPath"/></animateMotion></circle>
+      <!-- floating layers -->
+      <g transform="translate(1010 140)"><rect class="shape f" x="-26" y="-26" width="52" height="52" rx="8"><animateTransform attributeName="transform" type="rotate" values="0;90;90;180;180" keyTimes="0;.25;.5;.75;1" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".16 1 .3 1;0 0 1 1;.16 1 .3 1;0 0 1 1"/></rect></g>
+      <g transform="translate(1090 470)"><circle class="shape" r="38"><animate attributeName="r" values="26;44;26" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .2 1;.45 0 .2 1"/></circle><circle class="shape f" r="10"/></g>
+      <g transform="translate(880 540)"><path class="shape" d="M0,-30 L30,22 L-30,22 Z"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="9s" repeatCount="indefinite"/></path></g>
+      <g transform="translate(120 130)"><circle class="shape" r="20"/><circle class="shape f" r="6"><animate attributeName="cx" values="-20;20;-20" dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".65 0 .35 1;.65 0 .35 1"/></circle></g>
+    </svg>
+    <div class="mx-hud"><div class="container">
+      <span class="mx-rec"><i></i>REC</span>
+      <span class="mx-tc" id="mxTc">00:00:00:00</span>
+      <span>4K · 60 FPS</span>
+    </div></div>
+    <div class="container mx-hero-in">
+      <h1><span><i>Make it</i></span><span><i>move.</i></span><span><i>Sell it.</i></span></h1>
+      <div class="mx-hero-row">
+        <p class="mx-hero-sub">Motion for SaaS, AI and tech.</p>
+        <div class="mx-hero-btns">
+          <a href="#reel" class="btn primary">▶ Watch the reel</a>
+          <a href="contact.html" class="btn ghost">Start a project</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── ANIMATED NODE CANVAS ─── -->
-  <div class="mg-canvas-section dark" style="background:#000;position:relative;">
-    <canvas id="nodeCanvas"></canvas>
-    <div class="mg-canvas-label">
-      <h2>Motion connects ideas.</h2>
-      <p>Every node is a frame. Every line is a story.</p>
-    </div>
-  </div>
+  <div class="mx-tick"><div id="mxTick"></div></div>
 
-  <!-- ─── WHAT WE MAKE ─── -->
-  <section class="section dark reveal-on-scroll">
+  <!-- ─── PLAYER ─── -->
+  <section class="section dark reveal-on-scroll" id="reel">
     <div class="container">
-      <p class="eyebrow" style="margin-bottom:0.8rem;">What we create</p>
-      <h2 style="font-size:2rem;font-weight:900;letter-spacing:-0.03em;">Six motion types.<br>One product studio.</h2>
+      <p class="mx-ey">The reel</p>
+      <h2 class="mx-h2">Press play.</h2>
 
-      <div class="mg-bento">
-
-        <!-- 01 UI / Product Animations — floating window cards -->
-        <div class="mg-bento-cell tall reveal-on-scroll">
-          <div class="mg-cell-num">01</div>
-          <div class="mg-cell-title">UI / Product Animations</div>
-          <div class="mg-cell-desc">Micro-interactions, dashboard transitions, feature reveals and onboarding flows — motion that makes your product feel alive and intuitive.</div>
-
-          <div class="bento-ui-windows">
-            <div class="bento-win">
-              <div class="bento-win-dots">
-                <div class="bento-win-dot" style="background:#ff5f57;"></div>
-                <div class="bento-win-dot" style="background:#febc2e;"></div>
-                <div class="bento-win-dot" style="background:#28c840;"></div>
-              </div>
-              <div class="bento-win-bar"></div>
-              <div class="bento-win-val">72%</div>
-            </div>
-            <div class="bento-win">
-              <div class="bento-win-dots">
-                <div class="bento-win-dot" style="background:#ff5f57;"></div>
-                <div class="bento-win-dot" style="background:#febc2e;"></div>
-                <div class="bento-win-dot" style="background:#28c840;"></div>
-              </div>
-              <div class="bento-win-bar"></div>
-              <div class="bento-win-val">88%</div>
-            </div>
-            <div class="bento-win">
-              <div class="bento-win-dots">
-                <div class="bento-win-dot" style="background:#ff5f57;"></div>
-                <div class="bento-win-dot" style="background:#febc2e;"></div>
-                <div class="bento-win-dot" style="background:#28c840;"></div>
-              </div>
-              <div class="bento-win-bar"></div>
-              <div class="bento-win-val">55%</div>
-            </div>
-            <div class="bento-win">
-              <div class="bento-win-dots">
-                <div class="bento-win-dot" style="background:#ff5f57;"></div>
-                <div class="bento-win-dot" style="background:#febc2e;"></div>
-                <div class="bento-win-dot" style="background:#28c840;"></div>
-              </div>
-              <div class="bento-win-bar"></div>
-              <div class="bento-win-val">91%</div>
-            </div>
-          </div>
-
-          <div class="mg-cell-tags" style="margin-top:auto;">
-            <span class="mg-tag">Lottie</span>
-            <span class="mg-tag">After Effects</span>
-            <span class="mg-tag">Framer</span>
+      <div class="mx-player-wrap">
+        <div class="mx-stage" id="mxStage">
+          <video id="mxMain" muted loop playsinline></video>
+          <div class="mx-stage-top"><span class="mx-chip" id="mxTag">Reel</span><span class="mx-chip">● Live</span></div>
+          <div class="mx-title"><b id="mxName">Title</b><small id="mxMeta">00:00</small></div>
+          <div class="mx-ctl">
+            <button class="mx-b" id="mxPlay" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path id="mxPlayIc" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+            <input class="mx-scrub" id="mxScrub" type="range" min="0" max="1000" value="0" aria-label="Seek">
+            <span class="mx-time" id="mxTime">0:00 / 0:00</span>
+            <button class="mx-b" id="mxMute" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path id="mxMuteIc" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4v8a4.5 4.5 0 002.5-4z"/></svg></button>
+            <button class="mx-b" id="mxFs" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5V5zm9 0h5v5h-2V7h-3V5zM5 14h2v3h3v2H5v-5zm12 0h2v5h-5v-2h3v-3z"/></svg></button>
           </div>
         </div>
-
-        <!-- 02 Feature Explainers — production timeline -->
-        <div class="mg-bento-cell reveal-on-scroll">
-          <div class="mg-cell-num">02</div>
-          <div class="mg-cell-title">Feature Explainer Videos</div>
-          <div class="mg-cell-desc">60–120 second animated explainers that turn complex product logic into something anyone can understand in one watch.</div>
-
-          <div class="bento-timeline">
-            <div class="bento-tl-item">
-              <div class="bento-tl-dot filled"></div>
-              <div class="bento-tl-label">Script & VO</div>
-              <div class="bento-tl-bar-wrap"><div class="bento-tl-bar" style="width:100%;"></div></div>
-              <div class="bento-tl-dur">2d</div>
-            </div>
-            <div class="bento-tl-item">
-              <div class="bento-tl-dot filled"></div>
-              <div class="bento-tl-label">Storyboard</div>
-              <div class="bento-tl-bar-wrap"><div class="bento-tl-bar" style="width:80%;"></div></div>
-              <div class="bento-tl-dur">2d</div>
-            </div>
-            <div class="bento-tl-item">
-              <div class="bento-tl-dot filled"></div>
-              <div class="bento-tl-label">Animation</div>
-              <div class="bento-tl-bar-wrap"><div class="bento-tl-bar" style="width:60%;"></div></div>
-              <div class="bento-tl-dur">4d</div>
-            </div>
-            <div class="bento-tl-item">
-              <div class="bento-tl-dot"></div>
-              <div class="bento-tl-label">Review</div>
-              <div class="bento-tl-bar-wrap"><div class="bento-tl-bar" style="width:25%;background:rgba(255,255,255,0.1);"></div></div>
-              <div class="bento-tl-dur">1d</div>
-            </div>
-          </div>
-
-          <div class="mg-cell-tags">
-            <span class="mg-tag">Script</span>
-            <span class="mg-tag">Storyboard</span>
-            <span class="mg-tag">Animation</span>
-          </div>
-        </div>
-
-        <!-- 03 Launch Films — cinematic frame -->
-        <div class="mg-bento-cell reveal-on-scroll">
-          <div class="mg-cell-num">03</div>
-          <div class="mg-cell-title">Product Launch Films</div>
-          <div class="mg-cell-desc">Cinematic launch videos for Product Hunt, investor decks and social — the kind that make people feel the product before they use it.</div>
-
-          <div class="bento-film">
-            <div class="bento-film-scan"></div>
-            <div class="bento-film-glow"></div>
-            <div class="bento-film-horizon"></div>
-            <div class="bento-film-corners"></div>
-            <div class="bento-film-play">
-              <svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg>
-            </div>
-            <div class="bento-film-title">LAUNCH · 16:9 · 4K</div>
-          </div>
-
-          <div class="mg-cell-tags">
-            <span class="mg-tag">Cinematic</span>
-            <span class="mg-tag">3D</span>
-            <span class="mg-tag">Sound Design</span>
-          </div>
-        </div>
-
-        <!-- 04 Data Viz — animated bar chart -->
-        <div class="mg-bento-cell reveal-on-scroll">
-          <div class="mg-cell-num">04</div>
-          <div class="mg-cell-title">Data Visualization Motion</div>
-          <div class="mg-cell-desc">Animated charts, dashboards and infographics — your numbers moving in ways that make investors and users actually pay attention.</div>
-
-          <div class="bento-chart">
-            <div class="bento-bar" style="height:38%;"></div>
-            <div class="bento-bar" style="height:56%;"></div>
-            <div class="bento-bar" style="height:44%;"></div>
-            <div class="bento-bar" style="height:72%;"></div>
-            <div class="bento-bar" style="height:50%;"></div>
-            <div class="bento-bar" style="height:82%;"></div>
-            <div class="bento-bar" style="height:65%;"></div>
-            <div class="bento-bar" style="height:90%;"></div>
-            <div class="bento-bar" style="height:75%;"></div>
-            <div class="bento-bar" style="height:100%;"></div>
-          </div>
-          <div class="bento-chart-label">
-            <span>Jan</span><span>Mar</span><span>Jun</span><span>Sep</span><span>Dec</span>
-          </div>
-
-          <div class="mg-cell-tags">
-            <span class="mg-tag">Charts</span>
-            <span class="mg-tag">Infographic</span>
-            <span class="mg-tag">Data Viz</span>
-          </div>
-        </div>
-
-        <!-- 05 Ad & Demo Motion — platform cards -->
-        <div class="mg-bento-cell reveal-on-scroll">
-          <div class="mg-cell-num">05</div>
-          <div class="mg-cell-title">Ad &amp; Demo Motion</div>
-          <div class="mg-cell-desc">Performance-driven animated ads and interactive demos for LinkedIn, YouTube and landing pages — designed to convert, not just impress.</div>
-
-          <div class="bento-ad">
-            <div class="bento-ad-card">
-              <div class="bento-ad-label">LinkedIn CTR</div>
-              <div class="bento-ad-stat">4.2%</div>
-              <div class="bento-ad-bar"></div>
-              <div class="bento-ad-delta">↑ 2.1× industry avg</div>
-            </div>
-            <div class="bento-ad-card">
-              <div class="bento-ad-label">YT View-Through</div>
-              <div class="bento-ad-stat">91%</div>
-              <div class="bento-ad-bar"></div>
-              <div class="bento-ad-delta">↑ +34% vs static</div>
-            </div>
-          </div>
-
-          <div class="mg-cell-tags">
-            <span class="mg-tag">LinkedIn</span>
-            <span class="mg-tag">YouTube</span>
-            <span class="mg-tag">Landing Page</span>
-          </div>
-        </div>
-
-        <!-- 06 Motion Design System — token rows -->
-        <div class="mg-bento-cell reveal-on-scroll">
-          <div class="mg-cell-num">06</div>
-          <div class="mg-cell-title">Motion Design Systems</div>
-          <div class="mg-cell-desc">A consistent motion language for your product — timing, easing, transitions and animation tokens that scale across your entire design system.</div>
-
-          <div class="bento-tokens">
-            <div class="bento-token-row">
-              <div class="bento-token-key">--dur-fast</div>
-              <div class="bento-token-val"><div class="bento-token-fill"></div></div>
-              <div class="bento-token-num">120ms</div>
-            </div>
-            <div class="bento-token-row">
-              <div class="bento-token-key">--dur-base</div>
-              <div class="bento-token-val"><div class="bento-token-fill"></div></div>
-              <div class="bento-token-num">250ms</div>
-            </div>
-            <div class="bento-token-row">
-              <div class="bento-token-key">--dur-slow</div>
-              <div class="bento-token-val"><div class="bento-token-fill"></div></div>
-              <div class="bento-token-num">400ms</div>
-            </div>
-            <div class="bento-token-row">
-              <div class="bento-token-key">--ease-spring</div>
-              <div class="bento-token-val"><div class="bento-token-fill"></div></div>
-              <div class="bento-token-num">cubic</div>
-            </div>
-          </div>
-
-          <div class="mg-cell-tags">
-            <span class="mg-tag">Tokens</span>
-            <span class="mg-tag">Figma</span>
-            <span class="mg-tag">Guidelines</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── SAAS PRODUCT MOCKUP ─── -->
-  <section id="showcase" class="section dark reveal-on-scroll" style="padding-top:0;">
-    <div class="container">
-      <p class="eyebrow" style="margin-bottom:0.8rem;">Live mockup</p>
-      <h2 style="font-size:2rem;font-weight:900;letter-spacing:-0.03em;">This is what motion<br>does to a SaaS product.</h2>
-      <p style="color:rgba(255,255,255,0.4);font-size:0.9rem;margin-top:0.5rem;margin-bottom:2rem;">A live animated dashboard mockup — every element here was designed with motion in mind.</p>
-
-      <div class="laptop-wrap">
-        <!-- MacBook lid / bezel -->
-        <div class="laptop-lid">
-          <div class="laptop-camera"></div>
-          <div class="laptop-screen">
-            <div class="saas-screen" style="border-radius:0;border:none;box-shadow:none;max-width:100%;">
-
-          <div class="saas-titlebar">
-            <div class="saas-tb-dot r"></div>
-            <div class="saas-tb-dot y"></div>
-            <div class="saas-tb-dot g"></div>
-            <div class="saas-tb-title">Graphy Analytics — Dashboard</div>
-          </div>
-
-          <div class="saas-body">
-            <div class="saas-nav">
-              <div class="saas-nav-icon active" title="Dashboard">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-              </div>
-              <div class="saas-nav-icon" title="Analytics">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              </div>
-              <div class="saas-nav-icon" title="Users">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
-              </div>
-              <div class="saas-nav-icon" title="Settings">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-              </div>
-              <div class="saas-nav-icon" style="margin-top:auto;" title="Help">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              </div>
-            </div>
-
-            <div class="saas-content">
-              <div class="saas-content-header">
-                <div class="saas-page-title">Overview</div>
-                <div class="saas-header-btns">
-                  <div class="saas-header-btn ghost">Export</div>
-                  <div class="saas-header-btn primary">+ New Report</div>
-                </div>
-              </div>
-
-              <!-- Metric cards with count-up -->
-              <div class="saas-metrics">
-                <div class="saas-metric">
-                  <div class="saas-metric-label">Total Users</div>
-                  <div class="saas-metric-val" data-count="24819">0</div>
-                  <div class="saas-metric-delta">↑ 12.4% this month</div>
-                </div>
-                <div class="saas-metric">
-                  <div class="saas-metric-label">MRR</div>
-                  <div class="saas-metric-val" data-count-prefix="$" data-count="48200">$0</div>
-                  <div class="saas-metric-delta">↑ 8.1% vs last month</div>
-                </div>
-                <div class="saas-metric">
-                  <div class="saas-metric-label">Churn Rate</div>
-                  <div class="saas-metric-val" data-count="2.3" data-count-suffix="%" data-count-decimals="1">0%</div>
-                  <div class="saas-metric-delta down">↓ 0.4% improvement</div>
-                </div>
-                <div class="saas-metric">
-                  <div class="saas-metric-label">NPS Score</div>
-                  <div class="saas-metric-val" data-count="74">0</div>
-                  <div class="saas-metric-delta">↑ 6 pts this quarter</div>
-                </div>
-              </div>
-
-              <!-- Animated chart -->
-              <div class="saas-chart-area">
-                <div class="saas-chart-header">
-                  <div class="saas-chart-title">Revenue Growth</div>
-                  <div class="saas-chart-pills">
-                    <div class="saas-chart-pill">1W</div>
-                    <div class="saas-chart-pill active">1M</div>
-                    <div class="saas-chart-pill">3M</div>
-                    <div class="saas-chart-pill">1Y</div>
-                  </div>
-                </div>
-                <svg id="saasChart" viewBox="0 0 600 80" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="rgba(47,157,255,0.3)"/>
-                      <stop offset="100%" stop-color="rgba(47,157,255,0)"/>
-                    </linearGradient>
-                  </defs>
-                  <path class="chart-area" d="M0,70 L50,65 L100,58 L150,62 L200,50 L250,45 L300,38 L350,42 L400,30 L450,25 L500,18 L550,12 L600,8 L600,80 L0,80 Z"/>
-                  <path class="chart-line" d="M0,70 L50,65 L100,58 L150,62 L200,50 L250,45 L300,38 L350,42 L400,30 L450,25 L500,18 L550,12 L600,8"/>
-                  <!-- Grid lines -->
-                  <line x1="0" y1="20" x2="600" y2="20" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
-                  <line x1="0" y1="40" x2="600" y2="40" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
-                  <line x1="0" y1="60" x2="600" y2="60" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
-                </svg>
-              </div>
-
-              <!-- Bottom row -->
-              <div class="saas-bottom-row">
-                <div class="saas-table">
-                  <div class="saas-table-header">Top Features Used</div>
-                  <div class="saas-table-row">
-                    <div class="saas-row-dot" style="background:#2f9dff;"></div>
-                    <div class="saas-row-name">Dashboard</div>
-                    <div class="saas-row-val">8,421</div>
-                  </div>
-                  <div class="saas-table-row">
-                    <div class="saas-row-dot" style="background:#7c3aed;"></div>
-                    <div class="saas-row-name">Analytics</div>
-                    <div class="saas-row-val">6,203</div>
-                  </div>
-                  <div class="saas-table-row">
-                    <div class="saas-row-dot" style="background:#4ade80;"></div>
-                    <div class="saas-row-name">Reports</div>
-                    <div class="saas-row-val">4,819</div>
-                  </div>
-                  <div class="saas-table-row">
-                    <div class="saas-row-dot" style="background:#f59e0b;"></div>
-                    <div class="saas-row-name">Integrations</div>
-                    <div class="saas-row-val">3,102</div>
-                  </div>
-                </div>
-
-                <div class="saas-activity">
-                  <div class="saas-act-header">Live Activity</div>
-                  <div class="saas-act-item">
-                    <div class="saas-act-dot"></div>
-                    <div class="saas-act-text">New user signed up via Product Hunt</div>
-                    <div class="saas-act-time">2s ago</div>
-                  </div>
-                  <div class="saas-act-item">
-                    <div class="saas-act-dot"></div>
-                    <div class="saas-act-text">Enterprise plan upgrade — $499/mo</div>
-                    <div class="saas-act-time">14s ago</div>
-                  </div>
-                  <div class="saas-act-item">
-                    <div class="saas-act-dot"></div>
-                    <div class="saas-act-text">API integration connected</div>
-                    <div class="saas-act-time">1m ago</div>
-                  </div>
-                  <div class="saas-act-item">
-                    <div class="saas-act-dot"></div>
-                    <div class="saas-act-text">Report exported — Q2 2025</div>
-                    <div class="saas-act-time">3m ago</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-            </div><!-- /saas-screen -->
-          </div><!-- /laptop-screen -->
-        </div><!-- /laptop-lid -->
-        <div class="laptop-lip"></div>
-        <div class="laptop-base"></div>
-        <div class="laptop-glow"></div>
-      </div><!-- /laptop-wrap -->
-    </div>
-  </section>
-
-  <!-- ─── PROCESS ─── -->
-  <section class="section dark reveal-on-scroll" style="padding-top:0;">
-    <div class="container">
-      <p class="eyebrow" style="margin-bottom:0.8rem;">Process</p>
-      <h2 style="font-size:2rem;font-weight:900;letter-spacing:-0.03em;">From brief to<br>shipped motion.</h2>
-
-      <div class="mg-process-track">
-        <div class="mg-process-step reveal-on-scroll">
-          <div class="mg-step-num">01</div>
-          <div class="mg-step-title">Discovery</div>
-          <div class="mg-step-desc">Product audit, user flow mapping and motion goals. We understand your product before we move a single pixel.</div>
-          <div class="mg-step-tool">Figma · Notion</div>
-        </div>
-        <div class="mg-process-step reveal-on-scroll">
-          <div class="mg-step-num">02</div>
-          <div class="mg-step-title">Script & Story</div>
-          <div class="mg-step-desc">For explainers and launch films — script, voiceover brief and storyboard approved before production starts.</div>
-          <div class="mg-step-tool">Frame.io · Docs</div>
-        </div>
-        <div class="mg-process-step reveal-on-scroll">
-          <div class="mg-step-num">03</div>
-          <div class="mg-step-title">Motion Design</div>
-          <div class="mg-step-desc">Style frames, timing guides and prototype animations reviewed and signed off before full production.</div>
-          <div class="mg-step-tool">After Effects · Figma</div>
-        </div>
-        <div class="mg-process-step reveal-on-scroll">
-          <div class="mg-step-num">04</div>
-          <div class="mg-step-title">Production</div>
-          <div class="mg-step-desc">Full animation, sound design, colour correction and export in platform-ready formats.</div>
-          <div class="mg-step-tool">AE · Premiere · Lottie</div>
-        </div>
-        <div class="mg-process-step reveal-on-scroll">
-          <div class="mg-step-num">05</div>
-          <div class="mg-step-title">Deliver</div>
-          <div class="mg-step-desc">Source files, Lottie JSON, MP4/WebM and implementation notes handed off clean and documented.</div>
-          <div class="mg-step-tool">All formats included</div>
+        <div class="mx-pl" id="mxPl">
+          <!-- 👉 PLAYLIST: one <button> per video. Change the link in src="...", plus data-title and data-tag. The first one plays first. -->
+          <button class="mx-pi" type="button" data-title="Product Motion" data-tag="Product">
+            <video src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/6c183cafb9b5c685def0a1507588c120e121de65/assets/img/Motion-ad.webm" muted playsinline preload="metadata"></video>
+            <div class="mx-pi-t"><b>Product Motion</b><i>Product</i></div>
+          </button>
+          <button class="mx-pi" type="button" data-title="Motion Graphics" data-tag="Explainer">
+            <video src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/c901f3728e811bf0ef6bccf94edccd2767e48c09/assets/vid/explainerVideo_SoftFoot_MotionGraphics.webm" muted playsinline preload="metadata"></video>
+            <div class="mx-pi-t"><b>Motion Graphics</b><i>Explainer</i></div>
+          </button>
+          <button class="mx-pi" type="button" data-title="Feature Highlight" data-tag="Ad motion">
+            <video src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/3caeada41e222234833844a0c6b0f62f94329c4a/assets/vid/nublo%202nd%20video.webm" muted playsinline preload="metadata"></video>
+            <div class="mx-pi-t"><b>Feature Highlight</b><i>Ad motion</i></div>
+          </button>
+          <button class="mx-pi" type="button" data-title="Brand Reel" data-tag="Reel">
+            <video src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/b8767fd395a4509ad432d2ed4026d7ee98b5c432/assets/vid/CBD-reel.webm" muted playsinline preload="metadata"></video>
+            <div class="mx-pi-t"><b>Brand Reel</b><i>Reel</i></div>
+          </button>
+          <button class="mx-pi" type="button" data-title="Energy Drink Ad" data-tag="Ad motion">
+            <video src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/6c183cafb9b5c685def0a1507588c120e121de65/assets/vid/assKicking_ad.webm" muted playsinline preload="metadata"></video>
+            <div class="mx-pi-t"><b>Energy Drink Ad</b><i>Ad motion</i></div>
+          </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── STATS ─── -->
-  <section class="section dark reveal-on-scroll" style="padding-top:0;">
+
+
+
+  <!-- ─── LAYERS ─── -->
+  <section class="section dark reveal-on-scroll" style="padding-top:0">
     <div class="container">
-      <div class="mg-stats">
-        <div class="mg-stat-item">
-          <div class="mg-stat-val"><span class="mg-count" data-target="3" data-suffix="x">0x</span></div>
-          <div class="mg-stat-lbl">Higher conversion with motion vs static</div>
-        </div>
-        <div class="mg-stat-item">
-          <div class="mg-stat-val"><span class="mg-count" data-target="80" data-suffix="%">0%</span></div>
-          <div class="mg-stat-lbl">Of users remember animated explainers</div>
-        </div>
-        <div class="mg-stat-item">
-          <div class="mg-stat-val"><span class="mg-count" data-target="263" data-suffix="+">0+</span></div>
-          <div class="mg-stat-lbl">Motion projects delivered</div>
-        </div>
-        <div class="mg-stat-item">
-          <div class="mg-stat-val"><span class="mg-count" data-target="5" data-suffix=".0">0</span></div>
-          <div class="mg-stat-lbl">Average client rating on Fiverr & Upwork</div>
-        </div>
+      <p class="mx-ey">What we animate</p>
+      <h2 class="mx-h2">Six layers.<br>One timeline.</h2>
+
+      <div class="mx-tl" id="mxTl">
+        <div class="mx-tl-head"><div>LAYERS</div><div class="mx-ruler"><span>0s</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10s</span></div></div>
+        <div class="mx-row"><div class="mx-lbl"><s style="--c:#2f9dff"></s>UI animation</div><div class="mx-track"><div class="mx-bar" style="--c:#2f9dff;--l:0%;--w:46%;--d:0s">0:00 – 0:05</div></div></div>
+        <div class="mx-row"><div class="mx-lbl"><s style="--c:#a855f7"></s>Explainers</div><div class="mx-track"><div class="mx-bar" style="--c:#a855f7;--l:12%;--w:62%;--d:.1s">0:01 – 0:07</div></div></div>
+        <div class="mx-row"><div class="mx-lbl"><s style="--c:#22c55e"></s>Product demos</div><div class="mx-track"><div class="mx-bar" style="--c:#22c55e;--l:30%;--w:48%;--d:.2s">0:03 – 0:08</div></div></div>
+        <div class="mx-row"><div class="mx-lbl"><s style="--c:#f59e0b"></s>Launch films</div><div class="mx-track"><div class="mx-bar" style="--c:#f59e0b;--l:8%;--w:84%;--d:.3s">0:01 – 0:09</div></div></div>
+        <div class="mx-row"><div class="mx-lbl"><s style="--c:#ec4899"></s>Onboarding</div><div class="mx-track"><div class="mx-bar" style="--c:#ec4899;--l:44%;--w:40%;--d:.4s">0:04 – 0:08</div></div></div>
+        <div class="mx-row"><div class="mx-lbl"><s style="--c:#14b8a6"></s>Ad motion</div><div class="mx-track"><div class="mx-bar" style="--c:#14b8a6;--l:60%;--w:36%;--d:.5s">0:06 – 0:10</div></div></div>
+        <div class="mx-ph" id="mxPh"><b id="mxPhT">0:00</b></div>
       </div>
     </div>
   </section>
 
-  <!-- ─── TOOLS ─── -->
-  <section class="section dark reveal-on-scroll" style="padding-top:0;">
+  <!-- ─── EASING LAB ─── -->
+  <section class="section dark reveal-on-scroll" style="padding-top:0">
     <div class="container">
-      <h2 style="font-size:1.6rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:0.3rem;">Built with the right tools.</h2>
-      <p style="color:rgba(255,255,255,0.3);font-size:0.85rem;">Source files always included.</p>
-      <div class="mg-tools-new">
+      <p class="mx-ey">The feel</p>
+      <h2 class="mx-h2">Same move.<br>Different easing.</h2>
 
-        <!-- After Effects -->
-        <div class="mg-tool-new">
-          <div class="mg-tool-badge" style="background:linear-gradient(135deg,#1a0533,#3d0b75);">
-            <svg width="26" height="26" viewBox="0 0 44 44" fill="none">
-              <rect width="44" height="44" rx="9" fill="none"/>
-              <path d="M10 32L18 12L22 24M22 24L26 12L34 32M22 24H18" stroke="#9d6eff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="mg-tool-new-name">After Effects</div>
-          <div class="mg-tool-new-type">Motion &amp; Compositing</div>
-        </div>
+      <div class="mx-lab">
+        <div class="mx-curves" id="mxCurves"></div>
+        <div class="mx-run" id="mxRun"><small id="mxRunT">ease-out</small><div class="mx-rail"></div><div class="mx-ball" id="mxBall"></div></div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Lottie -->
-        <div class="mg-tool-new">
-          <div class="mg-tool-badge" style="background:linear-gradient(135deg,#00111a,#003052);">
-            <svg width="26" height="26" viewBox="0 0 44 44" fill="none">
-              <circle cx="22" cy="22" r="10" stroke="#00d2ff" stroke-width="2"/>
-              <path d="M22 12 A10 10 0 0 1 32 22" stroke="#00d2ff" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="22" cy="22" r="3" fill="#00d2ff"/>
-            </svg>
-          </div>
-          <div class="mg-tool-new-name">Lottie</div>
-          <div class="mg-tool-new-type">Web Animation</div>
-        </div>
+  <!-- ─── KEYFRAMES ─── -->
+  <section class="section dark reveal-on-scroll" style="padding-top:0">
+    <div class="container">
+      <p class="mx-ey">How it goes</p>
+      <h2 class="mx-h2">Four keyframes.</h2>
+      <div class="mx-kf">
+        <div class="mx-k"><small>K1</small><h3>Brief</h3><p>Goal, product, audience.</p></div>
+        <div class="mx-k"><small>K2</small><h3>Board</h3><p>Style frames and timing.</p></div>
+        <div class="mx-k"><small>K3</small><h3>Animate</h3><p>Motion, sound, polish.</p></div>
+        <div class="mx-k"><small>K4</small><h3>Ship</h3><p>4K, web and social cuts.</p></div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Figma -->
-        <div class="mg-tool-new">
-          <div class="mg-tool-badge" style="background:linear-gradient(135deg,#1a0a00,#3d1500);">
-            <svg width="26" height="26" viewBox="0 0 44 44" fill="none">
-              <rect x="15" y="10" width="7" height="7" rx="3.5" fill="#ff7262"/>
-              <rect x="22" y="10" width="7" height="7" rx="3.5" fill="#1abcfe"/>
-              <rect x="15" y="17" width="7" height="7" rx="3.5" fill="#a259ff"/>
-              <rect x="15" y="24" width="7" height="7" rx="3.5" fill="#0acf83"/>
-              <circle cx="25.5" cy="27.5" r="3.5" fill="#1abcfe"/>
-            </svg>
-          </div>
-          <div class="mg-tool-new-name">Figma</div>
-          <div class="mg-tool-new-type">UI &amp; Prototyping</div>
-        </div>
-
-        <!-- Illustrator -->
-        <div class="mg-tool-new">
-          <div class="mg-tool-badge" style="background:linear-gradient(135deg,#1a1000,#3d2800);">
-            <svg width="26" height="26" viewBox="0 0 44 44" fill="none">
-              <path d="M12 32L20 12L24 24M24 24L28 12L36 32M24 24H20" stroke="#ff9a00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M10 28h4M30 28h4" stroke="#ff9a00" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="mg-tool-new-name">Illustrator</div>
-          <div class="mg-tool-new-type">Vector Assets</div>
-        </div>
-
-        <!-- Blender -->
-        <div class="mg-tool-new">
-          <div class="mg-tool-badge" style="background:linear-gradient(135deg,#00100a,#002810);">
-            <svg width="26" height="26" viewBox="0 0 44 44" fill="none">
-              <circle cx="22" cy="22" r="8" stroke="#e87d0d" stroke-width="2"/>
-              <circle cx="22" cy="22" r="3" fill="#e87d0d"/>
-              <path d="M22 14V10M30 22h4M22 30v4M14 22h-4" stroke="#e87d0d" stroke-width="2" stroke-linecap="round"/>
-              <path d="M14 30L22 22" stroke="#e87d0d" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="mg-tool-new-name">Blender</div>
-          <div class="mg-tool-new-type">3D Motion</div>
-        </div>
-
-        <!-- Audition -->
-        <div class="mg-tool-new">
-          <div class="mg-tool-badge" style="background:linear-gradient(135deg,#001a1a,#003333);">
-            <svg width="26" height="26" viewBox="0 0 44 44" fill="none">
-              <path d="M12 22c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10" stroke="#00e4bb" stroke-width="2" stroke-linecap="round"/>
-              <path d="M18 22a4 4 0 0 1 8 0" stroke="#00e4bb" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="22" cy="22" r="1.5" fill="#00e4bb"/>
-              <path d="M10 28v4M14 26v6M18 24v8M26 24v8M30 26v6M34 28v4" stroke="#00e4bb" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="mg-tool-new-name">Audition</div>
-          <div class="mg-tool-new-type">Sound Design</div>
-        </div>
-
+  <!-- ─── NUMBERS + TOOLS ─── -->
+  <section class="section dark reveal-on-scroll" style="padding-top:0">
+    <div class="container">
+      <div class="mx-nums">
+        <div class="mx-n"><b><em class="mx-c" data-t="263" data-s="+">0</em></b><span>Projects shipped</span></div>
+        <div class="mx-n"><b><em class="mx-c" data-t="3" data-s="×">0</em></b><span>More conversions</span></div>
+        <div class="mx-n"><b><em class="mx-c" data-t="5" data-s=".0">0</em></b><span>Client rating</span></div>
+      </div>
+      <div class="mx-tools">
+        <span class="mx-tool">After Effects</span><span class="mx-tool">Lottie</span><span class="mx-tool">Figma</span><span class="mx-tool">Illustrator</span><span class="mx-tool">Blender</span><span class="mx-tool">Audition</span>
       </div>
     </div>
   </section>
 
   <!-- ─── CTA ─── -->
-  <section class="section dark reveal-on-scroll" style="padding-top:0;">
+  <section class="section dark reveal-on-scroll" style="padding-top:0">
     <div class="container">
-      <div class="mg-cta">
-        <div class="mg-cta-ring"></div>
-        <div class="mg-cta-ring-2"></div>
-        <div class="mg-cta-inner">
-          <h2>Your product deserves<br>motion that <em>converts.</em></h2>
-          <p>Tell us what you're building. We'll tell you exactly where motion makes the biggest impact.</p>
-          <div class="mg-cta-btns">
+      <div class="mx-cta">
+        <div>
+          <h2>Let's make<br>it <em>move.</em></h2>
+          <div class="row">
             <a href="contact.html" class="btn primary">Start a Motion Project</a>
             <a href="works.html" class="btn ghost">Back to Works</a>
           </div>
-          <p class="mg-cta-price">Projects start at <strong>$149</strong> · Full product motion systems from <strong>$999</strong></p>
         </div>
       </div>
     </div>
   </section>
 
 </main>
-<script>
-(function(){
 
-  /* ── NODE CANVAS ── */
-  const canvas = document.getElementById('nodeCanvas');
-  if(canvas){
-    const ctx = canvas.getContext('2d');
-    let W, H, nodes;
-
-    function resize(){
-      W = canvas.width  = canvas.offsetWidth;
-      H = canvas.height = canvas.offsetHeight;
-    }
-
-    function makeNodes(n){
-      return Array.from({length:n}, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        r: 1.5 + Math.random() * 2
-      }));
-    }
-
-    function drawNodes(){
-      ctx.clearRect(0, 0, W, H);
-      nodes.forEach(n => {
-        n.x += n.vx; n.y += n.vy;
-        if(n.x < 0 || n.x > W) n.vx *= -1;
-        if(n.y < 0 || n.y > H) n.vy *= -1;
-      });
-      // draw edges
-      for(let i = 0; i < nodes.length; i++){
-        for(let j = i+1; j < nodes.length; j++){
-          const dx = nodes[i].x - nodes[j].x;
-          const dy = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx*dx + dy*dy);
-          if(dist < 120){
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(47,157,255,${(1 - dist/120) * 0.15})`;
-            ctx.lineWidth = 0.5;
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-      // draw nodes
-      nodes.forEach(n => {
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(47,157,255,0.5)';
-        ctx.fill();
-      });
-      requestAnimationFrame(drawNodes);
-    }
-
-    resize();
-    nodes = makeNodes(60);
-    drawNodes();
-    window.addEventListener('resize', () => { resize(); nodes = makeNodes(60); });
-  }
-
-  /* ── COUNT-UP for stats ── */
-  function animCount(el, target, suffix, decimals, duration){
-    let start = null;
-    function step(ts){
-      if(!start) start = ts;
-      const p = Math.min((ts - start) / duration, 1);
-      const ease = 1 - Math.pow(1 - p, 3);
-      const val = target * ease;
-      el.textContent = (decimals ? val.toFixed(decimals) : Math.round(val)) + suffix;
-      if(p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  /* Stats section */
-  const statsObs = new IntersectionObserver(entries => {
-    if(entries[0].isIntersecting){
-      document.querySelectorAll('.mg-count').forEach(el => {
-        const target = parseFloat(el.dataset.target);
-        const suffix = el.dataset.suffix || '';
-        const decimals = el.dataset.decimals ? parseInt(el.dataset.decimals) : 0;
-        animCount(el, target, suffix, decimals, 1800);
-      });
-      statsObs.disconnect();
-    }
-  }, {threshold: 0.4});
-
-  const statsEl = document.querySelector('.mg-stats');
-  if(statsEl) statsObs.observe(statsEl);
-
-  /* SaaS dashboard metrics */
-  const dashObs = new IntersectionObserver(entries => {
-    if(entries[0].isIntersecting){
-      document.querySelectorAll('[data-count]').forEach(el => {
-        const target  = parseFloat(el.dataset.count);
-        const prefix  = el.dataset.countPrefix || '';
-        const suffix  = el.dataset.countSuffix || '';
-        const dec     = el.dataset.countDecimals ? parseInt(el.dataset.countDecimals) : 0;
-        let start = null;
-        function step(ts){
-          if(!start) start = ts;
-          const p = Math.min((ts - start) / 1600, 1);
-          const ease = 1 - Math.pow(1 - p, 3);
-          const val = target * ease;
-          el.textContent = prefix + (dec ? val.toFixed(dec) : Math.round(val).toLocaleString()) + suffix;
-          if(p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      });
-      dashObs.disconnect();
-    }
-  }, {threshold: 0.3});
-
-  const dashEl = document.querySelector('.saas-metrics');
-  if(dashEl) dashObs.observe(dashEl);
-
-  /* ── Live activity ticker ── */
-  const activities = [
-    'New user signed up via Product Hunt',
-    'Enterprise plan upgrade — $499/mo',
-    'API integration connected',
-    'Report exported — Q2 2025',
-    'Feature flag enabled for beta group',
-    'New workspace created — Team Pro',
-    'Webhook triggered — Slack integration',
-    'Support ticket resolved #4821',
-  ];
-
-  const actItems = document.querySelectorAll('.saas-act-item');
-  const times = ['2s ago','14s ago','1m ago','3m ago'];
-
-  setInterval(() => {
-    if(!actItems.length) return;
-    const newActivity = activities[Math.floor(Math.random() * activities.length)];
-    actItems[actItems.length - 1].querySelector('.saas-act-text').textContent = newActivity;
-    actItems[actItems.length - 1].querySelector('.saas-act-time').textContent = 'just now';
-    // shift times
-    actItems.forEach((item, i) => {
-      if(i < actItems.length - 1){
-        item.querySelector('.saas-act-time').textContent = times[i + 1] || '5m ago';
-      }
-    });
-  }, 3000);
-
-})();
-</script>
-</main>
+<!-- fullscreen player for the loops -->
+<div class="mx-lb" id="mxLb" aria-modal="true" role="dialog"><button id="mxLbX" aria-label="Close">✕</button><video id="mxLbV" controls playsinline loop></video></div>
 
 <gv-footer></gv-footer>
+
+<script>
+(function(){
+  function $(i){return document.getElementById(i);}
+  function fmt(t){t=Math.max(0,t||0);var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
+  function pad(n,l){n=''+n;while(n.length<(l||2))n='0'+n;return n;}
+
+  /* hero + cta background videos */
+  /* hero background drifts with the mouse */
+  var bg=$('mxBg'), hero=document.querySelector('.mx-hero');
+  if(bg&&hero&&window.matchMedia('(pointer:fine)').matches){
+    hero.addEventListener('pointermove',function(e){
+      var r=hero.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      bg.style.transform='translate('+(x*-26)+'px,'+(y*-18)+'px)';
+    });
+    hero.addEventListener('pointerleave',function(){bg.style.transform='';});
+  }
+
+  /* ticker */
+  var tw=['UI animation','Explainers','Product demos','Launch films','Onboarding','Ad motion'], th='';
+  for(var q=0;q<4;q++) tw.forEach(function(w){th+='<span>'+w+'</span>';});
+  $('mxTick').innerHTML=th;
+
+  /* hero timecode */
+  var tc=$('mxTc'), t0=performance.now(), heroOn=true;
+  new IntersectionObserver(function(e){heroOn=e[0].isIntersecting;},{threshold:0}).observe(document.querySelector('.mx-hero'));
+  (function loop(){
+    if(heroOn){ var ms=performance.now()-t0, f=Math.floor(ms/1000*30)%30, s=Math.floor(ms/1000)%60, m=Math.floor(ms/60000)%60, h=Math.floor(ms/3600000);
+      tc.textContent=pad(h)+':'+pad(m)+':'+pad(s)+':'+pad(f); }
+    requestAnimationFrame(loop);
+  })();
+
+  /* ── player ── */
+  var main=$('mxMain'), scrub=$('mxScrub'), cur=0, pl=$('mxPl'), items=[].slice.call(pl.querySelectorAll('.mx-pi'));
+  items.forEach(function(b,i){
+    var tv=b.querySelector('video'), hov=false;
+    tv.addEventListener('loadedmetadata',function(){ if(!hov&&tv.paused) tv.currentTime=Math.min(.8,tv.duration/2||0); });
+    b.addEventListener('mouseenter',function(){ hov=true; if(i!==cur){var p=tv.play(); if(p&&p.catch)p.catch(function(){});} });
+    b.addEventListener('mouseleave',function(){ hov=false; if(i!==cur){tv.pause(); tv.currentTime=Math.min(.8,tv.duration/2||0);} });
+    b.addEventListener('click',function(){ setMain(i); });
+  });
+  function setMain(i){
+    cur=i; var b=items[i], src=b.querySelector('video').getAttribute('src');
+    main.src=src; var p=main.play(); if(p&&p.catch)p.catch(function(){});
+    $('mxName').textContent=b.dataset.title; $('mxTag').textContent=b.dataset.tag; $('mxMeta').textContent='0'+(i+1)+' / 0'+items.length;
+    items.forEach(function(c,k){c.classList.toggle('on',k===i);});
+  }
+  function icons(){
+    $('mxPlayIc').setAttribute('d',main.paused?'M8 5v14l11-7z':'M6 4h4v16H6zM14 4h4v16h-4z');
+    $('mxMuteIc').setAttribute('d',main.muted?'M3 9v6h4l5 4V5L7 9H3zm13 .6L18.4 12 16 14.4l1.4 1.4L19.8 13.4 22.2 15.8l1.4-1.4L21.2 12l2.4-2.4-1.4-1.4-2.4 2.4-2.4-2.4z':'M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4v8a4.5 4.5 0 002.5-4z');
+  }
+  main.addEventListener('timeupdate',function(){
+    var d=main.duration||0, p=d?main.currentTime/d:0;
+    scrub.value=p*1000; scrub.style.setProperty('--p',(p*100)+'%');
+    $('mxTime').textContent=fmt(main.currentTime)+' / '+fmt(d);
+  });
+  ['play','pause','volumechange'].forEach(function(ev){main.addEventListener(ev,icons);});
+  scrub.addEventListener('input',function(){ if(main.duration) main.currentTime=main.duration*scrub.value/1000; });
+  function toggle(){ if(main.paused){var p=main.play(); if(p&&p.catch)p.catch(function(){});} else main.pause(); }
+  $('mxPlay').addEventListener('click',toggle); main.addEventListener('click',toggle);
+  $('mxMute').addEventListener('click',function(){ main.muted=!main.muted; });
+  $('mxFs').addEventListener('click',function(){ var s=$('mxStage'); (s.requestFullscreen||s.webkitRequestFullscreen||function(){}).call(s); });
+  /* only play while on screen */
+  new IntersectionObserver(function(e){
+    if(e[0].isIntersecting){ if(main.paused && !main.dataset.user){var p=main.play(); if(p&&p.catch)p.catch(function(){});} }
+    else main.pause();
+  },{threshold:.3}).observe($('mxStage'));
+  main.addEventListener('pause',function(){});
+  setMain(0); icons();
+
+    /* ── loops strip + lightbox (skipped safely if the Loops section is removed) ── */
+  var strip=$('mxStrip'), lb=$('mxLb'), lbv=$('mxLbV');
+  if(strip && lb && lbv){
+    [].forEach.call(strip.querySelectorAll('.mx-tile'),function(f){
+      var v=f.querySelector('video');
+      v.addEventListener('loadedmetadata',function(){ if(v.videoWidth) f.style.aspectRatio=v.videoWidth+'/'+v.videoHeight; });
+      f.addEventListener('click',function(){ lbv.src=v.dataset.src; lbv.muted=false; lb.classList.add('on'); var p=lbv.play(); if(p&&p.catch)p.catch(function(){}); });
+    });
+    var tio=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var v=e.target.querySelector('video');
+        if(e.isIntersecting){ if(!v.src) v.src=v.dataset.src; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+        else v.pause();
+      });
+    },{threshold:.25});
+    [].forEach.call(strip.children,function(t){tio.observe(t);});
+    function closeLb(){ lb.classList.remove('on'); lbv.pause(); lbv.removeAttribute('src'); lbv.load(); }
+    $('mxLbX').addEventListener('click',closeLb);
+    lb.addEventListener('click',function(e){ if(e.target===lb) closeLb(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLb(); });
+  }
+
+  /* ── layers: playhead ── */
+  var tl=$('mxTl'), ph=$('mxPh'), pht=$('mxPhT'), hold=false, auto=0;
+  function place(frac){
+    var tr=tl.querySelector('.mx-track').getBoundingClientRect(), tr0=tl.getBoundingClientRect();
+    var x=tr.left-tr0.left+frac*tr.width; ph.style.left=x+'px';
+    pht.textContent=fmt(frac*10)+'.'+pad(Math.floor((frac*10%1)*30));
+  }
+  tl.addEventListener('pointermove',function(e){
+    var tr=tl.querySelector('.mx-track').getBoundingClientRect();
+    hold=true; place(Math.min(1,Math.max(0,(e.clientX-tr.left)/tr.width)));
+  });
+  tl.addEventListener('pointerleave',function(){hold=false;});
+  var tlOn=false;
+  (function sweep(t){ if(tlOn&&!hold) place(((t/9000)%1)); requestAnimationFrame(sweep); })(0);
+  new IntersectionObserver(function(e){ tlOn=e[0].isIntersecting; if(tlOn) tl.classList.add('on'); },{threshold:.25}).observe(tl);
+
+  /* ── easing lab ── */
+  var CV=[
+    {n:'Linear',      b:[0,0,1,1],        d:'robotic'},
+    {n:'Ease out',    b:[.16,1,.3,1],     d:'smooth, premium'},
+    {n:'Overshoot',   b:[.34,1.56,.64,1], d:'playful pop'},
+    {n:'Anticipate',  b:[.68,-.6,.32,1.6],d:'wind-up, then go'}
+  ], ci=1, ball=$('mxBall'), run=$('mxRun'), anim=null;
+  var box=$('mxCurves');
+  CV.forEach(function(c,i){
+    var b=document.createElement('button'); b.type='button'; b.className='mx-cv'+(i===ci?' on':'');
+    var y=function(v){return 80-v*60;};
+    b.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M5,'+y(0)+' C'+(5+c.b[0]*90)+','+y(c.b[1])+' '+(5+c.b[2]*90)+','+y(c.b[3])+' 95,'+y(1)+'"/></svg><b>'+c.n+'</b><small>'+c.d+'</small>';
+    b.addEventListener('click',function(){ ci=i; [].forEach.call(box.children,function(x,k){x.classList.toggle('on',k===i);}); play(); });
+    box.appendChild(b);
+  });
+  function play(){
+    if(anim) anim.cancel();
+    var w=run.clientWidth*.84, c=CV[ci].b;
+    $('mxRunT').textContent='cubic-bezier('+c.join(', ')+')';
+    if(!ball.animate) return;
+    anim=ball.animate([{transform:'translateX(0) rotate(0)'},{transform:'translateX('+w+'px) rotate(180deg)'}],
+      {duration:1300,easing:'cubic-bezier('+c.join(',')+')',iterations:Infinity,direction:'alternate',delay:0,endDelay:500});
+  }
+  new IntersectionObserver(function(e){ if(e[0].isIntersecting) play(); else if(anim) anim.cancel(); },{threshold:.3}).observe(run);
+  window.addEventListener('resize',function(){ if(anim) play(); });
+
+  /* ── count up ── */
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return; cio.unobserve(e.target);
+      var el=e.target, T=+el.dataset.t, S=el.dataset.s, st=null;
+      (function step(ts){ st=st||ts; var p=Math.min((ts-st)/1500,1), v=T*(1-Math.pow(1-p,3));
+        el.textContent=(S==='.0'?v.toFixed(p<1?1:1):Math.round(v))+(S==='.0'?'':S); if(p<1) requestAnimationFrame(step); })(performance.now());
+    });
+  },{threshold:.5});
+  [].forEach.call(document.querySelectorAll('.mx-c'),function(c){cio.observe(c);});
+})();
+
+
+(function(){
+  var pl=document.getElementById('mxPl'); if(!pl) return;
+  var w=document.createElement('div'); w.className='mx-plw';
+  pl.parentNode.insertBefore(w,pl); w.appendChild(pl);
+  w.insertAdjacentHTML('beforeend','<div class="mx-fade t"></div><div class="mx-fade b"></div><button class="mx-more" type="button" aria-label="Show more videos"></button>');
+  var btn=w.querySelector('.mx-more');
+  function horiz(){ return getComputedStyle(pl).flexDirection==='row'; }
+  function update(){
+    var h=horiz(), pos=h?pl.scrollLeft:pl.scrollTop, size=h?pl.clientWidth:pl.clientHeight, total=h?pl.scrollWidth:pl.scrollHeight;
+    var hasB=pos+size<total-4, hasT=pos>4, hidden=0;
+    [].forEach.call(pl.children,function(c){ var end=(h?c.offsetLeft+c.offsetWidth:c.offsetTop+c.offsetHeight)-(h?pl.offsetLeft:pl.offsetTop); if(end-pos>size+2) hidden++; });
+    w.classList.toggle('has-b',hasB); w.classList.toggle('has-t',hasT);
+    btn.textContent=(hidden||'')+' more '+(h?'→':'↓');
+  }
+  btn.addEventListener('click',function(){
+    var h=horiz(), step=(h?pl.children[0].offsetWidth:pl.children[0].offsetHeight)*1.6;
+    pl.scrollBy(h?{left:step,behavior:'smooth'}:{top:step,behavior:'smooth'});
+  });
+  pl.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  if(window.ResizeObserver) new ResizeObserver(update).observe(w);
+  [200,800,2000].forEach(function(t){setTimeout(update,t);}); update();
+})();
+</script>
 
 <script src="assets/js/components.js"></script>
 <script src="assets/js/script.js" defer></script>
