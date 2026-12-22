@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <title>Graphy Vector Studio | About Us</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  
+  <meta name="description" content="Graphy Vector Studio is a hand-picked creative collective: vector, 3D, motion, brand and print specialists with one point of contact." />
   <link rel="stylesheet" href="assets/css/styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="./assets/Favicon/favicon-small.svg">
@@ -15,1120 +15,261 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/Favicon/apple-touch-icon.png">
   <meta name="theme-color" content="#000000">
   <style>
-    /* ═══════════════════════════════════════════
-       ABOUT PAGE — EDITORIAL LUXURY GLOW-UP
-       Palette: site tokens (black / white / #2f9dff)
-       Accent display font: Playfair Display (headlines)
-       Body: Inter (site standard)
-    ═══════════════════════════════════════════ */
+    /* ═══ ABOUT: editorial + orbit ═══ */
+    .ab2{--a:#2f9dff;--ink:#f5f5f5;--mut:rgba(255,255,255,.55);--ln:#262626}
+    .ab2 .serif{font-family:'Playfair Display',Georgia,serif}
+    .ab2 em{font-style:italic;color:var(--a)}
+    .ab2-ey{font-size:.7rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--a);margin:0 0 1.2rem;display:flex;align-items:center;gap:.7rem}
+    .ab2-ey::before{content:"";width:28px;height:1px;background:var(--a)}
+    .ab2-wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,1.5rem)}
 
-    /* ── NOISE GRAIN OVERLAY ── */
-    body::after {
-      content: '';
-      position: fixed; inset: 0;
-      pointer-events: none; z-index: 8000;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      background-size: 160px;
-      opacity: 0.028;
-      mix-blend-mode: overlay;
-    }
+    /* ── HERO ── */
+    .ab2-hero{position:relative;overflow:hidden;background:#000;color:var(--ink);padding:7.5rem 0 4rem;min-height:100vh;display:flex;align-items:center}
+    .ab2-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 78% 45%,rgba(47,157,255,.16),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/100% 64px;-webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%);pointer-events:none}
+    .ab2-hero .ab2-wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3rem;align-items:center}
+    .ab2-h1{margin:0 0 1.6rem;font-size:clamp(2.7rem,5.6vw,5.6rem);font-weight:900;line-height:1;letter-spacing:-.03em}
+    .ab2-h1 span{display:block}
+    .ab2-h1 .dim{color:rgba(255,255,255,.2);font-style:italic;font-weight:700}
+    .ab2-lead{max-width:30rem;margin:0 0 2rem;color:var(--mut);font-size:1.05rem;line-height:1.7}
+    .ab2-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:3rem}
+    .ab2-kpis{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:2.4rem;padding-top:1.8rem;border-top:1px solid var(--ln)}
+    .ab2-kpi b{display:block;font-size:2rem;font-weight:900;letter-spacing:-.04em;line-height:1}
+    .ab2-kpi b i{font-style:normal;color:var(--a)}
+    .ab2-kpi small{display:block;margin-top:.4rem;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:#777;font-weight:700}
 
-    /* ── DISPLAY FONT HELPER ── */
-    .display { font-family: 'Playfair Display', Georgia, serif !important; }
+    /* orbit */
+    .ab2-orbit{--R:min(19vw,235px);position:relative;width:calc(var(--R)*2 + 120px);aspect-ratio:1;justify-self:center;display:grid;place-items:center}
+    .ab2-ring{position:absolute;border-radius:50%;border:1px dashed rgba(47,157,255,.25)}
+    .ab2-ring.r1{width:calc(var(--R)*2);height:calc(var(--R)*2)}
+    .ab2-ring.r2{width:calc(var(--R)*1.2);height:calc(var(--R)*1.2);border-style:solid;border-color:rgba(255,255,255,.07)}
+    .ab2-spin{position:absolute;inset:0;animation:ab2Spin 48s linear infinite}
+    .ab2-orbit:hover .ab2-spin,.ab2-orbit:hover .ab2-chip{animation-play-state:paused}
+    .ab2-node{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--ang)) translateY(calc(var(--R)*-1))}
+    .ab2-chip{position:absolute;left:0;top:0;translate:-50% -50%;white-space:nowrap;display:flex;align-items:center;gap:.5rem;padding:.55rem .95rem;border-radius:999px;background:#0d0d0d;border:1px solid #333;font-size:.78rem;font-weight:700;color:#fff;animation:ab2Un 48s linear infinite;transition:border-color .25s,background .25s}
+    .ab2-chip i{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a)}
+    .ab2-chip:hover{border-color:var(--a);background:#0a1a2a}
+    @keyframes ab2Spin{to{transform:rotate(360deg)}}
+    @keyframes ab2Un{from{transform:rotate(calc(var(--ang)*-1))}to{transform:rotate(calc(var(--ang)*-1 - 360deg))}}
+    .ab2-core{position:relative;z-index:2;width:calc(var(--R)*.78);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0b1c2e,#050505 70%);border:1px solid rgba(47,157,255,.4);display:grid;place-items:center;box-shadow:0 0 60px rgba(47,157,255,.25),inset 0 0 30px rgba(47,157,255,.12);text-align:center}
+    .ab2-curve{stroke-dasharray:1;stroke-dashoffset:1;animation:ab2Draw 5s ease-in-out infinite}
+    @keyframes ab2Draw{0%{stroke-dashoffset:1}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+    .ab2-logo{width:62%;height:auto;max-height:50%;object-fit:contain;margin-top:-8%;/* if your logo is dark, add: filter:brightness(0) invert(1); */filter:drop-shadow(0 0 14px rgba(47,157,255,.6))}
+    .ab2-core span{position:absolute;bottom:14%;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:#8aa;font-weight:800}
+    .ab2-pulse{position:absolute;width:calc(var(--R)*.78);aspect-ratio:1;border-radius:50%;border:1px solid var(--a);animation:ab2P 3.4s ease-out infinite}
+    .ab2-pulse.p2{animation-delay:1.7s}
+    @keyframes ab2P{from{transform:scale(1);opacity:.6}to{transform:scale(2.3);opacity:0}}
 
-    /* ══════════════════════════
-       HERO — SPLIT EDITORIAL
-    ══════════════════════════ */
-    .ab-hero {
-      min-height: 100vh;
-      background: var(--bg-dark);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      position: relative;
-      overflow: hidden;
-    }
+    /* marquee */
+    .ab2-mq{background:var(--a);overflow:hidden;height:40px;display:flex;align-items:center}
+    .ab2-mq div{display:flex;white-space:nowrap;animation:ab2M 28s linear infinite}
+    .ab2-mq span{font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#fff;padding:0 2.2rem}
+    .ab2-mq span::after{content:"✦";margin-left:2.2rem;opacity:.5}
+    @keyframes ab2M{to{transform:translateX(-50%)}}
 
-    /* Left — copy */
-    .ab-hero__left {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 8rem max(4vw, 2rem) 6rem max(6vw, 2rem);
-      position: relative;
-      z-index: 2;
-      border-right: 1px solid var(--border-dark);
-    }
+    /* ── SECTIONS ── */
+    .ab2-sec{padding:6.5rem 0}
+    .ab2-sec.dk{background:#050505;color:var(--ink)}
+    .ab2-sec.lt{background:#f5f5f5;color:#111}
+    .ab2-h2{margin:0 0 3rem;font-size:clamp(2.2rem,5vw,4rem);font-weight:900;line-height:1.05;letter-spacing:-.02em}
 
-    /* Right — visual */
-    .ab-hero__right {
-      position: relative;
-      overflow: hidden;
-    }
-    .ab-hero__right-bg {
-      position: absolute; inset: 0;
-      background: #060606;
-      display: flex; align-items: center; justify-content: center;
-    }
+    /* difference: big rows */
+    .ab2-diff{border-top:1px solid #d9d9d9}
+    .ab2-row{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.1fr);gap:2rem;align-items:baseline;padding:2.2rem 0;border-bottom:1px solid #d9d9d9;transition:padding .3s,background .3s}
+    .ab2-row:hover{padding-left:1rem}
+    .ab2-row .n{font-size:.8rem;font-weight:800;letter-spacing:.18em;color:var(--a)}
+    .ab2-row h3{margin:0;font-size:clamp(1.4rem,2.6vw,2.1rem);font-weight:900;letter-spacing:-.03em}
+    .ab2-row p{margin:0;color:#666;line-height:1.7;font-size:.98rem}
 
-    /* Large rotating ring */
-    .ab-ring {
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid;
-      border-color: rgba(47,157,255,0.18);
-      animation: ringRotate 20s linear infinite;
-    }
-    .ab-ring-1 { width: 70vmin; height: 70vmin; animation-duration: 28s; }
-    .ab-ring-2 { width: 52vmin; height: 52vmin; animation-direction: reverse; animation-duration: 20s; border-color: rgba(47,157,255,0.10); }
-    .ab-ring-3 { width: 34vmin; height: 34vmin; animation-duration: 14s; border-color: rgba(255,255,255,0.07); }
-    @keyframes ringRotate {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
+    /* team */
+    .ab2-team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem}
+    .ab2-card{border:1px solid var(--ln);border-radius:20px;overflow:hidden;background:#0d0d0d;transition:transform .3s,border-color .3s}
+    .ab2-card:hover{transform:translateY(-6px);border-color:var(--a)}
+    .ab2-ph{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#101a26,#0a0a0a);display:grid;place-items:center;overflow:hidden}
+    .ab2-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .4s,transform .6s}
+    .ab2-card:hover .ab2-ph img{filter:none;transform:scale(1.04)}
+    .ab2-ph b{font-size:clamp(3rem,6vw,5rem);font-weight:900;color:rgba(47,157,255,.18);letter-spacing:-.05em}
+    .ab2-meta{padding:1.1rem 1.3rem;border-top:1px solid var(--ln)}
+    .ab2-meta strong{display:block;font-size:1rem;font-weight:800}
+    .ab2-meta small{display:block;margin-top:.25rem;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);font-weight:700}
 
-    /* Dot at the "3 o'clock" position of ring 1 */
-    .ab-ring-1::after {
-      content: '';
-      position: absolute;
-      top: 50%; right: 0;
-      transform: translate(50%, -50%);
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent), 0 0 24px var(--accent-soft);
-    }
+    /* process: horizontal */
+    .ab2-proc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
+    .ab2-proc::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:#d0d0d0}
+    .ab2-proc i{position:absolute;left:0;top:7px;height:1px;width:0;background:var(--a);transition:width 1.6s cubic-bezier(.16,1,.3,1)}
+    .ab2-proc.go i{width:100%}
+    .ab2-st{position:relative;padding:2rem 1.1rem 0 0}
+    .ab2-st::before{content:"";position:absolute;left:0;top:0;width:15px;height:15px;border-radius:50%;background:#f5f5f5;border:2px solid #bbb;transition:.4s}
+    .ab2-proc.go .ab2-st::before{border-color:var(--a);background:var(--a);box-shadow:0 0 0 5px rgba(47,157,255,.18)}
+    .ab2-st small{font-size:.66rem;font-weight:800;letter-spacing:.18em;color:var(--a)}
+    .ab2-st h4{margin:.4rem 0 .5rem;font-size:1.05rem;font-weight:900;letter-spacing:-.02em}
+    .ab2-st p{margin:0;font-size:.8rem;line-height:1.6;color:#666}
 
-    /* Glow blob */
-    .ab-glow {
-      position: absolute;
-      width: 380px; height: 380px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(47,157,255,0.14) 0%, transparent 70%);
-      filter: blur(60px);
-      animation: glowPulse 6s ease-in-out infinite;
-    }
-    @keyframes glowPulse {
-      0%,100% { transform: scale(1); opacity: 0.7; }
-      50%      { transform: scale(1.1); opacity: 1; }
-    }
+    /* CTA */
+    .ab2-end{background:#000;color:#fff;text-align:center;padding:7rem 0;position:relative;overflow:hidden}
+    .ab2-end::before{content:"";position:absolute;left:50%;top:50%;width:700px;height:700px;translate:-50% -50%;background:radial-gradient(circle,rgba(47,157,255,.18),transparent 65%)}
+    .ab2-end .ab2-wrap{position:relative}
+    .ab2-end h2{margin:0 0 1.2rem;font-size:clamp(2.6rem,7vw,5.6rem);font-weight:900;line-height:1;letter-spacing:-.03em}
+    .ab2-end p.q{max-width:34rem;margin:0 auto 2.2rem;color:var(--mut);font-style:italic;line-height:1.7}
+    .ab2-end cite{display:block;margin:-1.4rem 0 2.4rem;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#777;font-style:normal;font-weight:700}
 
-    /* Vertical text label on right panel */
-    .ab-hero__vtxt {
-      position: absolute;
-      right: 1.6rem; top: 50%;
-      transform: translateY(-50%) rotate(90deg);
-      transform-origin: center center;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--muted-dark);
-      white-space: nowrap;
-    }
+    /* reveal (own, never blurry) */
+    .sr{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+    .sr.in{opacity:1;transform:none}
 
-    /* Hero copy styles */
-    .ab-eyebrow {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.8rem;
-      display: flex; align-items: center; gap: 0.7rem;
-    }
-    .ab-eyebrow::before {
-      content: '';
-      display: inline-block;
-      width: 30px; height: 1px;
-      background: var(--accent);
-    }
-
-    .ab-h1 {
-      font-size: clamp(2.8rem, 6vw, 5.5rem);
-      font-weight: 900;
-      line-height: 1.0;
-      letter-spacing: -0.025em;
-      color: var(--text-light);
-      margin: 0 0 0.4rem;
-    }
-    .ab-h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .ab-h1-sub {
-      font-size: clamp(2.2rem, 4.5vw, 4rem);
-      font-weight: 700;
-      font-style: italic;
-      color: rgba(245,245,245,0.18);
-      line-height: 1;
-      margin: 0 0 2.2rem;
-    }
-
-    .ab-hero__desc {
-      font-size: 1rem;
-      color: var(--muted-light);
-      line-height: 1.75;
-      max-width: 420px;
-      margin-bottom: 3rem;
-    }
-
-    /* Inline stats row */
-    .ab-hero__kpis {
-      display: flex; gap: 2rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border-dark);
-    }
-    .ab-kpi__val {
-      font-size: 1.9rem;
-      font-weight: 900;
-      color: var(--text-light);
-      line-height: 1;
-    }
-    .ab-kpi__val em { font-style: normal; color: var(--accent); }
-    .ab-kpi__lbl {
-      font-size: 0.66rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted-dark);
-      margin-top: 0.25rem;
-    }
-
-    /* ══════════════════════════
-       MARQUEE STRIP
-    ══════════════════════════ */
-    .ab-marquee-strip {
-      background: var(--accent);
-      overflow: hidden;
-      height: 38px;
-      display: flex; align-items: center;
-    }
-    .ab-marquee__track {
-      display: flex;
-      white-space: nowrap;
-      animation: mScroll 25s linear infinite;
-    }
-    .ab-marquee__item {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #fff;
-      padding: 0 2.5rem;
-    }
-    .ab-marquee__item span { opacity: 0.45; }
-    @keyframes mScroll {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
-    }
-
-    /* ══════════════════════════
-       STRATEGY — BENTO BLOCKS
-    ══════════════════════════ */
-    .ab-strategy {
-      background: var(--bg-dark);
-      padding: 6rem max(5vw, 1.5rem);
-    }
-
-    .ab-section-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.8rem;
-      display: flex; align-items: center; gap: 0.6rem;
-    }
-    .ab-section-label::before { content:''; width:20px; height:1px; background:var(--accent); }
-
-    .ab-section-title {
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 900;
-      color: var(--text-light);
-      line-height: 1.08;
-      margin: 0 0 3.5rem;
-    }
-
-    /* Bento grid */
-    .bento {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      grid-template-rows: auto auto;
-      gap: 1.2rem;
-    }
-
-    .bento-cell {
-      background: var(--card-dark);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius);
-      padding: 2.2rem;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.3s ease, transform 0.25s ease;
-    }
-    .bento-cell:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
-    }
-
-    /* Hover glow */
-    .bento-cell::before {
-      content: '';
-      position: absolute;
-      top: -80px; right: -80px;
-      width: 200px; height: 200px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
-      opacity: 0;
-      transition: opacity 0.4s;
-      pointer-events: none;
-    }
-    .bento-cell:hover::before { opacity: 1; }
-
-    .bento-cell.wide { grid-column: span 2; }
-    .bento-cell.tall { grid-row: span 2; }
-
-    .bento-cell__num {
-      font-size: 3.5rem;
-      font-weight: 900;
-      color: rgba(47,157,255,0.1);
-      line-height: 1;
-      margin-bottom: 1rem;
-      position: relative; z-index: 1;
-    }
-    .bento-cell__title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--text-light);
-      margin-bottom: 0.6rem;
-      position: relative; z-index: 1;
-    }
-    .bento-cell__desc {
-      font-size: 0.82rem;
-      color: var(--muted-dark);
-      line-height: 1.7;
-      position: relative; z-index: 1;
-    }
-
-    /* Image placeholder as before but styled */
-    .bento-img {
-      width: 100%; 
-      aspect-ratio: 4/3;
-      border-radius: calc(var(--radius) - 6px);
-      background: linear-gradient(135deg, #0d0d0d 0%, #111 100%);
-      border: 1px dashed var(--border-dark);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--muted-dark);
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 1.4rem;
-    }
-
-    /* Animated line decoration on wide cell */
-    .bento-cell.wide .bento-anim-line {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent) 40%, transparent);
-      animation: lineShift 4s ease-in-out infinite;
-    }
-    @keyframes lineShift {
-      0%,100% { opacity: 0.4; transform: scaleX(0.6) translateX(-10%); }
-      50%      { opacity: 1; transform: scaleX(1) translateX(0); }
-    }
-
-    /* ══════════════════════════
-       VALUES ROW
-    ══════════════════════════ */
-    .ab-values {
-      background: #040404;
-      border-top: 1px solid var(--border-dark);
-      border-bottom: 1px solid var(--border-dark);
-      padding: 4rem max(5vw, 1.5rem);
-    }
-    .values-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-    }
-    .value-item {
-      padding: 2rem;
-      border-right: 1px solid var(--border-dark);
-      position: relative;
-      transition: background 0.25s;
-    }
-    .value-item:last-child { border-right: none; }
-    .value-item:hover { background: rgba(47,157,255,0.03); }
-
-    .value-item__icon {
-      width: 40px; height: 40px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem;
-      margin-bottom: 1.2rem;
-    }
-    .value-item__title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--text-light);
-      margin-bottom: 0.45rem;
-    }
-    .value-item__desc {
-      font-size: 0.76rem;
-      color: var(--muted-dark);
-      line-height: 1.65;
-    }
-
-    /* ══════════════════════════
-       TEAM — EDITORIAL GRID
-    ══════════════════════════ */
-    .ab-team {
-      background: var(--bg-dark);
-      padding: 6rem max(5vw, 1.5rem);
-    }
-
-    .team-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 3.5rem;
-      gap: 2rem;
-    }
-    .team-header__copy { max-width: 480px; }
-    .team-header__quote {
-      font-size: 0.82rem;
-      color: var(--muted-dark);
-      font-style: italic;
-      max-width: 240px;
-      line-height: 1.7;
-      text-align: right;
-      border-right: 2px solid var(--accent);
-      padding-right: 1rem;
-    }
-
-    /* Team grid — 2x2 (4 members) */
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.2rem;
-    }
-
-    .team-card {
-      background: var(--card-dark);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: border-color 0.3s, transform 0.25s;
-      position: relative;
-    }
-    .team-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-5px);
-    }
-
-    /* Avatar area */
-    .team-card__avatar {
-      aspect-ratio: 1/1;
-      background: linear-gradient(145deg, #0d0d0d, #151515);
-      display: flex; align-items: center; justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Geometric placeholder inside avatar */
-    .avatar-geo {
-      width: 70px; height: 70px;
-      border-radius: 50%;
-      border: 2px solid var(--border-dark);
-      position: relative;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .avatar-geo::before {
-      content: '';
-      position: absolute;
-      width: 90px; height: 90px;
-      border-radius: 50%;
-      border: 1px solid rgba(47,157,255,0.15);
-    }
-    .avatar-geo::after {
-      content: '';
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      border: 1px solid rgba(47,157,255,0.3);
-    }
-
-    /* Hover shimmer */
-    .team-card__avatar::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, transparent 60%, rgba(47,157,255,0.06) 100%);
-      opacity: 0;
-      transition: opacity 0.4s;
-    }
-    .team-card:hover .team-card__avatar::after { opacity: 1; }
-
-    /* Card meta bottom */
-    .team-card__meta {
-      padding: 1.4rem 1.6rem;
-      border-top: 1px solid var(--border-dark);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .team-card__name {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text-light);
-    }
-    .team-card__role {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted-dark);
-      margin-top: 0.2rem;
-    }
-    .team-card__badge {
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      border: 1px solid rgba(47,157,255,0.2);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.7rem;
-      color: var(--accent);
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    /* V logo centred in orbit */
-    .ab-v-logo {
-      position: absolute;
-      z-index: 3;
-      width: 34vmin;   /* matches innermost ring diameter */
-      height: 34vmin;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      /* counter-rotate so logo stays upright while rings spin */
-    }
-    .ab-v-logo svg {
-      width: 55%;
-      height: 55%;
-      filter: drop-shadow(0 0 16px rgba(47,157,255,0.5))
-              drop-shadow(0 0 40px rgba(47,157,255,0.2));
-    }
-
-    /* ══════════════════════════
-       PROCESS TIMELINE — FIXED
-    ══════════════════════════ */
-    .ab-process {
-      background: #040404;
-      border-top: 1px solid var(--border-dark);
-      padding: 6rem max(5vw, 1.5rem);
-    }
-    .process-steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      margin-top: 3.5rem;
-    }
-    .process-step {
-      padding: 2rem 2rem 2.5rem;
-      border-right: 1px solid var(--border-dark);
-      border-bottom: 1px solid var(--border-dark);
-      position: relative;
-    }
-    /* Remove bottom border from last row */
-    .process-step:nth-child(4),
-    .process-step:nth-child(5),
-    .process-step:nth-child(6) { border-bottom: none; }
-    /* Remove right border from last column */
-    .process-step:nth-child(3n) { border-right: none; }
-
-    /* Dot — sits in top-left corner of padding, never overlaps text */
-    .process-step__dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--border-dark);
-      border: 2px solid var(--border-dark);
-      margin-bottom: 1.4rem;
-      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
-      display: block;
-    }
-    .process-step:first-child .process-step__dot,
-    .process-step:hover .process-step__dot {
-      background: var(--accent);
-      border-color: var(--accent);
-      box-shadow: 0 0 10px var(--accent-soft);
-    }
-
-    .process-step__num {
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      display: block;
-    }
-    .process-step__title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-light);
-      margin-bottom: 0.6rem;
-    }
-    .process-step__desc {
-      font-size: 0.8rem;
-      color: var(--muted-dark);
-      line-height: 1.7;
-    }
-
-    /* ══════════════════════════
-       CTA / FORM
-    ══════════════════════════ */
-    .ab-cta {
-      background: var(--bg-dark);
-      padding: 6rem max(5vw, 1.5rem);
-      border-top: 1px solid var(--border-dark);
-    }
-
-    .ab-cta__inner {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 5rem;
-      align-items: start;
-    }
-
-    .ab-cta__copy h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 900;
-      color: var(--text-light);
-      line-height: 1.1;
-      margin-bottom: 1rem;
-    }
-    .ab-cta__copy h2 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-    .ab-cta__copy p {
-      color: var(--muted-light);
-      font-size: 0.9rem;
-      line-height: 1.75;
-      margin-bottom: 2rem;
-    }
-
-    /* Testimonial-style quote */
-    .ab-pullquote {
-      border-left: 2px solid var(--accent);
-      padding-left: 1.2rem;
-      margin-top: 2rem;
-    }
-    .ab-pullquote p {
-      font-style: italic;
-      color: var(--muted-light);
-      font-size: 0.88rem;
-      line-height: 1.7;
-      margin-bottom: 0.4rem;
-    }
-    .ab-pullquote cite {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted-dark);
-      font-style: normal;
-    }
-
-    /* Styled form */
-    .ab-form {
-      background: var(--card-dark);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius-lg);
-      padding: 2.5rem;
-    }
-    .ab-form .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-    .ab-form .form-row.single { grid-template-columns: 1fr; }
-
-    .ab-form input,
-    .ab-form select,
-    .ab-form textarea {
-      width: 100%;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border-dark);
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-      color: var(--text-light);
-      font-size: 0.84rem;
-      font-family: var(--site-font);
-      transition: border-color 0.2s, background 0.2s;
-      outline: none;
-    }
-    .ab-form input::placeholder,
-    .ab-form textarea::placeholder { color: var(--muted-dark); }
-    .ab-form input:focus,
-    .ab-form select:focus,
-    .ab-form textarea:focus {
-      border-color: var(--accent);
-      background: rgba(47,157,255,0.04);
-    }
-    .ab-form select option { background: #111; }
-    .ab-form textarea { resize: vertical; min-height: 110px; }
-
-    .ab-form .privacy-note {
-      font-size: 0.72rem;
-      color: var(--muted-dark);
-      text-align: center;
-      margin-top: 1rem;
-      line-height: 1.6;
-    }
-
-    /* ══════════════════════════
-       SCROLL REVEAL
-    ══════════════════════════ */
-    .sr {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .sr.in { opacity: 1; transform: none; }
-
-    /* ══════════════════════════
-       RESPONSIVE
-    ══════════════════════════ */
-    @media (max-width: 960px) {
-      .ab-hero { grid-template-columns: 1fr; min-height: auto; }
-      .ab-hero__right { display: none; }
-      .ab-hero__left { border-right: none; padding: 6rem 1.5rem 5rem; }
-      .bento { grid-template-columns: 1fr 1fr; }
-      .bento-cell.wide { grid-column: span 2; }
-      .bento-cell.tall { grid-row: auto; }
-      .values-row { grid-template-columns: 1fr 1fr; }
-      .value-item:nth-child(2) { border-right: none; }
-      .value-item:nth-child(3) { border-right: 1px solid var(--border-dark); border-top: 1px solid var(--border-dark); }
-      .value-item:nth-child(4) { border-right: none; border-top: 1px solid var(--border-dark); }
-      .team-grid { grid-template-columns: 1fr 1fr; /* 4 members → 2×2 naturally */ }
-      .process-steps { grid-template-columns: 1fr; }
-      .process-step { border-right: none; border-bottom: 1px solid var(--border-dark); }
-      .process-step:nth-child(4),
-      .process-step:nth-child(5) { border-bottom: 1px solid var(--border-dark); }
-      .process-step:nth-child(6) { border-bottom: none; }
-      .process-step:nth-child(3n) { border-right: none; }
-      .ab-cta__inner { grid-template-columns: 1fr; gap: 3rem; }
-      .team-header { flex-direction: column; align-items: flex-start; }
-      .team-header__quote { text-align: left; border-right: none; border-left: 2px solid var(--accent); padding-right: 0; padding-left: 1rem; }
-    }
-    @media (max-width: 600px) {
-      .bento { grid-template-columns: 1fr; }
-      .bento-cell.wide { grid-column: auto; }
-      .values-row { grid-template-columns: 1fr; }
-      .value-item { border-right: none; border-bottom: 1px solid var(--border-dark); }
-      .team-grid { grid-template-columns: 1fr; }
-      .ab-form .form-row { grid-template-columns: 1fr; }
-      .ab-hero__kpis { gap: 1.2rem; flex-wrap: wrap; }
-    }
+    @media(max-width:960px){
+      .ab2-hero{min-height:auto;padding:6rem 0 3.5rem}
+      .ab2-hero .ab2-wrap{grid-template-columns:1fr;gap:2.5rem}
+      .ab2-orbit{display:none}
+      .ab2-hero{padding-top:6rem}
+      .ab2-team{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .ab2-row{grid-template-columns:60px 1fr;gap:.6rem 1rem}
+      .ab2-row p{grid-column:2}
+      .ab2-proc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2rem}
+      .ab2-proc::before,.ab2-proc i{display:none}
+      .ab2-st{border-top:1px solid #d0d0d0;padding-top:1.4rem}
+      .ab2-st::before{top:-8px}
+    }
+    @media(max-width:560px){
+      .ab2-kpis{grid-template-columns:repeat(2,auto);gap:1.4rem 2rem}
+      .ab2-hero{padding-top:5rem}
+      .ab2-chip{font-size:.66rem;padding:.4rem .65rem}
+      .ab2-sec{padding:4.5rem 0}
+      .ab2-team{gap:.7rem}
+      .ab2-meta{padding:.9rem}
+      .ab2-proc{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){.ab2-curve{animation:none;stroke-dashoffset:0}.ab2-spin,.ab2-chip,.ab2-pulse,.ab2-mq div{animation:none}.sr{opacity:1;transform:none}}
   </style>
 </head>
 <body>
 
 <gv-header page="about"></gv-header>
 
-<main class="page">
-<main class="page">
+<main class="page ab2">
 
-  <!-- ══════════════════════════
-       HERO
-  ══════════════════════════ -->
-  <section class="ab-hero">
-    <!-- Left: copy -->
-    <div class="ab-hero__left">
-      <div class="ab-eyebrow">About Graphy Vector Studio</div>
-
-      <h1 class="ab-h1 display sr">
-        Built to Scale.<br>
-        <em>Crafted</em> to Last.
-      </h1>
-      <p class="ab-h1-sub display sr" style="transition-delay:.12s;">
-        Since 2021.
-      </p>
-
-      <p class="ab-hero__desc sr" style="transition-delay:.22s;">
-        We are specialized creators dedicated to producing flawless, scalable
-        assets — the foundation of every lasting visual identity. You don't hire
-        a freelancer. You hire a hand-picked creative collective.
-      </p>
-
-      <div class="ab-hero__kpis sr" style="transition-delay:.32s;">
-        <div>
-          <div class="ab-kpi__val"><em>6</em></div>
-          <div class="ab-kpi__lbl">Specialists</div>
-        </div>
-        <div>
-          <div class="ab-kpi__val"><em>300+</em></div>
-          <div class="ab-kpi__lbl">Projects Done</div>
-        </div>
-        <div>
-          <div class="ab-kpi__val"><em>12</em></div>
-          <div class="ab-kpi__lbl">Industries</div>
-        </div>
-        <div>
-          <div class="ab-kpi__val"><em>1</em></div>
-          <div class="ab-kpi__lbl">Point of Contact</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Right: visual -->
-    <div class="ab-hero__right">
-      <div class="ab-hero__right-bg">
-        <div class="ab-glow"></div>
-        <div class="ab-ring ab-ring-1"></div>
-        <div class="ab-ring ab-ring-2"></div>
-        <div class="ab-ring ab-ring-3"></div>
-        <!-- V logo centred inside innermost ring -->
-        <div class="ab-v-logo">
-          <svg viewBox="0 0 160 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Graphy Vector Logo mark">
-            <!-- Outer shield / V shape -->
-            <path d="M80 8 L148 38 L148 78 C148 108 116 128 80 136 C44 128 12 108 12 78 L12 38 Z"
-                  fill="none"
-                  stroke="rgba(47,157,255,0.18)"
-                  stroke-width="1.5"/>
-            <!-- Inner V mark — two thick descending strokes meeting at point -->
-            <path d="M38 42 L80 108 L122 42"
-                  fill="none"
-                  stroke="url(#vGrad)"
-                  stroke-width="10"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"/>
-            <!-- Small diamond at apex -->
-            <path d="M80 98 L87 108 L80 118 L73 108 Z"
-                  fill="var(--accent)"
-                  opacity="0.9"/>
-            <!-- Top cross bar of V -->
-            <line x1="38" y1="42" x2="122" y2="42"
-                  stroke="rgba(47,157,255,0.35)"
-                  stroke-width="1.5"
-                  stroke-dasharray="4 4"/>
-            <defs>
-              <linearGradient id="vGrad" x1="38" y1="42" x2="80" y2="108" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="rgba(47,157,255,0.5)"/>
-                <stop offset="100%" stop-color="#2f9dff"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-      </div>
-      <div class="ab-hero__vtxt">Graphy Vector Studio · Est. 2021</div>
-    </div>
-  </section>
-
-
-  <!-- ══════════════════════════
-       MARQUEE STRIP
-  ══════════════════════════ -->
-  <div class="ab-marquee-strip">
-    <div class="ab-marquee__track">
-      <span class="ab-marquee__item">Vector Artistry <span>✦</span></span>
-      <span class="ab-marquee__item">3D Modeling <span>✦</span></span>
-      <span class="ab-marquee__item">Brand Identity <span>✦</span></span>
-      <span class="ab-marquee__item">Motion Design <span>✦</span></span>
-      <span class="ab-marquee__item">Print Media <span>✦</span></span>
-      <span class="ab-marquee__item">Illustration <span>✦</span></span>
-      <span class="ab-marquee__item">Email Signatures <span>✦</span></span>
-      <span class="ab-marquee__item">Vector Artistry <span>✦</span></span>
-      <span class="ab-marquee__item">3D Modeling <span>✦</span></span>
-      <span class="ab-marquee__item">Brand Identity <span>✦</span></span>
-      <span class="ab-marquee__item">Motion Design <span>✦</span></span>
-      <span class="ab-marquee__item">Print Media <span>✦</span></span>
-      <span class="ab-marquee__item">Illustration <span>✦</span></span>
-      <span class="ab-marquee__item">Email Signatures <span>✦</span></span>
-    </div>
-  </div>
-
-
-  <!-- ══════════════════════════
-       STRATEGIC ADVANTAGES
-  ══════════════════════════ -->
-  <section class="ab-strategy">
-    <div class="ab-section-label sr">Our Approach</div>
-    <h2 class="ab-section-title display sr" style="transition-delay:.08s;">
-      The Graphy Vector<br><em style="color:var(--accent);">Difference</em>
-    </h2>
-
-    <div class="bento">
-
-      <!-- Wide — single point of contact -->
-      <div class="bento-cell wide sr" style="transition-delay:.05s;">
-        <div class="bento-anim-line"></div>
-        <div class="bento-cell__num">01</div>
-        <div class="bento-cell__title">Single Point of Contact</div>
-        <div class="bento-cell__desc">
-          Despite the team's diversity, you only manage one relationship.
-          Graphy Vector handles all internal coordination, quality control,
-          and scheduling — so your project stays on track without the overhead.
-        </div>
-      </div>
-
-      <!-- Tall — image placeholder -->
-      <div class="bento-cell tall sr" style="transition-delay:.1s;">
-        <div class="bento-img">Project Portfolio</div>
-        <div class="bento-cell__title">Technical Mastery</div>
-        <div class="bento-cell__desc">
-          We deliver files in the precise format required — print-ready vector
-          for packaging, optimized renders for cinematic use, or lightweight
-          Lottie for your SaaS product.
-        </div>
-      </div>
-
-      <!-- Regular — specialized team -->
-      <div class="bento-cell sr" style="transition-delay:.15s;">
-        <div class="bento-cell__num">02</div>
-        <div class="bento-cell__title">Specialized Team Assembly</div>
-        <div class="bento-cell__desc">
-          The right artist for the right job — vector, 3D, motion, or
-          illustration — assembled specifically for your brief.
-        </div>
-      </div>
-
-      <!-- Regular — scalable -->
-      <div class="bento-cell sr" style="transition-delay:.2s;">
-        <div class="bento-cell__num">03</div>
-        <div class="bento-cell__title">Scalable Assets</div>
-        <div class="bento-cell__desc">
-          Every deliverable is built from the ground up to scale — across
-          media, markets, and time. No corner-cutting. No patch jobs.
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ══════════════════════════
-       VALUES
-  ══════════════════════════ -->
-  <div class="ab-values">
-    <div class="values-row">
-      <div class="value-item sr">
-        <div class="value-item__icon">🎯</div>
-        <div class="value-item__title">Precision First</div>
-        <div class="value-item__desc">Every pixel, anchor point, and frame is intentional. We don't cut corners.</div>
-      </div>
-      <div class="value-item sr" style="transition-delay:.07s;">
-        <div class="value-item__icon">🔗</div>
-        <div class="value-item__title">Seamless Collaboration</div>
-        <div class="value-item__desc">One contact. Multiple experts. Zero confusion.</div>
-      </div>
-      <div class="value-item sr" style="transition-delay:.14s;">
-        <div class="value-item__icon">📐</div>
-        <div class="value-item__title">Format Fluent</div>
-        <div class="value-item__desc">Print, screen, motion, or web — we deliver in the right spec every time.</div>
-      </div>
-      <div class="value-item sr" style="transition-delay:.21s;">
-        <div class="value-item__icon">🌍</div>
-        <div class="value-item__title">Global Clients</div>
-        <div class="value-item__desc">Trusted by clients on Fiverr and Upwork across 12+ industries worldwide.</div>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ══════════════════════════
-       TEAM
-  ══════════════════════════ -->
-  <section class="ab-team">
-    <div class="team-header sr">
-      <div class="team-header__copy">
-        <div class="ab-section-label">The People</div>
-        <h2 class="ab-section-title display" style="margin-bottom:0;">Meet the<br><em style="color:var(--accent);">Collective</em></h2>
-      </div>
-      <div class="team-header__quote">
-        "A hand-picked team assigned to your project — expert execution across every required discipline."
-      </div>
-    </div>
-
-    <div class="team-grid">
-
-      <div class="team-card sr" style="transition-delay:.04s;">
-        <div class="team-card__avatar">
-          <div class="avatar-geo"></div>
-        </div>
-        <div class="team-card__meta">
-          <div>
-            <div class="team-card__name">Nilesh Majumder</div>
-            <div class="team-card__role">Founder</div>
-          </div>
-          <div class="team-card__badge">NM</div>
-        </div>
-      </div>
-
-      <div class="team-card sr" style="transition-delay:.09s;">
-        <div class="team-card__avatar">
-          <div class="avatar-geo"></div>
-        </div>
-        <div class="team-card__meta">
-          <div>
-            <div class="team-card__name">Debraj Das</div>
-            <div class="team-card__role">Illustrator</div>
-          </div>
-          <div class="team-card__badge">DD</div>
-        </div>
-      </div>
-
-      <div class="team-card sr" style="transition-delay:.14s;">
-        <div class="team-card__avatar">
-          <div class="avatar-geo"></div>
-        </div>
-        <div class="team-card__meta">
-          <div>
-            <div class="team-card__name">Samik Ray</div>
-            <div class="team-card__role">3D Animator</div>
-          </div>
-          <div class="team-card__badge">SR</div>
-        </div>
-      </div>
-
-      <div class="team-card sr" style="transition-delay:.19s;">
-        <div class="team-card__avatar">
-          <div class="avatar-geo"></div>
-        </div>
-        <div class="team-card__meta">
-          <div>
-            <div class="team-card__name">Debojoti Dey</div>
-            <div class="team-card__role">Cinematographer</div>
-          </div>
-          <div class="team-card__badge">DD</div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ══════════════════════════
-       PROCESS
-  ══════════════════════════ -->
-  <section class="ab-process">
-    <div class="ab-section-label sr">How We Work</div>
-    <h2 class="ab-section-title display sr" style="transition-delay:.08s;">
-      From Brief to<br><em style="color:var(--accent);">Flawless Delivery</em>
-    </h2>
-
-    <div class="process-steps">
-      <div class="process-step sr" style="transition-delay:.05s;">
-        <span class="process-step__dot"></span>
-        <div class="process-step__num">Step 01</div>
-        <div class="process-step__title">Discovery & Brief</div>
-        <div class="process-step__desc">We listen first. Understanding your goals, audience, and final medium shapes every decision that follows.</div>
-      </div>
-      <div class="process-step sr" style="transition-delay:.12s;">
-        <span class="process-step__dot"></span>
-        <div class="process-step__num">Step 02</div>
-        <div class="process-step__title">Team Assembly</div>
-        <div class="process-step__desc">We assign the right specialists for your specific disciplines — no generalists, only experts.</div>
-      </div>
-      <div class="process-step sr" style="transition-delay:.19s;">
-        <span class="process-step__dot"></span>
-        <div class="process-step__num">Step 03</div>
-        <div class="process-step__title">Concept & Approval</div>
-        <div class="process-step__desc">Style boards, references, and structured feedback rounds ensure alignment before production begins.</div>
-      </div>
-      <div class="process-step sr" style="transition-delay:.26s;">
-        <span class="process-step__dot"></span>
-        <div class="process-step__num">Step 04</div>
-        <div class="process-step__title">Production</div>
-        <div class="process-step__desc">Work happens in parallel tracks. Quality is reviewed internally before anything reaches you.</div>
-      </div>
-      <div class="process-step sr" style="transition-delay:.33s;">
-        <span class="process-step__dot"></span>
-        <div class="process-step__num">Step 05</div>
-        <div class="process-step__title">Revision & Sign-Off</div>
-        <div class="process-step__desc">Structured revision rounds — never open-ended. We protect your timeline as much as our quality.</div>
-      </div>
-      <div class="process-step sr" style="transition-delay:.4s;">
-        <span class="process-step__dot"></span>
-        <div class="process-step__num">Step 06</div>
-        <div class="process-step__title">Final Delivery</div>
-        <div class="process-step__desc">All files in the correct formats, at the correct specs, with source files included. Done right. Done once.</div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ══════════════════════════
-       CTA + FORM
-  ══════════════════════════ -->
-  <section class="ab-cta">
-    <div class="ab-cta__inner">
-
-      <div class="ab-cta__copy sr">
-        <div class="ab-section-label">Get In Touch</div>
-        <h2 class="display">
-          Have a<br><em>Multi-Disciplinary</em><br>Vision?
-        </h2>
-        <p>
-          Stop wasting time coordinating multiple freelancers. Let Graphy Vector
-          assemble the perfect creative collective for your unique challenge.
+  <!-- ═════ HERO ═════ -->
+  <section class="ab2-hero">
+    <div class="ab2-wrap">
+      <div>
+        <p class="ab2-ey sr">About Graphy Vector · Since 2021</p>
+        <h1 class="ab2-h1 serif sr" style="transition-delay:.08s">
+          <span>One studio.</span>
+          <span>Six <em>specialists.</em></span>
+          <span class="dim">Zero chaos.</span>
+        </h1>
+        <p class="ab2-lead sr" style="transition-delay:.16s">
+          You don't hire a freelancer. You get a hand-picked creative collective, building flawless, scalable assets, with one person you talk to.
         </p>
-        <a href="contact.html" class="btn primary">Start a Consultation</a>
-
-        <div class="ab-pullquote">
-          <p>"Working with Graphy Vector felt like having an entire agency at your disposal — but with the speed and personal attention of a single freelancer."</p>
-          <cite>— Client, Fiverr Pro</cite>
+        <div class="ab2-cta sr" style="transition-delay:.22s">
+          <a href="contact.html" class="btn primary">Start a project</a>
+          <a href="works.html" class="btn ghost">See our work</a>
+        </div>
+        <div class="ab2-kpis sr" style="transition-delay:.3s">
+          <div class="ab2-kpi"><b><i>6</i></b><small>Specialists</small></div>
+          <div class="ab2-kpi"><b><i>300+</i></b><small>Projects done</small></div>
+          <div class="ab2-kpi"><b><i>12</i></b><small>Industries</small></div>
+          <div class="ab2-kpi"><b><i>1</i></b><small>Point of contact</small></div>
         </div>
       </div>
 
-      <div class="ab-form sr" style="transition-delay:.12s;">
-        <div class="form-row">
-          <input type="text"   name="name"    placeholder="Name"           required />
-          <input type="text"   name="service" placeholder="Service Needed" required />
+      <!-- orbit: 6 specialists around one contact -->
+      <div class="ab2-orbit sr" style="transition-delay:.2s" aria-label="Six specialists orbiting one point of contact">
+        <div class="ab2-ring r1"></div>
+        <div class="ab2-ring r2"></div>
+        <div class="ab2-spin">
+          <div class="ab2-node" style="--ang:0deg"><div class="ab2-chip" style="--ang:0deg"><i></i>Vector</div></div>
+          <div class="ab2-node" style="--ang:60deg"><div class="ab2-chip" style="--ang:60deg"><i></i>3D</div></div>
+          <div class="ab2-node" style="--ang:120deg"><div class="ab2-chip" style="--ang:120deg"><i></i>Motion</div></div>
+          <div class="ab2-node" style="--ang:180deg"><div class="ab2-chip" style="--ang:180deg"><i></i>Brand</div></div>
+          <div class="ab2-node" style="--ang:240deg"><div class="ab2-chip" style="--ang:240deg"><i></i>Print</div></div>
+          <div class="ab2-node" style="--ang:300deg"><div class="ab2-chip" style="--ang:300deg"><i></i>Illustration</div></div>
         </div>
-        <div class="form-row">
-          <input type="email"  name="email"   placeholder="Email"          required />
-          <textarea name="details" placeholder="Project Details" rows="4"></textarea>
+        <div class="ab2-pulse"></div><div class="ab2-pulse p2"></div>
+        <div class="ab2-core">
+          <img class="ab2-logo" src="https://raw.githubusercontent.com/graphyvector-design-studio/graphyvector/4448223bacd8d64d74a8d2f7bf6dff2641c66a7f/assets/img/GraphyVectorLogo.svg" alt="Graphy Vector logo">
+          <span>You talk to one</span>
         </div>
-        <div class="form-row">
-          <select name="budget">
-            <option value="">Budget</option>
-            <option value="under1k">Under $1,000</option>
-            <option value="1k-5k">$1,000–$5,000</option>
-            <option value="5k-10k">$5,000–$10,000</option>
-            <option value="10k+">$10,000+</option>
-          </select>
-          <input type="text" name="timeline" placeholder="Project Timeline" />
-        </div>
-        <button type="submit" class="btn primary full">Send Message</button>
-        <p class="privacy-note">
-          Your privacy is important. We will only use this information to contact you about your project.
-        </p>
       </div>
-
     </div>
   </section>
 
-</main>
+  <!-- marquee -->
+  <div class="ab2-mq" aria-hidden="true"><div>
+    <span>Vector Artistry</span><span>3D Modeling</span><span>Brand Identity</span><span>Motion Design</span><span>Print Media</span><span>Illustration</span><span>Email Signatures</span>
+    <span>Vector Artistry</span><span>3D Modeling</span><span>Brand Identity</span><span>Motion Design</span><span>Print Media</span><span>Illustration</span><span>Email Signatures</span>
+  </div></div>
 
-<!-- ── FOOTER ── -->
-<script>
-  /* ── Scroll reveal ── */
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.sr').forEach(el => obs.observe(el));
-</script>
+  <!-- ═════ DIFFERENCE ═════ -->
+  <section class="ab2-sec lt">
+    <div class="ab2-wrap">
+      <p class="ab2-ey sr">Our approach</p>
+      <h2 class="ab2-h2 serif sr">The Graphy Vector <em>difference.</em></h2>
+      <div class="ab2-diff">
+        <div class="ab2-row sr"><span class="n">01</span><h3>One point of contact</h3><p>A diverse team, one relationship. We handle the coordination, quality control and scheduling, so your project stays on track without the overhead.</p></div>
+        <div class="ab2-row sr"><span class="n">02</span><h3>The right artist, every brief</h3><p>Vector, 3D, motion or illustration: we assemble exactly the specialists your project needs. No generalists.</p></div>
+        <div class="ab2-row sr"><span class="n">03</span><h3>Built to scale</h3><p>Every deliverable works across media, markets and time. No corner-cutting, no patch jobs.</p></div>
+        <div class="ab2-row sr"><span class="n">04</span><h3>Technical mastery</h3><p>Print-ready vector for packaging, optimized renders for film, lightweight Lottie for your product. Always the right format.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ TEAM ═════ -->
+  <section class="ab2-sec dk">
+    <div class="ab2-wrap">
+      <p class="ab2-ey sr">The people</p>
+      <h2 class="ab2-h2 serif sr">Meet the <em>collective.</em></h2>
+      <div class="ab2-team">
+        <!-- 👉 To add a photo: put <img src="assets/team/name.jpg" alt="Name"> inside .ab2-ph, before the <b> -->
+        <div class="ab2-card sr"><div class="ab2-ph"><b>NM</b></div><div class="ab2-meta"><strong>Nilesh Majumder</strong><small>Founder</small></div></div>
+        <div class="ab2-card sr" style="transition-delay:.06s"><div class="ab2-ph"><b>DD</b></div><div class="ab2-meta"><strong>Debraj Das</strong><small>Illustrator</small></div></div>
+        <div class="ab2-card sr" style="transition-delay:.12s"><div class="ab2-ph"><b>SR</b></div><div class="ab2-meta"><strong>Samik Ray</strong><small>3D Animator</small></div></div>
+        <div class="ab2-card sr" style="transition-delay:.18s"><div class="ab2-ph"><b>DD</b></div><div class="ab2-meta"><strong>Debojoti Dey</strong><small>Cinematographer</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ PROCESS ═════ -->
+  <section class="ab2-sec lt">
+    <div class="ab2-wrap">
+      <p class="ab2-ey sr">How we work</p>
+      <h2 class="ab2-h2 serif sr">From brief to <em>flawless delivery.</em></h2>
+      <div class="ab2-proc" id="ab2Proc">
+        <i></i>
+        <div class="ab2-st"><small>01</small><h4>Discovery</h4><p>We listen first: goals, audience and final medium.</p></div>
+        <div class="ab2-st"><small>02</small><h4>Team assembly</h4><p>The right specialists for your disciplines.</p></div>
+        <div class="ab2-st"><small>03</small><h4>Concept</h4><p>Style boards and references, agreed before production.</p></div>
+        <div class="ab2-st"><small>04</small><h4>Production</h4><p>Parallel tracks, reviewed internally first.</p></div>
+        <div class="ab2-st"><small>05</small><h4>Revisions</h4><p>Structured rounds, never open-ended.</p></div>
+        <div class="ab2-st"><small>06</small><h4>Delivery</h4><p>Every format and spec, source files included.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ CTA ═════ -->
+  <section class="ab2-end">
+    <div class="ab2-wrap">
+      <p class="ab2-ey sr" style="justify-content:center">Get in touch</p>
+      <h2 class="serif sr">Have a <em>multi-disciplinary</em> vision?</h2>
+      <p class="q sr">"Working with Graphy Vector felt like having an entire agency at your disposal, but with the speed and personal attention of a single freelancer."</p>
+      <cite class="sr">Client, Fiverr Pro</cite>
+      <a href="contact.html" class="btn primary sr">Start a consultation</a>
+    </div>
+  </section>
+
 </main>
 
 <gv-footer></gv-footer>
 
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+  });},{threshold:.1});
+  [].forEach.call(document.querySelectorAll('.sr'),function(el){io.observe(el);});
+  var p=document.getElementById('ab2Proc');
+  if(p){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){p.classList.add('go');o.disconnect();}},{threshold:.4}).observe(p);}
+})();
+</script>
 <script src="assets/js/components.js"></script>
 <script src="assets/js/script.js" defer></script>
 </body>
