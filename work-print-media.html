@@ -57,9 +57,6 @@
 .pm-fold{inset:0}
 .pm-fold::before,.pm-fold::after{content:"";position:absolute;left:0;right:0;border-top:1.5px dashed var(--accent)}
 .pm-fold::before{top:33.33%}.pm-fold::after{top:66.66%}
-.pm-marks i{position:absolute;background:#111;display:block}
-.pm-marks .h{height:1px;width:5%}.pm-marks .v{width:1px;height:3.6%}
-.pm-tag{position:absolute;font-size:.56rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .4rem;border-radius:4px;color:#fff;white-space:nowrap}
 .pm-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.4rem 0 1.2rem}
 .pm-tog{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.18);background:transparent;color:rgba(255,255,255,.65);font:inherit;font-size:.76rem;font-weight:700;padding:.55rem 1rem;border-radius:999px;cursor:pointer;transition:all .2s}
 .pm-tog i{width:9px;height:9px;border-radius:50%;background:var(--c);display:block}
@@ -92,9 +89,6 @@
 .pm-ic svg{width:20px;height:20px;stroke:rgba(0,0,0,.4);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .pm-lb{font-size:.74rem;color:rgba(0,0,0,.4);text-align:center;letter-spacing:.05em}
 .pm-tg{position:absolute;top:1rem;left:1rem;z-index:2;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:rgba(255,255,255,.9);border:1px solid rgba(47,157,255,.3);border-radius:999px;padding:.25rem .7rem}
-
-/* BROCHURE VIEWER (real flipbook) */
-.pm-tabs{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin:0 auto 1.8rem}
 .pm-tab{border:1px solid #d8d8d8;background:#fff;color:#555;font:inherit;font-size:.82rem;font-weight:700;padding:.6rem 1.2rem;border-radius:999px;cursor:pointer;transition:all .2s}
 .pm-tab:hover{border-color:#111;color:#111}
 .pm-tab[aria-selected=true]{background:#111;border-color:#111;color:#fff}
@@ -118,7 +112,6 @@
 .pm-arr svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pm-arr:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .pm-cnt{min-width:130px;text-align:center;font-size:.84rem;color:#777;font-variant-numeric:tabular-nums}
-.pm-note{text-align:center;font-size:.8rem;color:#999;margin:1rem 0 0}
 .pm-fbm{display:none;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem 1rem 1rem;margin:0 -1rem;-webkit-overflow-scrolling:touch}
 .pm-fbm .pm-mp{flex:0 0 78%;scroll-snap-align:center;position:relative;aspect-ratio:var(--ar,.707);border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.15)}
 .pm-fbm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -167,17 +160,14 @@
   .pm-show{grid-template-columns:1fr 1fr}.pm-card.tall{grid-row:span 1}
   .pm-grid4{grid-template-columns:1fr}.pm-s{border-right:0}.pm-s:nth-last-child(-n+2){border-bottom:1px solid #e5e5e5}.pm-s:last-child{border-bottom:0}
   .pm-cta{grid-template-columns:1fr;gap:1.5rem;padding:2rem}
-  .pm-cta-b{flex-direction:row;flex-wrap:wrap}
-}
+  .pm-cta-b{flex-direction:row;flex-wrap:wrap}}
 @media(max-width:560px){
   .pm-show{grid-template-columns:1fr}.pm-card.wide{grid-column:span 1}
   .pm-item{grid-template-columns:34px 1fr}.pm-fm{display:none}
-  .pm-faq summary{grid-template-columns:28px 1fr 28px;gap:.7rem}.pm-faq p{padding-left:36px}
-  .pm-p .pm-tx{display:none}
-}
-@media(prefers-reduced-motion:reduce){.pm-p,.pm-layer,.pm-card,.pm-item{transition:none}}
-
-
+  .pm-faq summary{grid-template-columns:28px 1fr 28px;gap:.7rem}.pm-faq p{padding-left:36px}}
+@media(prefers-reduced-motion:reduce){.pm-layer,
+.pm-card,
+.pm-item {transition:none}}
 
 /* FLIP CALENDAR (top spiral, landscape 2.2:1) */
 .pm-cal{--pw:860px;--ph:391px;position:relative;width:100%;display:grid;place-items:center;padding:3rem 0 2.4rem}
@@ -205,9 +195,6 @@
 .pm-cg span{padding:.7cqw 0;color:#333}
 .pm-cg span.we{color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.pm-cl{transition:none}}
-
-
-
 
 /* TRI-FOLD BROCHURE */
 .pm-tf{--pw:300px;--ph:640px;position:relative;width:100%;display:grid;place-items:center;padding:2rem 0 2.6rem;overflow:visible}
@@ -248,7 +235,6 @@
 .tf-cap{text-align:center;font-size:.86rem;color:#777;margin:1rem 0 0;min-height:1.4rem}
 @media(prefers-reduced-motion:reduce){.tf-scene,.tf-wrap,.tf-p{transition:none}}
 
-
 /* SOFT PAPER FLIP */
 .pm-lf{transition:transform 1.25s cubic-bezier(.42,.0,.22,1)}
 .pm-lf.fl{animation:pmLift 1.25s ease-in-out}
@@ -259,8 +245,7 @@
 @keyframes pmLift{0%,100%{translate:0 0 0}50%{translate:0 -5px 28px}}
 @keyframes pmTension{0%,100%{scale:1 1}30%{scale:.985 1.006}55%{scale:.955 1.014}80%{scale:.992 1.003}}
 @keyframes pmShade{0%,100%{opacity:0}50%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.pm-lf.fl,.pm-lf.fl .pm-pg,.pm-lf.fl .pm-pg::before{animation:none}}
-</style>
+@media(prefers-reduced-motion:reduce){.pm-lf.fl,.pm-lf.fl .pm-pg,.pm-lf.fl .pm-pg::before{animation:none}}</style>
 </head>
 <body>
 
