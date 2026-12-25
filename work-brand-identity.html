@@ -60,32 +60,6 @@
       color: var(--accent);
     }
  
-    .bi-hero-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      margin-bottom: 2.4rem;
-    }
- 
-    .bi-hero-meta-row {
-      display: flex;
-      align-items: baseline;
-      gap: 0.8rem;
-      font-size: 0.88rem;
-    }
- 
-    .bi-hero-meta-row .meta-key {
-      color: rgba(255,255,255,0.3);
-      min-width: 90px;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
- 
-    .bi-hero-meta-row .meta-val {
-      color: var(--text-light);
-    }
- 
     .bi-hero-right {
       display: flex;
       flex-direction: column;
@@ -256,15 +230,11 @@
       color: rgba(255,255,255,0.5);
     }
 
-
-
     .process-step{grid-template-columns:56px 1fr;gap:1.2rem;padding:1.5rem 0}
     .process-step-num{font-size:34px !important;line-height:1;padding-top:.15rem}
     .process-step-body h3{font-size:1.05rem;margin-bottom:.4rem}
     .process-step-body p{font-size:.86rem;line-height:1.6}
     .process-step-tags{margin-top:.7rem}
-
-
 
  
     /* WORK SHOWCASE — editorial grid */
@@ -290,71 +260,6 @@
       max-width: 340px;
     }
  
-    /* Masonry-style showcase grid */
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      grid-template-rows: auto;
-      gap: 1rem;
-    }
- 
-    .showcase-item {
-      border-radius: 16px;
-      overflow: hidden;
-      position: relative;
-      background: #0d0d0d;
-      border: 1px solid rgba(255,255,255,0.06);
-    }
- 
-    .showcase-item.tall {
-      grid-row: span 2;
-    }
- 
-    .showcase-item.wide {
-      grid-column: span 2;
-    }
- 
-    .showcase-frame {
-      width: 100%;
-      height: 100%;
-      min-height: 200px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 0.6rem;
-      padding: 2rem;
-    }
- 
-    .showcase-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
- 
-    .showcase-overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 1.2rem 1.4rem;
-      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
- 
-    .showcase-item:hover .showcase-overlay {
-      opacity: 1;
-    }
- 
-    .showcase-overlay-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-light);
-      letter-spacing: 0.06em;
-    }
- 
     /* Placeholder frame styles for "images coming" state */
     .ph {
       width: 100%;
@@ -365,191 +270,6 @@
       align-items: center;
       justify-content: center;
       gap: 0.6rem;
-    }
- 
-    .ph.tall { aspect-ratio: 3/4; }
-    .ph.wide { aspect-ratio: 16/7; }
-    .ph.square { aspect-ratio: 1/1; }
- 
-    .ph-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(47,157,255,0.08);
-      border: 1px solid rgba(47,157,255,0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
- 
-    .ph-icon svg {
-      width: 18px;
-      height: 18px;
-      stroke: var(--accent);
-      fill: none;
-      stroke-width: 1.5;
-    }
- 
-    .ph-label {
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.25);
-      letter-spacing: 0.08em;
-      text-align: center;
-    }
- 
-    /* TOOLS — horizontal pill list */
-    .tools-section {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: start;
-    }
- 
-    .tools-intro h2 {
-      font-size: 1.8rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-    }
- 
-    .tools-intro p {
-      font-size: 0.9rem;
-      line-height: 1.75;
-      color: rgba(0,0,0,0.55);
-    }
- 
-    .tools-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
- 
-    .tool-row {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem 1.2rem;
-      background: var(--card-light);
-      border-radius: 14px;
-      border: 1px solid var(--border-light);
-    }
- 
-    .tool-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
- 
-    .tool-info {
-      flex: 1;
-    }
- 
-    .tool-name {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text-dark);
-    }
- 
-    .tool-use {
-      font-size: 0.78rem;
-      color: var(--muted-dark);
-      margin-top: 1px;
-    }
- 
-    /* WHY THIS WORKS — light, 3-col */
-    .why-grid-bi {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.2rem;
-    }
- 
-    .why-card-bi {
-      padding: 1.6rem;
-      border-radius: var(--radius);
-      background: #000;
-      border: 1px solid rgba(255,255,255,0.07);
-    }
- 
-    .why-card-bi-num {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: rgba(47,157,255,0.18);
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin-bottom: 1rem;
-    }
- 
-    .why-card-bi h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      color: var(--text-light);
-    }
- 
-    .why-card-bi p {
-      font-size: 0.88rem;
-      line-height: 1.7;
-      color: var(--muted-light);
-    }
- 
-    /* TESTIMONIAL — large single quote */
-    .testimonial-large {
-      padding: 4rem 0;
-      text-align: center;
-    }
- 
-    .testimonial-quote-mark {
-      font-size: 5rem;
-      line-height: 1;
-      color: rgba(47,157,255,0.15);
-      font-weight: 900;
-      margin-bottom: -1rem;
-    }
- 
-    .testimonial-text {
-      font-size: clamp(1.1rem, 2vw, 1.45rem);
-      line-height: 1.65;
-      color: var(--text-light);
-      max-width: 680px;
-      margin: 0 auto 1.8rem;
-      font-weight: 400;
-    }
- 
-    .testimonial-author {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
- 
-    .testimonial-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: rgba(47,157,255,0.15);
-      border: 1px solid rgba(47,157,255,0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
- 
-    .testimonial-name {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-light);
-    }
- 
-    .testimonial-role {
-      font-size: 0.78rem;
-      color: var(--muted-light);
     }
  
     /* CTA — dark editorial */
@@ -576,18 +296,6 @@
       font-size: 0.9rem;
       color: var(--muted-light);
       line-height: 1.65;
-    }
- 
-    .cta-bi-price {
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.3);
-      margin-top: 0.8rem;
-      letter-spacing: 0.04em;
-    }
- 
-    .cta-bi-price strong {
-      color: var(--accent);
-      font-weight: 600;
     }
  
     .cta-actions {
@@ -618,19 +326,6 @@
       .process-sticky {
         position: static;
       }
-      .showcase-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .showcase-item.wide {
-        grid-column: span 2;
-      }
-      .tools-section {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      .why-grid-bi {
-        grid-template-columns: 1fr;
-      }
       .cta-bi {
         grid-template-columns: 1fr;
         gap: 2rem;
@@ -643,15 +338,10 @@
       .showcase-header {
         flex-direction: column;
         align-items: flex-start;
-      }
-    }
+      }}
  
     @media (max-width: 560px) {
-      .bi-hero-left h1 { font-size: 2.2rem; }
-      .showcase-grid { grid-template-columns: 1fr; }
-      .showcase-item.tall, .showcase-item.wide { grid-column: span 1; grid-row: span 1; }
-    }
-
+      .bi-hero-left h1 { font-size: 2.2rem; }}
 
     .lb-section { position: relative; overflow: hidden; }
 
@@ -896,9 +586,7 @@
 
 @media (max-width: 520px) {
   .lb-stage { padding: 24px 0 56px; }
-  .lb-meta { min-width: 130px; }
-}
-
+  .lb-meta { min-width: 130px; }}
 
 .gx{--gx-gap:1rem;--gx-r:22px;padding:0;background:transparent;color:var(--text-dark,#0a0a0a)}
 .gx > .container{padding:0;max-width:none;width:100%}
@@ -923,12 +611,6 @@
 .gx-tile strong{font-size:1rem;font-weight:700;line-height:1.25;letter-spacing:-.01em}
 .gx-big strong{font-size:1.45rem}
 
-/* entrance: tiles rise in, staggered per row (only when JS is running) */
-.gx-js .gx-tile{opacity:0;transform:translateY(30px) scale(.96)}
-.gx-js .gx-tile.in{opacity:1;transform:none;transition-delay:calc(var(--i,0)*80ms)}
-.gx-js .gx-tile.in.done{transition-delay:0s}
-.gx-js .gx-tile.in:hover{transform:translateY(-6px)}
-
 @media(max-width:1000px){.gx-grid{grid-template-columns:repeat(3,minmax(0,1fr))} .gx-wide{aspect-ratio:3/1}}
 @media(max-width:620px){
   .gx-wide{aspect-ratio:2/1}
@@ -936,17 +618,13 @@
 @media(hover:none){
   .gx-tile figcaption{opacity:1;transform:none;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0) 42%);padding:.8rem}
   .gx-cat{display:none}.gx-tile strong{font-size:.8rem}.gx-big strong{font-size:1rem}}
-@media(prefers-reduced-motion:reduce){.gx *{transition:none!important}.gx-js .gx-tile{opacity:1;transform:none}}
-
-
-
+@media(prefers-reduced-motion:reduce){.gx *{transition:none!important}}
 
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg-dark);color:var(--text-light);
   font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .container{width:100%;max-width:var(--max-width);margin:0 auto;padding:0 1.5rem}
 /* ═══ END PREVIEW ONLY ═══ */
-
 
 /* ═══════════════════════════════════════════
    COMPARE SECTION  (all classes prefixed cmp-)
@@ -986,25 +664,6 @@ body{margin:0;background:var(--bg-dark);color:var(--text-light);
 /* your real images: replace each .cmp-ph with one of these */
 .cmp-img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
 
-/* placeholder (delete once images are in) */
-.cmp-ph{
-  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;
-  text-align:center;padding:1rem;
-  background:
-    repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 12px,transparent 12px 24px),
-    #141414;
-}
-.cmp-top .cmp-ph{
-  background:
-    repeating-linear-gradient(45deg,rgba(47,157,255,.07) 0 12px,transparent 12px 24px),
-    #0b1520;
-}
-.cmp-layer:not(.cmp-top) .cmp-ph{padding-right:55%}   /* keep labels clear of the handle */
-.cmp-top .cmp-ph{padding-left:55%}
-.cmp-ph svg{width:34px;height:34px;stroke:var(--muted-light);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
-.cmp-ph b{font-size:.9rem;font-weight:700;letter-spacing:.02em;color:var(--text-light)}
-.cmp-ph small{font-size:.72rem;color:var(--muted-light);letter-spacing:.04em}
-
 /* handle */
 .cmp-handle{
   position:absolute;top:0;bottom:0;left:calc(var(--p) * 1%);
@@ -1042,11 +701,7 @@ body{margin:0;background:var(--bg-dark);color:var(--text-light);
 
 @media (max-width:720px){
   .cmp-row{grid-template-columns:1fr;gap:2.4rem}
-  .cmp-section{padding:3.5rem 0}
-}
-
-
-
+  .cmp-section{padding:3.5rem 0}}
 
 /* ── Brand in Motion ── */
 .bm { position: relative; overflow: hidden; }
@@ -1220,8 +875,7 @@ body{margin:0;background:var(--bg-dark);color:var(--text-light);
   .bm-lab { grid-template-columns: minmax(0, 1fr); }
   .bm-list { display: flex; gap: .7rem; overflow-x: auto; padding-bottom: .5rem; scroll-snap-type: x mandatory; }
   .bm-clip { flex: 0 0 min(78%, 280px); scroll-snap-align: start; }
-  .bm-clip:hover { transform: none; }
-}
+  .bm-clip:hover { transform: none; }}
 @media (max-width: 560px) {
   .bm-stage { aspect-ratio: 1 / 1; }
   .bm-field { inset: 40px 22px; }
@@ -1230,14 +884,10 @@ body{margin:0;background:var(--bg-dark);color:var(--text-light);
   .bm-spec:nth-child(2) { border-right: 0; }
   .bm-spec:nth-child(-n+2) { border-bottom: 1px solid var(--border-dark); }
   .bm-row--opts { justify-content: flex-start; }
-  .bm-scale { flex-basis: 100%; max-width: none; order: 3; }
-}
+  .bm-scale { flex-basis: 100%; max-width: none; order: 3; }}
 @media (prefers-reduced-motion: reduce) {
   .bm *, .bm *::before, .bm *::after { animation: none !important; transition: none !important; }
-  .bm-fb path { stroke-dashoffset: 0; }
-}
-
-
+  .bm-fb path { stroke-dashoffset: 0; }}
 
 /* ── FAQ ── */
 .faq-wrap { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 4rem; align-items: start; }
@@ -1286,20 +936,12 @@ body{margin:0;background:var(--bg-dark);color:var(--text-light);
 @media (max-width: 860px) {
   .faq-wrap { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .faq-intro { position: static; }
-  .faq-intro h2 br { display: none; }
-}
+  .faq-intro h2 br { display: none; }}
 @media (max-width: 520px) {
   .faq-q { grid-template-columns: 2.2rem 1fr auto; padding: 1.15rem 0; }
-  .faq-a p { padding: 0 0 1.3rem 2.8rem; font-size: .92rem; }
-}
+  .faq-a p { padding: 0 0 1.3rem 2.8rem; font-size: .92rem; }}
 @media (prefers-reduced-motion: reduce) {
-  .faq *, .faq *::before { transition: none !important; }
-}
-
-
-
-
-  </style>
+  .faq *, .faq *::before { transition: none !important; }}</style>
 </head>
 <body>
 
@@ -1374,94 +1016,6 @@ body{margin:0;background:var(--bg-dark);color:var(--text-light);
     </div>
   </div>
  
-  <!-- ─── PROCESS ─── -->
-  <section id="process" class="section dark reveal-on-scroll">
-    <div class="container">
-      <div class="process-section">
- 
-        <div class="process-sticky-col" style="margin-top: 43px;">
-          <div class="process-sticky">
-            <h2>How we build it.</h2>
-            <p>
-              Four deliberate stages. Every step is documented and shared with you so there are no surprises, only decisions.
-            </p>
-          </div>
-        </div>
- 
-        <div class="process-steps">
- 
-          <div class="process-step reveal-on-scroll">
-            <div class="process-step-num" style="font-size: 50px;">01</div>
-            <div class="process-step-body">
-              <h3>Discovery &amp; Brand Audit</h3>
-              <p>
-                We start by auditing your existing visual presence — what you have, what's working and what's hurting you. Then we run a structured brief to understand your audience, competitors and the feeling you want your brand to own.
-              </p>
-              <div class="process-step-tags">
-                <span class="process-tag">Brand Brief</span>
-                <span class="process-tag">Competitor Audit</span>
-                <span class="process-tag">Audience Mapping</span>
-                <span class="process-tag">Visual Benchmarking</span>
-              </div>
-            </div>
-          </div>
- 
-          <div class="process-step reveal-on-scroll">
-            <div class="process-step-num" style="font-size: 50px;">02</div>
-            <div class="process-step-body">
-              <h3>Visual Direction &amp; Moodboarding</h3>
-              <p>
-                We present two distinct visual directions — not just color swatches, but full moodboards covering typography treatment, icon language, layout style and motion references. You choose the direction that resonates. We iterate until it's right.
-              </p>
-              <div class="process-step-tags">
-                <span class="process-tag">Moodboards</span>
-                <span class="process-tag">2 Visual Territories</span>
-                <span class="process-tag">Typography Pairing</span>
-                <span class="process-tag">Color Psychology</span>
-              </div>
-            </div>
-          </div>
- 
-          <div class="process-step reveal-on-scroll">
-            <div class="process-step-num" style="font-size: 50px;">03</div>
-            <div class="process-step-body">
-              <h3>Identity System Design</h3>
-              <p>
-                With direction locked, we design the full system — primary logo, variations, grid system, a complete icon set, layout language and usage rules. Everything is built on a geometry grid so it scales perfectly at any size.
-              </p>
-              <div class="process-step-tags">
-                <span class="process-tag">Logo Construction</span>
-                <span class="process-tag">Icon Set</span>
-                <span class="process-tag">Grid System</span>
-                <span class="process-tag">Motion-Ready Shapes</span>
-              </div>
-            </div>
-          </div>
- 
-          <div class="process-step reveal-on-scroll">
-            <div class="process-step-num" style="font-size: 50px;">04</div>
-            <div class="process-step-body">
-              <h3>Handover &amp; Brand Guidelines</h3>
-              <p>
-                Final delivery includes a brand guidelines PDF, an editable Figma component library, export-ready logo files in every format your team needs, and a social media launch kit so your first public post lands with the right weight.
-              </p>
-              <div class="process-step-tags">
-                <span class="process-tag">Brand PDF</span>
-                <span class="process-tag">Figma Library</span>
-                <span class="process-tag">SVG / PNG / AI / EPS</span>
-                <span class="process-tag">Social Launch Kit</span>
-              </div>
-            </div>
-          </div>
- 
-        </div>
-      </div>
-    </div>
-  </section>
- 
-
-
-
   <section class="cmp-section" id="compare">
   <div class="container">
 
@@ -1758,11 +1312,91 @@ body{margin:0;background:var(--bg-dark);color:var(--text-light);
 </section>
 
  
-
-
-
-
-
+  <!-- ─── PROCESS ─── -->
+  <section id="process" class="section dark reveal-on-scroll">
+    <div class="container">
+      <div class="process-section">
+ 
+        <div class="process-sticky-col" style="margin-top: 43px;">
+          <div class="process-sticky">
+            <h2>How we build it.</h2>
+            <p>
+              Four deliberate stages. Every step is documented and shared with you so there are no surprises, only decisions.
+            </p>
+          </div>
+        </div>
+ 
+        <div class="process-steps">
+ 
+          <div class="process-step reveal-on-scroll">
+            <div class="process-step-num" style="font-size: 50px;">01</div>
+            <div class="process-step-body">
+              <h3>Discovery &amp; Brand Audit</h3>
+              <p>
+                We start by auditing your existing visual presence — what you have, what's working and what's hurting you. Then we run a structured brief to understand your audience, competitors and the feeling you want your brand to own.
+              </p>
+              <div class="process-step-tags">
+                <span class="process-tag">Brand Brief</span>
+                <span class="process-tag">Competitor Audit</span>
+                <span class="process-tag">Audience Mapping</span>
+                <span class="process-tag">Visual Benchmarking</span>
+              </div>
+            </div>
+          </div>
+ 
+          <div class="process-step reveal-on-scroll">
+            <div class="process-step-num" style="font-size: 50px;">02</div>
+            <div class="process-step-body">
+              <h3>Visual Direction &amp; Moodboarding</h3>
+              <p>
+                We present two distinct visual directions — not just color swatches, but full moodboards covering typography treatment, icon language, layout style and motion references. You choose the direction that resonates. We iterate until it's right.
+              </p>
+              <div class="process-step-tags">
+                <span class="process-tag">Moodboards</span>
+                <span class="process-tag">2 Visual Territories</span>
+                <span class="process-tag">Typography Pairing</span>
+                <span class="process-tag">Color Psychology</span>
+              </div>
+            </div>
+          </div>
+ 
+          <div class="process-step reveal-on-scroll">
+            <div class="process-step-num" style="font-size: 50px;">03</div>
+            <div class="process-step-body">
+              <h3>Identity System Design</h3>
+              <p>
+                With direction locked, we design the full system — primary logo, variations, grid system, a complete icon set, layout language and usage rules. Everything is built on a geometry grid so it scales perfectly at any size.
+              </p>
+              <div class="process-step-tags">
+                <span class="process-tag">Logo Construction</span>
+                <span class="process-tag">Icon Set</span>
+                <span class="process-tag">Grid System</span>
+                <span class="process-tag">Motion-Ready Shapes</span>
+              </div>
+            </div>
+          </div>
+ 
+          <div class="process-step reveal-on-scroll">
+            <div class="process-step-num" style="font-size: 50px;">04</div>
+            <div class="process-step-body">
+              <h3>Handover &amp; Brand Guidelines</h3>
+              <p>
+                Final delivery includes a brand guidelines PDF, an editable Figma component library, export-ready logo files in every format your team needs, and a social media launch kit so your first public post lands with the right weight.
+              </p>
+              <div class="process-step-tags">
+                <span class="process-tag">Brand PDF</span>
+                <span class="process-tag">Figma Library</span>
+                <span class="process-tag">SVG / PNG / AI / EPS</span>
+                <span class="process-tag">Social Launch Kit</span>
+              </div>
+            </div>
+          </div>
+ 
+        </div>
+      </div>
+    </div>
+  </section>
+ 
 
 <section class="section dark faq reveal-on-scroll" id="faq">
   <div class="container">
@@ -1835,7 +1469,7 @@ body{margin:0;background:var(--bg-dark);color:var(--text-light);
         </div>
         <div class="cta-actions">
           <a href="contact.html" class="btn primary">Start a Brand Project</a>
-          <a href="works.html" class="btn ghost">Back to Works</a>
+          <a href="services.html" class="btn ghost">Back to Works</a>
         </div>
       </div>
     </div>
