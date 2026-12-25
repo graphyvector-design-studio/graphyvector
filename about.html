@@ -9,13 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
-  <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="./assets/Favicon/favicon-small.svg">
   <link rel="icon" type="image/png" sizes="512x512" href="./assets/Favicon/favicon-big.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/Favicon/apple-touch-icon.png">
   <meta name="theme-color" content="#000000">
   <style>
-    /* ═══ ABOUT: editorial + orbit ═══ */
     .ab2{--a:#2f9dff;--ink:#f5f5f5;--mut:rgba(255,255,255,.55);--ln:#262626}
     .ab2 .serif{font-family:'Playfair Display',Georgia,serif}
     .ab2 em{font-style:italic;color:var(--a)}
@@ -23,7 +21,6 @@
     .ab2-ey::before{content:"";width:28px;height:1px;background:var(--a)}
     .ab2-wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,1.5rem)}
 
-    /* ── HERO ── */
     .ab2-hero{position:relative;overflow:hidden;background:#000;color:var(--ink);padding:7.5rem 0 4rem;min-height:100vh;display:flex;align-items:center}
     .ab2-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 78% 45%,rgba(47,157,255,.16),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/100% 64px;-webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%);pointer-events:none}
     .ab2-hero .ab2-wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3rem;align-items:center}
@@ -37,7 +34,6 @@
     .ab2-kpi b i{font-style:normal;color:var(--a)}
     .ab2-kpi small{display:block;margin-top:.4rem;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:#777;font-weight:700}
 
-    /* orbit */
     .ab2-orbit{--R:min(19vw,235px);position:relative;width:calc(var(--R)*2 + 120px);aspect-ratio:1;justify-self:center;display:grid;place-items:center}
     .ab2-ring{position:absolute;border-radius:50%;border:1px dashed rgba(47,157,255,.25)}
     .ab2-ring.r1{width:calc(var(--R)*2);height:calc(var(--R)*2)}
@@ -51,28 +47,23 @@
     @keyframes ab2Spin{to{transform:rotate(360deg)}}
     @keyframes ab2Un{from{transform:rotate(calc(var(--ang)*-1))}to{transform:rotate(calc(var(--ang)*-1 - 360deg))}}
     .ab2-core{position:relative;z-index:2;width:calc(var(--R)*.78);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0b1c2e,#050505 70%);border:1px solid rgba(47,157,255,.4);display:grid;place-items:center;box-shadow:0 0 60px rgba(47,157,255,.25),inset 0 0 30px rgba(47,157,255,.12);text-align:center}
-    .ab2-curve{stroke-dasharray:1;stroke-dashoffset:1;animation:ab2Draw 5s ease-in-out infinite}
-    @keyframes ab2Draw{0%{stroke-dashoffset:1}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
     .ab2-logo{width:62%;height:auto;max-height:50%;object-fit:contain;margin-top:-8%;/* if your logo is dark, add: filter:brightness(0) invert(1); */filter:drop-shadow(0 0 14px rgba(47,157,255,.6))}
     .ab2-core span{position:absolute;bottom:14%;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:#8aa;font-weight:800}
     .ab2-pulse{position:absolute;width:calc(var(--R)*.78);aspect-ratio:1;border-radius:50%;border:1px solid var(--a);animation:ab2P 3.4s ease-out infinite}
     .ab2-pulse.p2{animation-delay:1.7s}
     @keyframes ab2P{from{transform:scale(1);opacity:.6}to{transform:scale(2.3);opacity:0}}
 
-    /* marquee */
     .ab2-mq{background:var(--a);overflow:hidden;height:40px;display:flex;align-items:center}
     .ab2-mq div{display:flex;white-space:nowrap;animation:ab2M 28s linear infinite}
     .ab2-mq span{font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#fff;padding:0 2.2rem}
     .ab2-mq span::after{content:"✦";margin-left:2.2rem;opacity:.5}
     @keyframes ab2M{to{transform:translateX(-50%)}}
 
-    /* ── SECTIONS ── */
     .ab2-sec{padding:6.5rem 0}
     .ab2-sec.dk{background:#050505;color:var(--ink)}
     .ab2-sec.lt{background:#f5f5f5;color:#111}
     .ab2-h2{margin:0 0 3rem;font-size:clamp(2.2rem,5vw,4rem);font-weight:900;line-height:1.05;letter-spacing:-.02em}
 
-    /* difference: big rows */
     .ab2-diff{border-top:1px solid #d9d9d9}
     .ab2-row{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.1fr);gap:2rem;align-items:baseline;padding:2.2rem 0;border-bottom:1px solid #d9d9d9;transition:padding .3s,background .3s}
     .ab2-row:hover{padding-left:1rem}
@@ -80,7 +71,6 @@
     .ab2-row h3{margin:0;font-size:clamp(1.4rem,2.6vw,2.1rem);font-weight:900;letter-spacing:-.03em}
     .ab2-row p{margin:0;color:#666;line-height:1.7;font-size:.98rem}
 
-    /* team */
     .ab2-team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem}
     .ab2-card{border:1px solid var(--ln);border-radius:20px;overflow:hidden;background:#0d0d0d;transition:transform .3s,border-color .3s}
     .ab2-card:hover{transform:translateY(-6px);border-color:var(--a)}
@@ -92,7 +82,6 @@
     .ab2-meta strong{display:block;font-size:1rem;font-weight:800}
     .ab2-meta small{display:block;margin-top:.25rem;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);font-weight:700}
 
-    /* process: horizontal */
     .ab2-proc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
     .ab2-proc::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:#d0d0d0}
     .ab2-proc i{position:absolute;left:0;top:7px;height:1px;width:0;background:var(--a);transition:width 1.6s cubic-bezier(.16,1,.3,1)}
@@ -104,7 +93,6 @@
     .ab2-st h4{margin:.4rem 0 .5rem;font-size:1.05rem;font-weight:900;letter-spacing:-.02em}
     .ab2-st p{margin:0;font-size:.8rem;line-height:1.6;color:#666}
 
-    /* CTA */
     .ab2-end{background:#000;color:#fff;text-align:center;padding:7rem 0;position:relative;overflow:hidden}
     .ab2-end::before{content:"";position:absolute;left:50%;top:50%;width:700px;height:700px;translate:-50% -50%;background:radial-gradient(circle,rgba(47,157,255,.18),transparent 65%)}
     .ab2-end .ab2-wrap{position:relative}
@@ -112,7 +100,6 @@
     .ab2-end p.q{max-width:34rem;margin:0 auto 2.2rem;color:var(--mut);font-style:italic;line-height:1.7}
     .ab2-end cite{display:block;margin:-1.4rem 0 2.4rem;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#777;font-style:normal;font-weight:700}
 
-    /* reveal (own, never blurry) */
     .sr{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
     .sr.in{opacity:1;transform:none}
 
@@ -120,15 +107,13 @@
       .ab2-hero{min-height:auto;padding:6rem 0 3.5rem}
       .ab2-hero .ab2-wrap{grid-template-columns:1fr;gap:2.5rem}
       .ab2-orbit{display:none}
-      .ab2-hero{padding-top:6rem}
       .ab2-team{grid-template-columns:repeat(2,minmax(0,1fr))}
       .ab2-row{grid-template-columns:60px 1fr;gap:.6rem 1rem}
       .ab2-row p{grid-column:2}
       .ab2-proc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2rem}
       .ab2-proc::before,.ab2-proc i{display:none}
       .ab2-st{border-top:1px solid #d0d0d0;padding-top:1.4rem}
-      .ab2-st::before{top:-8px}
-    }
+      .ab2-st::before{top:-8px}}
     @media(max-width:560px){
       .ab2-kpis{grid-template-columns:repeat(2,auto);gap:1.4rem 2rem}
       .ab2-hero{padding-top:5rem}
@@ -136,10 +121,8 @@
       .ab2-sec{padding:4.5rem 0}
       .ab2-team{gap:.7rem}
       .ab2-meta{padding:.9rem}
-      .ab2-proc{grid-template-columns:1fr}
-    }
-    @media(prefers-reduced-motion:reduce){.ab2-curve{animation:none;stroke-dashoffset:0}.ab2-spin,.ab2-chip,.ab2-pulse,.ab2-mq div{animation:none}.sr{opacity:1;transform:none}}
-  </style>
+      .ab2-proc{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){.ab2-spin,.ab2-chip,.ab2-pulse,.ab2-mq div{animation:none}.sr{opacity:1;transform:none}}</style>
 </head>
 <body>
 
@@ -147,7 +130,6 @@
 
 <main class="page ab2">
 
-  <!-- ═════ HERO ═════ -->
   <section class="ab2-hero">
     <div class="ab2-wrap">
       <div>
@@ -162,17 +144,16 @@
         </p>
         <div class="ab2-cta sr" style="transition-delay:.22s">
           <a href="contact.html" class="btn primary">Start a project</a>
-          <a href="works.html" class="btn ghost">See our work</a>
+          <a href="services.html" class="btn ghost">See our Works</a>
         </div>
         <div class="ab2-kpis sr" style="transition-delay:.3s">
           <div class="ab2-kpi"><b><i>6</i></b><small>Specialists</small></div>
-          <div class="ab2-kpi"><b><i>300+</i></b><small>Projects done</small></div>
+          <div class="ab2-kpi"><b><i>200+</i></b><small>Projects done</small></div>
           <div class="ab2-kpi"><b><i>12</i></b><small>Industries</small></div>
           <div class="ab2-kpi"><b><i>1</i></b><small>Point of contact</small></div>
         </div>
       </div>
 
-      <!-- orbit: 6 specialists around one contact -->
       <div class="ab2-orbit sr" style="transition-delay:.2s" aria-label="Six specialists orbiting one point of contact">
         <div class="ab2-ring r1"></div>
         <div class="ab2-ring r2"></div>
@@ -193,13 +174,11 @@
     </div>
   </section>
 
-  <!-- marquee -->
   <div class="ab2-mq" aria-hidden="true"><div>
     <span>Vector Artistry</span><span>3D Modeling</span><span>Brand Identity</span><span>Motion Design</span><span>Print Media</span><span>Illustration</span><span>Email Signatures</span>
     <span>Vector Artistry</span><span>3D Modeling</span><span>Brand Identity</span><span>Motion Design</span><span>Print Media</span><span>Illustration</span><span>Email Signatures</span>
   </div></div>
 
-  <!-- ═════ DIFFERENCE ═════ -->
   <section class="ab2-sec lt">
     <div class="ab2-wrap">
       <p class="ab2-ey sr">Our approach</p>
@@ -213,13 +192,11 @@
     </div>
   </section>
 
-  <!-- ═════ TEAM ═════ -->
   <section class="ab2-sec dk">
     <div class="ab2-wrap">
       <p class="ab2-ey sr">The people</p>
       <h2 class="ab2-h2 serif sr">Meet the <em>collective.</em></h2>
       <div class="ab2-team">
-        <!-- 👉 To add a photo: put <img src="assets/team/name.jpg" alt="Name"> inside .ab2-ph, before the <b> -->
         <div class="ab2-card sr"><div class="ab2-ph"><b>NM</b></div><div class="ab2-meta"><strong>Nilesh Majumder</strong><small>Founder</small></div></div>
         <div class="ab2-card sr" style="transition-delay:.06s"><div class="ab2-ph"><b>DD</b></div><div class="ab2-meta"><strong>Debraj Das</strong><small>Illustrator</small></div></div>
         <div class="ab2-card sr" style="transition-delay:.12s"><div class="ab2-ph"><b>SR</b></div><div class="ab2-meta"><strong>Samik Ray</strong><small>3D Animator</small></div></div>
@@ -228,7 +205,6 @@
     </div>
   </section>
 
-  <!-- ═════ PROCESS ═════ -->
   <section class="ab2-sec lt">
     <div class="ab2-wrap">
       <p class="ab2-ey sr">How we work</p>
@@ -245,7 +221,7 @@
     </div>
   </section>
 
-  <!-- ═════ CTA ═════ -->
+
   <section class="ab2-end">
     <div class="ab2-wrap">
       <p class="ab2-ey sr" style="justify-content:center">Get in touch</p>
