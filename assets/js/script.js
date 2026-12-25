@@ -1,19 +1,6 @@
-// assets/js/script.js
-// Consolidated, syntactically clean script for:
-// - preloader (waits for video end, fallback 6s)
-// - header visibility during preloader
-// - mobile nav
-// - contact form placeholder
-// - stats counters
-// - reveal-on-scroll
-// - hover tilt
-// - seamless page carousels and clients carousel
-// - touch/mouse nudge (does not pause animation)
-
 (function () {
   'use strict';
 
-  /* ---------- utilities ---------- */
 
   function imagesLoaded(container) {
     if (!container) return Promise.resolve();
@@ -37,108 +24,6 @@
     };
   }
 
-  function once(fn) {
-    let done = false;
-    return function () {
-      if (done) return;
-      done = true;
-      return fn.apply(this, arguments);
-    };
-  }
-
-  /* ---------- preloader & header ---------- */
-
-  function setupPreloader() {
-    const preloader = document.getElementById('preloader');
-    const video = document.getElementById('preloader-video');
-    const header = document.querySelector('.site-header');
-
-    // initially hide header while preloader present
-    if (header) header.classList.add('preloading');
-
-    // lock scroll until preloader is hidden
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
-
-    const hideNow = once(function hideNow() {
-      if (!preloader) {
-        if (header) {
-          header.classList.remove('preloading');
-          header.classList.add('preloader-done');
-        }
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-        return;
-      }
-      if (preloader.classList.contains('hide')) {
-        // already hidden
-        if (header) {
-          header.classList.remove('preloading');
-          header.classList.add('preloader-done');
-        }
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-        return;
-      }
-      preloader.classList.add('fade-out');
-      // match CSS transition (600ms)
-      setTimeout(() => {
-        preloader.classList.add('hide');
-        // do not remove preloader element from DOM — keep it for sibling selector logic
-        if (header) {
-          header.classList.remove('preloading');
-          header.classList.add('preloader-done');
-        }
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-      }, 620);
-    });
-
-    // If there's a preloader video, prefer the ended event. Ensure video can autoplay by muting.
-    if (video) {
-      try {
-        video.muted = true;
-        video.playsInline = true;
-      } catch (e) {}
-      // attempt to play; ignore rejection
-      try { video.play().catch(()=>{}); } catch(e) {}
-
-      // if ended, hide
-      video.addEventListener('ended', hideNow, { once: true });
-    }
-
-    // Fallbacks:
-    // 1) If some other code adds .hide class, watch for it and hide
-    if (preloader) {
-      const mo = new MutationObserver((mutations) => {
-        mutations.forEach(m => {
-          if (m.type === 'attributes' && preloader.classList.contains('hide')) {
-            hideNow();
-          }
-        });
-      });
-      mo.observe(preloader, { attributes: true, attributeFilter: ['class'] });
-
-      // 2) Hard fallback after 6000ms in case video fails or autoplay blocked
-      setTimeout(hideNow, 2200);
-
-      // 3) Also hide after window.load + short delay if video not present
-      if (!video) {
-        window.addEventListener('load', function () {
-          setTimeout(hideNow, 300);
-        });
-      }
-    } else {
-      // no preloader element — reveal header now
-      if (header) {
-        header.classList.remove('preloading');
-        header.classList.add('preloader-done');
-      }
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
-    }
-  }
-
   /* ---------- mobile nav ---------- */
 
   function setupMobileNav() {
@@ -155,19 +40,6 @@
         if (window.innerWidth <= 720) {
           document.body.classList.remove('nav-open');
         }
-      });
-    });
-  }
-
-  /* ---------- contact forms ---------- */
-
-  function setupForms() {
-    const forms = document.querySelectorAll('.contact-form');
-    forms.forEach((form) => {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        window.alert('Thank you! We will contact you shortly.');
-        try { form.reset(); } catch (err) {}
       });
     });
   }
@@ -273,15 +145,12 @@
       const track = carousel.querySelector('.carousel-track');
       if (!track) return;
 
-      // collect base children
       const baseChildren = Array.from(track.children);
       if (!baseChildren.length) return;
 
-      // create wrapper (will receive animation)
       const wrapper = document.createElement('div');
       wrapper.className = 'carousel-track-wrapper';
 
-      // create slide wrappers
       const slides = baseChildren.map(n => {
         const s = document.createElement('div');
         s.className = 'carousel-slide';
@@ -289,7 +158,6 @@
         return s;
       });
 
-      // populate wrapper with clones until width >= 2x viewport
       function populate() {
         wrapper.innerHTML = '';
         slides.forEach(s => wrapper.appendChild(s.cloneNode(true)));
@@ -298,12 +166,10 @@
           slides.forEach(s => wrapper.appendChild(s.cloneNode(true)));
           tries++;
         }
-        // append another full sequence so we have A + B
         const seq = wrapper.innerHTML;
         wrapper.insertAdjacentHTML('beforeend', seq);
       }
 
-      // clear original track and append wrapper
       track.innerHTML = '';
       track.appendChild(wrapper);
 
@@ -314,7 +180,6 @@
         const pxPerSec = 140;
         const duration = Math.max(6, Math.round(oneLoop / pxPerSec));
 
-        // create unique keyframes
         const name = `gv_carousel_${idx}_${Math.floor(Math.random()*1e6)}`;
         const style = document.createElement('style');
         style.textContent = `@keyframes ${name} { 0% { transform: translateX(var(--drag,0px)); } 100% { transform: translateX(calc(var(--drag,0px) - ${oneLoop}px)); } }`;
@@ -327,10 +192,8 @@
 
         attachNudgeDrag(wrapper);
 
-        // responsive rebuild
         window.addEventListener('resize', debounce(() => {
           populate();
-          // re-measure and reapply animation
           setTimeout(() => {
             const newTotal = wrapper.scrollWidth;
             const newOne = newTotal / 2;
@@ -340,13 +203,12 @@
           }, 100);
         }, 160));
       }).catch(() => {
-        // fallback: duplicate once
         try { wrapper.insertAdjacentHTML('beforeend', wrapper.innerHTML); } catch (e) {}
       });
     });
   }
 
-  /* ---------- clients carousel (logos) ---------- */
+
 
   function initClientsCarousels() {
     const wraps = document.querySelectorAll('.clients-carousel');
@@ -402,7 +264,7 @@
     });
   }
 
-  /* ---------- nudge drag helpers ---------- */
+
 
   function attachNudgeDrag(wrapper) {
     if (!wrapper) return;
@@ -428,7 +290,7 @@
     function onUp() {
       if (!down) return;
       down = false;
-      // ease back
+
       const start = parseFloat(getComputedStyle(wrapper).getPropertyValue('--drag')) || 0;
       const dur = 360;
       const t0 = performance.now();
@@ -482,16 +344,14 @@
     wrap.addEventListener('mouseleave', onUp);
   }
 
-  /* ---------- boot ---------- */
+
 
   function boot() {
-    setupPreloader();
     setupMobileNav();
-    setupForms();
     setupStats();
     setupScrollReveal();
     setupHoverTilt();
-    // initialize carousels after small delay
+
     setTimeout(() => {
       initPageCarousels();
       initClientsCarousels();
@@ -503,16 +363,5 @@
   } else {
     boot();
   }
-
-  // safety: if preloader element missing at load, ensure header visible
-  window.addEventListener('load', function () {
-    const pre = document.getElementById('preloader');
-    if (!pre) {
-      const header = document.querySelector('.site-header');
-      if (header) { header.classList.remove('preloading'); header.classList.add('preloader-done'); }
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
-    }
-  });
 
 })();
