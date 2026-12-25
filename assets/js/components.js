@@ -1,17 +1,3 @@
-/**
- * assets/js/components.js
- * Graphy Vector Studio — Web Components
- * Usage in every page:
- *   <gv-header page="home"></gv-header>   ← change "home" per page
- *   <gv-footer></gv-footer>
- *
- * Valid page values:
- *   home | works | contact | insights | about
- */
-
-/* ════════════════════════════════════════
-   GV-HEADER
-════════════════════════════════════════ */
 class GVHeader extends HTMLElement {
 
   connectedCallback() {
@@ -23,12 +9,10 @@ class GVHeader extends HTMLElement {
 
   _injectNavStyle() {
     // Active-link underline sits flush with the bottom edge of the header (desktop only).
-    // Injected from here so it works without editing styles.css.
     if (document.getElementById('gv-nav-style')) return;
     const style = document.createElement('style');
     style.id = 'gv-nav-style';
     style.textContent = `
-/* Pages with two nested <main class="page"> tags would get the 80px top padding twice. */
 main.page main.page { padding-top: 0 !important; }
 @media (min-width: 721px) {
   .site-header .nav-links { align-self: stretch !important; align-items: stretch !important; }
@@ -63,7 +47,7 @@ main.page main.page { padding-top: 0 !important; }
     </button>
     <nav class="nav-links">
       <a href="index.html"    class="nav-link${this._isActive(page, 'home')}">Home</a>
-      <a href="works.html"    class="nav-link${this._isActive(page, 'works')}">Works</a>
+      <a href="services.html"    class="nav-link${this._isActive(page, 'services')}">Services</a>
       <a href="contact.html"  class="nav-link${this._isActive(page, 'contact')}">Contact</a>
       <a href="insights.html" class="nav-link${this._isActive(page, 'insights')}">Insights</a>
       <a href="about.html"    class="nav-link${this._isActive(page, 'about')}">About Us</a>
@@ -77,6 +61,16 @@ main.page main.page { padding-top: 0 !important; }
     const preloader = this.querySelector('#preloader');
     const video     = this.querySelector('#preloader-video');
     const header    = this.querySelector('.site-header');
+    const unlock = () => {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    };
+
+    if (!preloader) { unlock(); return; }
+
+    const MIN_MS = 1200;   // always show the animation at least this long
+    const MAX_MS = 3500;   // never keep visitors waiting longer than this
+    const t0 = performance.now();
 
     if (header) header.classList.add('preloading');
     document.documentElement.style.overflow = 'hidden';
@@ -86,40 +80,30 @@ main.page main.page { padding-top: 0 !important; }
     const hide = () => {
       if (done) return;
       done = true;
-      if (preloader) {
-        preloader.classList.add('fade-out');
-        setTimeout(() => {
-          preloader.classList.add('hide');
-          if (header) {
-            header.classList.remove('preloading');
-            header.classList.add('preloader-done');
-          }
-          document.documentElement.style.overflow = '';
-          document.body.style.overflow = '';
-        }, 620);
-      } else {
+      preloader.classList.add('fade-out');
+      setTimeout(() => {
+        preloader.classList.add('hide');
         if (header) {
           header.classList.remove('preloading');
           header.classList.add('preloader-done');
         }
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-      }
+        unlock();
+      }, 620);
     };
+    const finish = () => setTimeout(hide, Math.max(0, MIN_MS - (performance.now() - t0)));
 
     if (video) {
       video.muted = true;
       video.playsInline = true;
-      try { video.play().catch(() => {}); } catch(e) {}
-      video.addEventListener('ended', hide, { once: true });
+      video.addEventListener('ended', finish, { once: true });
+      video.addEventListener('error', finish, { once: true });
+      const src = video.querySelector('source');
+      if (src) src.addEventListener('error', finish, { once: true });
+      try { video.play().catch(() => {}); } catch (e) {}
+    } else {
+      finish();
     }
-
-    // Hard fallback 2.2s
-    setTimeout(hide, 2200);
-
-    if (!video) {
-      window.addEventListener('load', () => setTimeout(hide, 300));
-    }
+    setTimeout(hide, MAX_MS);
   }
 }
 
@@ -197,9 +181,9 @@ class GVFooter extends HTMLElement {
       <h4>Links</h4>
       <ul class="footer-links">
         <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services &amp; Case Studies</a></li>
+        <li><a href="about.html">About Us</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a href="works.html">Works &amp; Case Studies</a></li>
-        <li><a href="contact.html">Start Consultation</a></li>
         <li><a href="privacy-policy.html">Privacy Policy</a></li>
         <li><a href="terms-of-service.html">Terms of Service</a></li>
       </ul>
