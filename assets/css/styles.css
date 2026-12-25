@@ -1,13 +1,7 @@
-/* =========================
-   FORCE single font (Inter) SITE-WIDE
-   Paste this at the TOP of styles.css
-   ========================= */
-
 :root {
-  /* main font family used everywhere */
+
   --site-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  /* existing theme vars (keep your values) */
   --bg-dark: #000000;
   --bg-light: #ffffff;
   --text-light: #f5f5f5;
@@ -27,28 +21,25 @@
   --transition: 0.2s ease-out;
 }
 
-/* Force the single font for everything (including headings, UI, code) */
+
 html, body, input, button, textarea, select, a {
   font-family: var(--site-font) !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Make headings slightly heavier for contrast (still Inter) */
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--site-font) !important;
-  font-weight: 700; /* change if you want lighter headings */
-  letter-spacing: 0; /* reset any serif-specific tracking */
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
-/* Ensure UI elements use same font weight as body by default */
+
 button, .btn, .nav-link {
   font-family: var(--site-font) !important;
   font-weight: 500;
 }
-
-/* Preserve your existing font-size rules — only font-family/weight forced */
-
 
 
 *,
@@ -57,12 +48,10 @@ button, .btn, .nav-link {
   box-sizing: border-box;
 }
 
-
-/* Preloader */
 #preloader {
   position: fixed;
   inset: 0;
-  background: #000; /* match your site theme */
+  background: #000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -71,13 +60,11 @@ button, .btn, .nav-link {
 }
 
 #preloader-video {
-  width: 220px;        /* adjust size */
   height: auto;
   opacity: 1;
   transition: opacity 0.6s ease-out;
 }
 
-/* When fade-out starts */
 #preloader.fade-out #preloader-video {
   opacity: 0;
 }
@@ -90,32 +77,27 @@ button, .btn, .nav-link {
   width: 45%;
 }
 
-
-
 html,
 body {
   margin: 0;
   padding: 0;
   background: var(--bg-dark);
   color: var(--text-light);
-  scroll-behavior: smooth;  /* smooth scroll effect */
+  scroll-behavior: smooth;
 }
-
 
 html,
 body {
-  overflow-x: hidden;   /* fallback */
+  overflow-x: hidden;
   overflow-x: clip;
   overflow-y: visible;
 }
 
 body {
   line-height: 1.5;
-  -webkit-overflow-scrolling: touch;  /* smooth touch momentum on iOS */
+  -webkit-overflow-scrolling: touch;  
   width: 100%;
 }
-
-
 
 img {
   max-width: 100%;
@@ -133,11 +115,6 @@ img {
   padding-top: 80px;
 }
 
-/* =========================
-   Header & Navigation
-   ========================= */
-
-/* ===== Apple-style Dark Glass Navigation Bar ===== */
 .site-header {
   position: fixed;
   top: 0;
@@ -145,24 +122,21 @@ img {
   right: 0;
   height: 64px;
 
-  /* Better frosted glass effect */
-  background: rgba(10, 10, 10, 0.55); /* semi-transparent dark glass */
+  background: rgba(10, 10, 10, 0.55);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
 
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 
-  /* Slight gradient for depth */
   background-image: linear-gradient(
     to bottom,
     rgba(255, 255, 255, 0.05),
     rgba(0, 0, 0, 0.25)
   );
 
-  z-index: 10050; /* stay above carousel */
+  z-index: 10050; 
 }
 
-/* Glass noise overlay */
 .site-header::before {
   content: "";
   position: absolute;
@@ -172,7 +146,6 @@ img {
   background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2P4//8/AwAI/AL+FQfc4QAAAABJRU5ErkJggg==');
   opacity: 0.08;
 }
-
 
 .nav-container {
   display: flex;
@@ -256,8 +229,6 @@ img {
   color: var(--accent);
 }
 
-/* Apple-style hamburger */
-
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -279,15 +250,9 @@ img {
   transform-origin: 10% 50%;
 }
 
-
-/* Prevent background scroll when mobile menu is open */
 body.nav-open {
   overflow: hidden;
 }
-
-/* Morph into X when open */
-
-
 
 body.nav-open .nav-toggle span:nth-child(1) {
   transform: translateY(3px) rotate(45deg);
@@ -301,8 +266,6 @@ body.nav-open .nav-toggle span:nth-child(2) {
 body.nav-open .nav-toggle span:nth-child(3) {
   transform: translateY(-3px) rotate(-45deg);
 }
-
-/* Mobile nav panel */
 
 @media (max-width: 720px) {
   .nav-toggle {
@@ -326,7 +289,6 @@ body.nav-open .nav-toggle span:nth-child(3) {
     transition: opacity 200ms ease-out, transform 220ms ease-out;
   }
 
-
   body.nav-open .nav-links {
     opacity: 1;
     pointer-events: auto;
@@ -335,12 +297,7 @@ body.nav-open .nav-toggle span:nth-child(3) {
 
   .nav-link {
     font-size: 0.86rem;
-  }
-}
-
-/* =========================
-   Sections & Text
-   ========================= */
+  }}
 
 .section {
   padding: 1.5rem 0;
@@ -412,8 +369,6 @@ body.nav-open .nav-toggle span:nth-child(3) {
   font-size: 0.98rem;
 }
 
-/* Buttons */
-
 .btn {
   border-radius: 999px;
   padding: 0.7rem 1.6rem;
@@ -456,8 +411,6 @@ body.nav-open .nav-toggle span:nth-child(3) {
   width: 100%;
 }
 
-/* Stats bar */
-
 .stats-bar {
   padding: 1.4rem 0;
   background: var(--bg-dark);
@@ -465,7 +418,6 @@ body.nav-open .nav-toggle span:nth-child(3) {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* 4 stats always in one row */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -488,8 +440,6 @@ body.nav-open .nav-toggle span:nth-child(3) {
   color: var(--muted-light);
 }
 
-
-/* ===== Clients logo carousel (infinite smooth with dark fade masks) ===== */
 .clients-section {
   padding: 2rem 0 3rem;
   position: relative;
@@ -512,7 +462,6 @@ body.nav-open .nav-toggle span:nth-child(3) {
   padding: 10px 0;
 }
 
-/* moving track - JS will clone to make seamless loop */
 .clients-track {
   display: flex;
   gap: 1.5rem;
@@ -520,7 +469,6 @@ body.nav-open .nav-toggle span:nth-child(3) {
   will-change: transform;
 }
 
-/* each logo box */
 .clients-slide {
   flex: 0 0 auto;
   display: flex;
@@ -534,7 +482,6 @@ body.nav-open .nav-toggle span:nth-child(3) {
   transition: transform 260ms ease, box-shadow 260ms ease, filter 260ms ease;
 }
 
-/* logo image sizing */
 .clients-slide img {
   max-height: auto;
   max-width: auto;
@@ -542,13 +489,11 @@ body.nav-open .nav-toggle span:nth-child(3) {
   display: block;
 }
 
-/* subtle hover pop (non-blocking) */
 .clients-slide:hover {
   transform: translateY(-4px) scale(1.02);
   box-shadow: 0 20px 40px rgba(0,0,0,0.45);
 }
 
-/* fade masks on both sides (dark overlay that vanishes logos) */
 .clients-fade {
   position: absolute;
   top: 0;
@@ -567,30 +512,12 @@ body.nav-open .nav-toggle span:nth-child(3) {
   background: linear-gradient(270deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0.0) 100%);
 }
 
-/* responsive */
 @media (max-width: 900px) {
   .clients-slide { min-width: 140px; height: 64px; }
-  .clients-fade { width: 18%; }
-}
+  .clients-fade { width: 18%; }}
 @media (max-width: 540px) {
   .clients-slide { min-width: 120px; height: 56px; }
-  .clients-fade { width: 22%; }
-}
-
-/* Freebies grid */
-.freebies-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-}
-
-.freebie-item h3 { margin-top:0; margin-bottom:6px; }
-.freebie-item p.muted { color: var(--muted-dark); font-size:0.92rem; }
-
-
-/* =========================
-   Cards & grids
-   ========================= */
+  .clients-fade { width: 22%; }}
 
 .card,
 .card-lg {
@@ -611,8 +538,6 @@ body.nav-open .nav-toggle span:nth-child(3) {
   border-color: var(--accent-soft);
 }
 
-/* Cards in white sections */
-
 .section.light .card,
 .section.light .card-lg {
   background: var(--card-light);
@@ -620,8 +545,6 @@ body.nav-open .nav-toggle span:nth-child(3) {
   border-color: var(--border-light);
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
 }
-
-/* Service cards (generic) */
 
 .service-card {
   min-height: 120px;
@@ -637,63 +560,11 @@ body.nav-open .nav-toggle span:nth-child(3) {
   gap: 1.5rem;
 }
 
-/* Main card grids – 2–3 per row depending on width */
-
 .services-grid,
-.team-grid,
-.testimonials-grid,
-.insights-grid {
+.testimonials-grid {
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 }
 
-/* WORKS cards – squares & organized */
-
-.works-grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-}
-
-.work-card {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-size: 0.95rem;
-  padding: 1.2rem;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-}
-
-.work-card span {
-  position: relative;
-  z-index: 1;
-}
-
-/* Optional image backgrounds */
-
-.work-card.has-bg {
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.work-card.has-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    145deg,
-    rgba(0, 0, 0, 0.82),
-    rgba(0, 0, 0, 0.4)
-  );
-  z-index: 0;
-}
-
-/* ====== Carousel: no-pause on hover + drag offset support ====== */
 .carousel-wrap {
   overflow: hidden;
   padding: 0;
@@ -703,7 +574,6 @@ body.nav-open .nav-toggle span:nth-child(3) {
   z-index: 1;
 }
 
-/* masking container */
 .carousel {
   position: relative;
   width: 100%;
@@ -711,7 +581,6 @@ body.nav-open .nav-toggle span:nth-child(3) {
   border-radius: inherit;
 }
 
-/* track that is animated. NOTE: animation uses --drag variable */
 .carousel-track {
   display: flex;
   gap: 1rem;
@@ -719,7 +588,7 @@ body.nav-open .nav-toggle span:nth-child(3) {
   will-change: transform;
 }
 
-/* single slide */
+
 .carousel-slide {
   flex: 0 0 auto;
   display: block;
@@ -727,7 +596,7 @@ body.nav-open .nav-toggle span:nth-child(3) {
   overflow: hidden;
 }
 
-/* image sizing */
+
 .carousel-slide img {
   display: block;
   width: 100%;
@@ -738,65 +607,18 @@ body.nav-open .nav-toggle span:nth-child(3) {
   border: 1px solid rgba(0,0,0,0.06);
 }
 
-/* wrapper that we animate (it will be duplicated/cloned by JS) */
+
 .carousel-track-wrapper {
   display: flex;
-  /* default drag offset */
   --drag: 0px;
   transform: translateX(var(--drag));
-  /* animation will be applied inline by JS for correct duration */
 }
 
-/* IMPORTANT: remove pause-on-hover entirely — user requested it must never stop */
-/* (previous rule '.carousel:hover .carousel-track-wrapper { animation-play-state: paused !important; }' must be removed) */
 
-/* Keyframes for the loop: note we animate from translateX(var(--drag)) → translateX(calc(var(--drag) - 50%))
-   This allows the JS to set --drag dynamically while animation keeps running */
-@keyframes carousel-scroll {
-  0% {
-    transform: translateX(var(--drag));
-  }
-  100% {
-    transform: translateX(calc(var(--drag) - 50%));
-  }
-}
-
-/* reduced-motion accessibility still honored */
 @media (prefers-reduced-motion: reduce) {
   .carousel-track-wrapper {
     animation: none !important;
-  }
-}
-
-
-
-
-/* Placeholders */
-
-.mockup-placeholder,
-.video-wrapper,
-.gallery-card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-height: 220px;
-  font-size: 0.95rem;
-}
-
-.section.dark .mockup-placeholder,
-.section.dark .video-wrapper,
-.section.dark .gallery-card {
-  background: #101010;
-}
-
-.section.light .mockup-placeholder,
-.section.light .video-wrapper,
-.section.light .gallery-card {
-  background: #f3f3f3;
-}
-
-/* Testimonials */
+  }}
 
 .testimonial p {
   color: var(--muted-light);
@@ -820,7 +642,7 @@ body.nav-open .nav-toggle span:nth-child(3) {
   color: var(--muted-dark);
 }
 
-/* Why choose us */
+
 
 .why-grid {
   display: grid;
@@ -828,118 +650,12 @@ body.nav-open .nav-toggle span:nth-child(3) {
   gap: 1.5rem;
 }
 
-/* About */
 
-.about-hero {
-  padding-top: 1rem;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr);
-  gap: 2.4rem;
-  margin-bottom: 3rem;
-}
-
-.about-grid.reverse {
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr);
-}
-
-.image-placeholder {
-  background: #eeeeee;
-}
-
-/* Team */
-
-.team-card {
-  padding: 0;
-  overflow: hidden;
-}
-
-.avatar-placeholder {
-  height: 180px;
-  background: #222222;
-}
-
-.team-meta {
-  padding: 1rem 1.2rem 1.2rem;
-}
-
-.team-meta .role {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--muted-light);
-}
-
-.team-meta .name {
-  display: block;
-  font-weight: 600;
-  margin-top: 0.25rem;
-}
-
-/* Insights */
-
-.insight-card h3 {
-  margin-top: 0;
-  margin-bottom: 0.4rem;
-}
-
-.insight-card p {
-  color: var(--muted-light);
-  font-size: 0.9rem;
-}
-
-.section.light .insight-card p {
-  color: var(--muted-dark);
-}
-
-.text-link {
-  display: inline-block;
-  margin-top: 0.8rem;
-  font-size: 0.85rem;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.text-link:hover {
-  text-decoration: underline;
-}
-
-/* Contact */
-
-.contact-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
-  gap: 2.5rem;
-  align-items: flex-start;
-}
-
-.contact-info .meta {
-  font-size: 0.9rem;
-  color: var(--muted-light);
-}
-
-.section.light .contact-info .meta {
-  color: var(--muted-dark);
-}
-
-.contact-info h3 {
-  margin-top: 1.2rem;
-}
-
-/* Forms */
 
 .contact-form {
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
 }
 
 input,
@@ -994,14 +710,7 @@ select {
   background-repeat: no-repeat;
 }
 
-.privacy-note {
-  font-size: 0.78rem;
-  color: var(--muted-light);
-}
 
-/* =========================
-   Scroll reveal & hover tilt
-   ========================= */
 
 .reveal-on-scroll {
   opacity: 0;
@@ -1054,9 +763,6 @@ select {
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
-/* =========================
-   Footer
-   ========================= */
 
 .site-footer {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -1131,9 +837,7 @@ select {
   color: var(--muted-light);
 }
 
-/* =========================
-   Responsive
-   ========================= */
+
 
 @media (max-width: 900px) {
   .hero-inner {
@@ -1141,15 +845,9 @@ select {
     align-items: flex-start;
   }
 
-  /* still 4 stats in one row */
+
   .stats-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .about-grid,
-  .about-grid.reverse,
-  .contact-layout {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .footer-grid {
@@ -1158,21 +856,12 @@ select {
 
   .container {
     padding: 0 1.2rem;
-  }
-
-  .works-grid {
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  }
-}
+  }}
 
 @media (max-width: 540px) {
-  /* still 4 stats in one row */
+
   .stats-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .form-row {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero {
@@ -1183,154 +872,114 @@ select {
     padding-top: 72px;
   }
 
-  /* 2 cards per row on small screens */
+
   .services-grid,
-  .team-grid,
-  .testimonials-grid,
-  .insights-grid {
+.testimonials-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.9rem;
-  }
-
-  .works-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .work-card {
-    aspect-ratio: 4 / 5; /* a little taller on tiny screens */
-  }
-}
+  }}
 
 
-/* ===== TEMPORARY / DEFENSIVE: make carousel sit above neighbors and avoid being clipped ===== */
 .carousel-wrap {
   position: relative !important;
-  z-index: 1000 !important;          /* bring carousel above siblings that might overlap */
-  overflow: visible !important;      /* allow carousel contents to show (no clipping) */
-  margin-bottom: 0.8rem;             /* small gap so the next section doesn't bump into it */
+  z-index: 1000 !important;          
+  overflow: visible !important;     
+  margin-bottom: 0.8rem;             
 }
 
-/* the inner animated wrapper should stay clipped inside the wrap but we allowed visible above.
-   ensure the animated wrapper doesn't expand layout unexpectedly */
+
 .carousel-track-wrapper {
   will-change: transform;
   z-index: 1;
 }
 
-/* ensure the immediate following section does not overlap the carousel:
-   increases spacing and ensures it paints underneath */
 .carousel-wrap + .section,
-.carousel-wrap + .card-lg,
-.carousel-wrap + .mockup-placeholder {
+.carousel-wrap + .card-lg {
   margin-top: 1.25rem !important;
   position: relative;
   z-index: 0;
 }
 
-/* if the mockup below uses .card-lg or .mockup-placeholder, force it not to overlap */
-.card-lg,
-.mockup-placeholder {
+
+.card-lg {
   transform: translateZ(0);
   backface-visibility: hidden;
 }
 
-/* if you still want hard clipping within rounded corners but no outer overlap,
-   uncomment the following (keeps rounded stroke but removes visible background gap)
-*/
-/*
-.carousel {
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-}
-*/
 
 
-/* ===== HEADER ALWAYS ON TOP (fix overlap) ===== */
-
-/* Make sure header is in the top stacking context and above carousels */
 .site-header {
-  position: fixed;     /* should already be fixed, but ensure it */
+  position: fixed;     
   top: 0;
   left: 0;
   right: 0;
-  z-index: 10050;      /* much higher than carousel; adjust if needed */
+  z-index: 10050;      
 }
 
-/* Put carousel under the header (defensive) */
+
 .carousel-wrap {
-  z-index: 1;          /* keep carousel visible above normal content, but below header */
+  z-index: 1;          
   position: relative;
 }
 
-/* ---------- SEAMLESS CAROUSEL PATCH (replace previous carousel CSS) ---------- */
 
-/* outer mask: single rounded container that clips everything */
 .carousel-wrap {
   position: relative;
-  overflow: hidden;              /* clip children to this rounded rect */
+  overflow: hidden;              
   border-radius: var(--radius-lg); 
   width: 100%;
-  z-index: 1;                    /* below header but above page content */
+  z-index: 1;                    
   background: transparent;
 }
 
-/* inner carousel viewport (no own radius) */
+
 .carousel {
   width: 100%;
-  overflow: visible;             /* allow track transforms, but wrap will clip */
-  border-radius: 0;              /* no radius here */
+  overflow: visible;             
+  border-radius: 0;              
   position: relative;
 }
 
-/* the moving track: no gap between slides so no seams */
+
 .carousel-track {
   display: flex;
-  gap: 0;                        /* IMPORTANT: remove gap so slides butt up */
+  gap: 0;                        
   align-items: stretch;
   will-change: transform;
-  /* keep animation applied via JS as before */
+
 }
 
-/* slide wrappers: remove border/border-radius so they don't show seams */
+
 .carousel-slide {
   flex: 0 0 auto;
   display: block;
-  border-radius: 0 !important;   /* ensure slides themselves have no rounding */
+  border-radius: 0 !important;   
   overflow: hidden;
   margin: 0;
   border: 0;
   background: transparent;
 }
 
-/* image inside slide: remove border and rounding */
+
 .carousel-slide img {
   display: block;
   width: 100%;
-  height: 360px;                 /* keep your chosen height */
+  height: 360px;                
   object-fit: cover;
-  border-radius: 0 !important;   /* critical */
-  border: 0 !important;          /* remove any thin outline */
+  border-radius: 0 !important;   
+  border: 0 !important;          
 
 }
 
-/* If you previously added shadows on slides, move them to the track container
-   so shadows don't create extra visual edges. Example: (optional)
-*/
 .carousel-track .carousel-slide img {
   box-shadow: none;
 }
 
-/* =========================
-   CAROUSEL FADE — SOFT MASK (MATCHES TRUSTED BY)
-   ========================= */
-
 .carousel-fade {
-  width: 6%;                /* narrow = premium */
+  width: 6%;               
   pointer-events: none;
   z-index: 60;
 }
-
 
 /* LEFT fade */
 .carousel-fade-left {
@@ -1343,7 +992,7 @@ select {
   );
 }
 
-/* RIGHT fade */
+
 .carousel-fade-right {
   right: 0;
   background: linear-gradient(
@@ -1354,35 +1003,28 @@ select {
   );
 }
 
-/* Mobile: slightly stronger but still soft */
+
 @media (max-width: 600px) {
   .carousel-fade {
     width: 10%;
-  }
-}
+  }}
 
 
-
-/* If any nearby card elements used transform to fix GPU rendering, make sure they don't create higher stacking above header.
-   Only apply if you added transform: translateZ(0) previously. If not needed, you can remove this override. */
-.card-lg,
-.mockup-placeholder {
-  transform: none !important;  /* remove transform stacking context if causing layering problems */
+.card-lg {
+  transform: none !important;  
   backface-visibility: hidden;
 }
 
-/* If you prefer not to remove transforms globally, instead lower the z-index of those stacking contexts */
 .card-lg[style], .card-lg {
   z-index: 0;
 }
 
-/* Ensure mobile nav overlay still appears above everything when opened */
+
 body.nav-open .nav-links {
-  z-index: 10060; /* above header for the menu overlay */
+  z-index: 10060; 
 }
 
 
-/* Roadmap (How we work) */
 .roadmap-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1422,33 +1064,24 @@ body.nav-open .nav-links {
 .roadmap-step h4 { margin:0; font-size:1.05rem; }
 .roadmap-step p { margin:0; color:var(--muted-light); font-size:0.94rem; }
 
-/* reveal interaction */
+
 .roadmap-step:hover {
   transform: translateY(-8px) scale(1.02);
   box-shadow: 0 26px 80px rgba(0,0,0,0.56);
 }
 
-/* responsive */
+
 @media (max-width:980px) {
-  .roadmap-grid { grid-template-columns: repeat(2,1fr); }
-}
+  .roadmap-grid { grid-template-columns: repeat(2,1fr); }}
 @media (max-width:540px) {
-  .roadmap-grid { grid-template-columns: 1fr; }
-}
+  .roadmap-grid { grid-template-columns: 1fr; }}
 
 
-
-/* -------------------------
-   Preloader / header visibility fix
-   ------------------------- */
-
-/* Make sure preloader sits above everything (higher than header z-index) */
 #preloader {
-  z-index: 100500 !important; /* higher than .site-header (10050) */
+  z-index: 100500 !important; 
 }
 
-/* Defensive selectors: if preloader exists/visible, hide header until preloader is gone.
-   Works whether #preloader is before or after header in DOM (sibling selector + explicit class). */
+
 #preloader:not(.hide) ~ .site-header,
 #preloader:not(.hide) + .site-header,
 .site-header.preloading {
@@ -1458,7 +1091,7 @@ body.nav-open .nav-links {
   transition: opacity 260ms ease-out, visibility 260ms ease-out;
 }
 
-/* When preloader removed (we will toggle .preloader-done via JS), show header */
+
 .site-header {
   transition: opacity 260ms ease-out, visibility 260ms ease-out;
 }
@@ -1468,92 +1101,72 @@ body.nav-open .nav-links {
   pointer-events: auto;
 }
 
-
-/* Preloader: bigger on phones */
 @media (max-width: 768px) {
   #preloader-video {
-    width: 100% !important;       /* full screen width instead of 45% */
-    transform: scale(1.8);        /* enlarges the logo inside the frame */
-  }
-}
+    width: 100% !important;       
+    transform: scale(1.8);        
+  }}
 
 
-/* -------------------------
-   Carousel seam & animation defaults
-   ------------------------- */
-
-/* Ensure the viewport clip is the canonical clipping container */
 .carousel-wrap {
   overflow: hidden;
   border-radius: var(--radius-lg);
 }
 
-/* The moving track should have no gap between slides */
 .carousel-track {
-  gap: 0;                        /* force no gap so slides butt up exactly */
+  gap: 0;                        
   align-items: stretch;
   display: flex;
   will-change: transform;
 }
 
-/* The wrapper that is animated must use linear timing for perfect loop */
+
 .carousel-track-wrapper {
   --drag: 0px;
   transform: translateX(var(--drag));
   will-change: transform;
   animation-iteration-count: infinite;
   animation-timing-function: linear;
-  animation-name: none; /* JS will assign animation with proper duration */
+  animation-name: none; 
 }
 
-/* If animation is applied by JS, ensure it can't be paused by hover */
+
 .carousel, .carousel-track-wrapper {
   -webkit-animation-play-state: running !important;
   animation-play-state: running !important;
 }
 
-/* small responsive smoothing (keeps heights consistent on iPad/large screens) */
 .carousel-slide img {
   object-fit: cover;
   display: block;
-  width: auto; /* allow images to keep intrinsic widths so track width is correct */
-  min-width: 200px; /* preserve your existing minimum */
+  width: auto; 
+  min-width: 200px; 
 }
 
 
-/* === CAROUSEL IMAGE SIZE (DEVICE RESPONSIVE) === */
 .carousel-slide img {
   display: block;
-  height: clamp(180px, 28vw, 420px); /* mobile → tablet → desktop */
+  height: clamp(180px, 28vw, 420px); 
   width: auto;
   min-width: 220px;
   object-fit: cover;
 }
 
 
-/* =========================
-   FOOTER RESPONSIVE LOGIC FIX
-   ========================= */
-
-/* Tablets (iPad Air & iPad Pro) → KEEP DESKTOP FOOTER */
 @media (max-width: 1024px) and (min-width: 601px) {
   .footer-grid {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
     gap: 2rem;
     text-align: left;
-  }
-}
+  }}
 
-/* Phones ONLY → stacked footer */
+
 @media (max-width: 600px) {
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 1.2rem;
     text-align: left;
-  }
-}
-
-
+  }}
 
 .lottie-preview {
   width: 100%;
@@ -1570,9 +1183,6 @@ body.nav-open .nav-links {
   border: 0;
 }
 
-
-
-
 .s3d-frame video {
   width: 100%;
   height: 100%;
@@ -1586,14 +1196,10 @@ body.nav-open .nav-links {
   overflow: hidden;
 }
 
-
-
   @media (min-width: 721px) {
   .nav-links { align-self: stretch; align-items: stretch; }
   .nav-link  { display: flex; align-items: center; }
-  .nav-link::after { left: 0; bottom: 0; height: 3px; }
-}
-
+  .nav-link::after { left: 0; bottom: 0; height: 3px; }}
 
 .accent-word {
   font-family: 'Playfair Display', Georgia, serif !important;
@@ -1604,9 +1210,6 @@ body.nav-open .nav-links {
   letter-spacing: -0.01em;
 }
 
-
-
-/* ── Hero atmosphere ── */
 .hero { position: relative; overflow: hidden; }
 .hero-inner { position: relative; z-index: 1; }
 
@@ -1617,9 +1220,7 @@ body.nav-open .nav-links {
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  /* quiet ambient glow that is there even before anyone moves the mouse */
   background: radial-gradient(60% 55% at 60% 45%, rgba(47,157,255,.10), transparent 70%);
-  /* feather every edge into the black so there is no visible box */
   -webkit-mask-image:
     linear-gradient(to right,  transparent 0%, #000 30%, #000 88%, transparent 100%),
     linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
@@ -1631,5 +1232,4 @@ body.nav-open .nav-links {
 }
 
 @media (max-width: 900px) {
-  .hero-fx { width: 100%; opacity: .55; }
-}
+  .hero-fx { width: 100%; opacity: .55; }}
