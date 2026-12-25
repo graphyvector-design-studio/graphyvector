@@ -94,7 +94,11 @@
 .lr-sw button.on{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
 .lr-sw [data-v=dark]{background:#070707}.lr-sw [data-v=light]{background:#f1f1f1}.lr-sw [data-v=blue]{background:#2f9dff}
 .lr-sw [data-v=check]{background:conic-gradient(#555 25%,#999 0 50%,#555 0 75%,#999 0) 0 0/10px 10px}
-.lr-play:focus-visible,.lr-seg button:focus-visible,.lr-sw button:focus-visible,.lr-tab:focus-visible,.lr-tile:focus-visible,.lr-rt:focus-visible,.lr-switch:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lr-play:focus-visible,
+.lr-seg button:focus-visible,
+.lr-sw button:focus-visible,
+.lr-tab:focus-visible,
+.lr-switch:focus-visible {outline:2px solid #fff;outline-offset:2px}
 
 .lr-tabs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
 .lr-tab{position:relative;width:100%;display:grid;grid-template-columns:44px 1fr;gap:.8rem;text-align:left;padding:1rem 1.1rem 1.1rem;border-radius:18px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer;overflow:hidden;transition:background .25s,border-color .25s}
@@ -111,8 +115,6 @@
 .lr-tab.on::after{opacity:1}
 
 .lr-fig{margin:0}
-.lr-cap{margin-top:1rem;font-size:.86rem;color:var(--muted-light);line-height:1.6}
-.lr-cap strong{color:var(--text-light);font-weight:600}
 .lr-yt{position:relative;aspect-ratio:16/9;border-radius:var(--radius-lg);overflow:hidden;background:#0a0a0a;border:1px solid var(--border-dark);box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .lr-yt-btn{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;color:#fff;font:inherit;display:grid;place-items:center;
   background:radial-gradient(60% 80% at 50% 45%,rgba(47,157,255,.22),transparent 70%),repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 14px,transparent 14px 28px),#0a0a0a;background-size:cover;background-position:center}
@@ -293,8 +295,7 @@
   .lr-float.a{left:2%}.lr-float.b{right:2%}.lr-float.c{left:2%}
   .lr-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lr-pick{grid-template-columns:1fr}
-  .lr-rstage{min-height:360px}
-}
+  .lr-rstage{min-height:360px}}
 @media (max-width:720px){
   .section.lr-sec{padding:3.5rem 0}
   .lr-cards,.lr-where{grid-template-columns:1fr}
@@ -306,13 +307,10 @@
   .lr-r2{justify-content:flex-start}
   .lr-rstage{min-height:320px}
   .lr-rhint{font-size:.68rem}
-  .lr-cmp li{grid-template-columns:64px 1fr 1fr}
-}
+  .lr-cmp li{grid-template-columns:64px 1fr 1fr}}
 @media (prefers-reduced-motion:reduce){
   .lr-float .lr-chip,.lr-hint,.lr-rhint i{animation:none}
-  .lr-stage-lot,.lr-float{transition:none}
-}
-</style>
+  .lr-stage-lot,.lr-float{transition:none}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between Lottie and Rive?", "acceptedAnswer": {"@type": "Answer", "text": "Lottie plays an animation. Rive reacts to the user. We pick one per project, or use both."}}, {"@type": "Question", "name": "What files will I get?", "acceptedAnswer": {"@type": "Answer", "text": "Optimized .json (or .lottie) for Lottie, and a .riv file for Rive, ready for production."}}, {"@type": "Question", "name": "Will animation slow my site?", "acceptedAnswer": {"@type": "Answer", "text": "No. Files are vector and usually a few KB to a few dozen KB, and they load lazily."}}, {"@type": "Question", "name": "Can you animate my existing brand or illustrations?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We keep your colors, shapes and style, and only add the motion."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Simple animations take a few days. Larger motion systems take longer. Send your screens for a real estimate."}}, {"@type": "Question", "name": "Do you help with putting it on my site?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We send the files with copy-paste code for web, and notes for iOS and Android."}}]}</script>
 </head>
 <body>
@@ -334,7 +332,7 @@
         </p>
         <div class="hero-actions">
           <a href="contact.html" class="btn primary">Discuss Your Project</a>
-          <a href="works.html" class="btn ghost">Download FREE Works on <img src="./assets/icons/lottiefiles.svg" style="width: 150px;" alt="LottieFiles"></a>
+          <a href="services.html" class="btn ghost">Download FREE Works on <img src="./assets/icons/lottiefiles.svg" style="width: 150px;" alt="LottieFiles"></a>
         </div>
         <ul class="lr-hero-meta">
           <li>Lottie JSON</li><li>Rive</li><li>Web &amp; App ready</li>
