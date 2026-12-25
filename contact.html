@@ -7,17 +7,14 @@
   <meta name="description" content="Get in touch with Graphy Vector Studio for motion design, brand identity, 3D and print projects. Response within 2–4 hours." />
   <link rel="stylesheet" href="assets/css/styles.css" />
 
-  <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="./assets/Favicon/favicon-small.svg">
   <link rel="icon" type="image/png" sizes="512x512" href="./assets/Favicon/favicon-big.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/Favicon/apple-touch-icon.png">
   <meta name="theme-color" content="#000000">
   <style>
-    /* ═══ CONTACT: minimal, one-step form ═══ */
     .ct-ey{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 1rem;display:flex;align-items:center;gap:.6rem}
     .ct-ey::before{content:"";width:28px;height:1px;background:var(--accent)}
 
-    /* hero */
     .ct-hero{position:relative;overflow:hidden;padding:5.5rem 0 4rem}
     .ct-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 90% at 85% 0%,rgba(47,157,255,.2),transparent 70%);pointer-events:none}
     .ct-hero .container{position:relative}
@@ -28,10 +25,8 @@
     .ct-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:ctPulse 2s ease-in-out infinite}
     @keyframes ctPulse{50%{transform:scale(1.5);opacity:.55}}
 
-    /* layout */
     .ct-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:start}
 
-    /* ── MINIMAL FORM ── */
     .ct-form{display:flex;flex-direction:column;gap:2rem}
     .ct-grid2{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
     .ct-f{position:relative;padding-top:1.3rem}
@@ -78,7 +73,6 @@
     .ct-done h2{margin:0 0 .5rem;font-size:2.2rem;font-weight:900;letter-spacing:-.04em;color:#111}
     .ct-done p{margin:0;color:#777;max-width:38ch;line-height:1.6}
 
-    /* ── SIDE ── */
     .ct-side{display:flex;flex-direction:column;gap:2.2rem;position:sticky;top:96px}
     .ct-blk h3{margin:0 0 .9rem;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#aaa}
     .ct-row{display:flex;align-items:center;gap:.9rem;padding:.95rem 0;border-bottom:1px solid #ececec;text-decoration:none;color:#111}
@@ -102,7 +96,6 @@
     .ct-soc a{flex:1;text-align:center;padding:.75rem .4rem;border:1px solid #e1e1e1;border-radius:14px;font-size:.82rem;font-weight:700;color:#111;text-decoration:none;transition:all .2s}
     .ct-soc a:hover{background:#111;border-color:#111;color:#fff}
 
-    /* ── FAQ ── */
     .ct-faq{max-width:820px;margin:0 auto}
     .ct-faq h2{margin:0 0 1.6rem;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:-.045em;text-align:center}
     .ct-q{border-bottom:1px solid #242424}
@@ -118,16 +111,13 @@
 
     @media(max-width:900px){
       .ct-layout{grid-template-columns:1fr}
-      .ct-side{position:static}
-    }
+      .ct-side{position:static}}
     @media(max-width:560px){
       .ct-hero{padding:3.5rem 0 2.6rem}
       .ct-grid2{grid-template-columns:1fr;gap:2rem}
       .ct-submit{width:100%;justify-content:center}
-      .ct-f input,.ct-f textarea{font-size:1.05rem}
-    }
-    @media(prefers-reduced-motion:reduce){.ct-dot{animation:none}.ct-tick svg{animation:none;stroke-dashoffset:0}.ct-done.show{animation:none}}
-  </style>
+      .ct-f input,.ct-f textarea{font-size:1.05rem}}
+    @media(prefers-reduced-motion:reduce){.ct-dot{animation:none}.ct-tick svg{animation:none;stroke-dashoffset:0}.ct-done.show{animation:none}}</style>
 </head>
 <body>
 
@@ -135,7 +125,6 @@
 
 <main class="page">
 
-  <!-- ─── HERO ─── -->
   <section class="section dark ct-hero reveal-on-scroll">
     <div class="container">
       <p class="ct-ey">Contact</p>
@@ -148,18 +137,11 @@
     </div>
   </section>
 
-  <!-- ─── FORM + CONTACT ─── -->
   <section class="section light reveal-on-scroll">
     <div class="container">
       <div class="ct-layout">
 
         <div>
-          <!--
-            👉 WHERE MESSAGES GO
-            data-endpoint = your Formspree / Web3Forms link, e.g. https://formspree.io/f/xxxxxxx
-            Leave it empty and the form opens the visitor's email app with the message filled in,
-            addressed to data-email.
-          -->
           <form class="ct-form" id="ctForm" novalidate data-endpoint="" data-email="hello@graphyvector.com">
 
             <div class="ct-grid2">
@@ -207,7 +189,6 @@
               </div>
             </fieldset>
 
-            <!-- spam trap: leave empty -->
             <input class="ct-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <div class="ct-send">
@@ -271,7 +252,6 @@
     </div>
   </section>
 
-  <!-- ─── FAQ ─── -->
   <section class="section dark reveal-on-scroll">
     <div class="container">
       <div class="ct-faq">
@@ -297,19 +277,16 @@
   var $=function(id){return document.getElementById(id);};
   var status=$('ctStatus'), btn=$('ctSubmit'), toast=$('ctToast'), tt;
 
-  /* textarea grows as you type */
   var ta=$('ctMsg');
   function grow(){ ta.style.height='auto'; ta.style.height=Math.max(48,ta.scrollHeight)+'px'; }
   ta.addEventListener('input',grow); grow();
 
-  /* clear the red error as soon as someone fixes the field */
   form.addEventListener('input',function(e){
     var f=e.target.closest('.ct-f'); if(f) f.classList.remove('bad');
     if(e.target.name==='service') $('ctServices').classList.remove('bad');
     status.innerHTML='';
   });
 
-  /* copy buttons */
   function say(t){ toast.textContent=t; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('on');},1600); }
   [].forEach.call(document.querySelectorAll('.ct-copy'),function(b){
     b.addEventListener('click',function(){
@@ -329,7 +306,7 @@
     flag(email,!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
     flag(msg,!msg.value.trim());
     if(bad){ bad.focus(); return; }
-    if(form.website.value) return;               /* bot filled the hidden field */
+    if(form.website.value) return;              
 
     var services=[].map.call(form.querySelectorAll('input[name=service]:checked'),function(c){return c.value;}).join(', ')||'Not specified';
     var budget=(form.querySelector('input[name=budget]:checked')||{}).value||'Not specified';
@@ -343,7 +320,6 @@
         .catch(function(){ btn.disabled=false; btn.firstChild.nodeValue='Send message ';
           status.innerHTML='Something went wrong. Please email me at <a href="mailto:'+form.dataset.email+'">'+form.dataset.email+'</a>.'; });
     } else {
-      /* no form service connected yet: open the visitor's email app with everything filled in */
       var body='Name: '+data.name+'\nEmail: '+data.email+'\nNeeds: '+data.services+'\nBudget: '+data.budget+'\n\n'+data.message;
       window.location.href='mailto:'+form.dataset.email+'?subject='+encodeURIComponent('Project inquiry from '+data.name)+'&body='+encodeURIComponent(body);
       show('Almost there.','Your email app should open with the message ready. Just press send.');
