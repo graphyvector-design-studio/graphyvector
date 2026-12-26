@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Pages that aren't finished yet (remove these lines when they go live)
+Disallow: /insights.html
+Disallow: /work-2d-illustration.html
+Disallow: /work-book-illustration.html
+Disallow: /work-video-editing.html
+
+Sitemap: https://graphyvector.com/sitemap.xml
